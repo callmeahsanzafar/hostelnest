@@ -207,3 +207,10 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - **Raftaar:** susti ki sab se bari wajah tarjumay wala nizam tha — har text par poori fehrist dobara banti aur sort hoti thi; ab cache hai. Is ke ilawa: default view halki List hai (bhaari 3D card sirf Card view mein), card/list animation aur tilt hata diye, 3D imarat ki musalsal animation band (ungli se ghumti hai), backdrop-blur hataya, search mein chhota waqfa (debounce), ilaqa pehchan cache, aur lambi list par content-visibility taake phone sirf nazar aane walay hisse banaye.
 - English main + Urdu toggle dono mein naye labels/tutorial.
 - QC (asal Chromium, mobile 390×844, asal tap): tutorial pehli dafa aaya, 5 qadam ke baad band, reload par dobara nahi aaya; home list girls 34 / boys 31, number + naam + location; row click se detail baghair register; Call baghair register ruka wajah ke saath aur register hisse par le gaya, naam likhne ke baad Call/WhatsApp link theek; switch/list jawab taqreeban 130ms ke andar; Urdu RTL + Urdu tutorial theek; console errors 0. Screenshots: `test-screenshots/32-tutorial.png`, `33-home-list.png`, `34-home-urdu.png`.
+
+## Barahwa batch — kul 68 asal hostel (36 girls, 32 boys) (29 Dec 2026 raat)
+
+- Goheer Town/Saddar Pulli ki deep search se 3 naye hostel add hue: Imperial Girls Hostel (House No. 8-A, Goheer Town Street No. 1, Near Point Place, girls), Decent Girls Hostel (Bahawalpur, girls), Hometown Boys Hostel BWP (Near Abu Bakar Hall, IUB Old Campus, Bahawal Chowk, boys). Pehle check kiya gaya ke ye teeno pehle se app mein nahi thay.
+- Sirf naam/ilaqa/phone dala gaya; kiraya, facilities, security "Confirm with owner / Malik se confirm karo", badge "Listed on Google — owner verification pending", rating khaali, tasveer placeholder.
+- Gin-ti har jagah update: kul 68, girls 36, boys 32 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
+- QC: data mein teeno naam search se mile, gin-ti 68 (36 girls, 32 boys), id unique, JS syntax theek; asal headless Chromium (390×844) mein page khula, nayi gin-ti aur naam nazar aaye, koi JS error nahi. Screenshot: `test-screenshots/39-batch-imperial-home.png`.
