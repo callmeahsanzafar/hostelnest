@@ -1,0 +1,2616 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HostelNest — Find Your Student Hostel</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{--bg:#e9f1ee;--surface:#ffffff;--surface2:#f2f7f4;--ink:#12312c;--muted:#5b716b;--line:#d8e5df;--teal:#075e54;--teal2:#0b7a68;--gold:#d99a26;--gold2:#f3c969;--shadow:0 14px 34px rgba(7,60,52,.16);--soft:0 6px 18px rgba(7,60,52,.10)}
+  body.dark{--bg:#071512;--surface:#10241f;--surface2:#162e28;--ink:#edf7f2;--muted:#a9c2b9;--line:#27473f;--shadow:0 14px 34px rgba(0,0,0,.45);--soft:0 6px 18px rgba(0,0,0,.35)}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 15% -5%,rgba(217,154,38,.25),transparent 60%),radial-gradient(800px 500px at 90% 0%,rgba(11,122,104,.28),transparent 55%),var(--bg);color:var(--ink);transition:background .3s,color .3s}
+  .phone{max-width:480px;margin:0 auto;background:linear-gradient(180deg,var(--surface2),var(--bg));min-height:100vh;box-shadow:0 0 40px rgba(0,0,0,.18);padding-bottom:92px;position:relative}
+  header{position:relative;overflow:hidden;background:linear-gradient(145deg,#063f39,#0b7a68 62%,#0a5c50);color:#fff;padding:20px 18px 18px;border-radius:0 0 28px 28px;box-shadow:0 16px 30px rgba(6,63,57,.35)}
+  header:after{content:"";position:absolute;right:-55px;top:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(243,201,105,.75),rgba(243,201,105,0) 68%)}
+  .headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}
+  header h1{font-size:25px;line-height:1.15;letter-spacing:-.4px}
+  header h1 .gold{color:var(--gold2)}
+  header p{font-size:13.5px;opacity:.94;margin-top:5px;line-height:1.45;max-width:330px}
+  #themeBtn,#langBtn{flex:0 0 auto;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:10px 13px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.5)}
+  .samplebar{margin:14px 16px 0;background:linear-gradient(135deg,#fff7dc,#ffedb5);color:#6d5200;font-size:12.5px;line-height:1.55;padding:11px 13px;border:1px solid #efd27a;border-radius:16px;box-shadow:var(--soft)}
+  body.dark .samplebar{background:#2c2510;color:#f3d98b;border-color:#66551f}
+  main{padding:18px 16px 8px}
+  .screen{display:none}
+  .screen.active{display:block;animation:fadeUp .35s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h2{font-size:20px;margin-bottom:10px;letter-spacing:-.25px}
+  .hint{font-size:13.5px;color:var(--muted);margin-bottom:14px;line-height:1.55}
+  label{display:block;font-size:14px;font-weight:750;margin:16px 0 7px}
+  input[type=text],select{width:100%;padding:15px;font-size:16px;border:1.5px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:inset 0 2px 5px rgba(0,0,0,.04);outline:none}
+  input[type=text]:focus,select:focus{border-color:var(--teal2);box-shadow:0 0 0 4px rgba(11,122,104,.16)}
+  .choice{display:flex;gap:10px}
+  .choice button{flex:1;padding:16px 8px;font-size:16px;font-weight:800;border:2px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 5px 0 rgba(7,60,52,.12),var(--soft);transition:transform .15s,box-shadow .15s}
+  .choice button.sel{border-color:var(--teal);background:linear-gradient(145deg,#e5f4ef,#fff3d6);color:var(--teal);transform:translateY(2px);box-shadow:0 2px 0 rgba(7,60,52,.18)}
+  body.dark .choice button.sel{background:linear-gradient(145deg,#173d35,#3a2f12);color:#ffe1a0}
+  button,a{-webkit-user-select:none;user-select:none}
+  button:active,.actions a:active{transform:translateY(2px) scale(.99)}
+  .bigbtn{width:100%;padding:17px;font-size:17px;font-weight:850;border:none;border-radius:18px;background:linear-gradient(145deg,var(--teal2),var(--teal));color:#fff;cursor:pointer;margin-top:18px;box-shadow:0 7px 0 #043f38,0 16px 26px rgba(7,94,84,.30),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s,box-shadow .15s}
+  .bigbtn.green{background:linear-gradient(145deg,#12916f,#075e54)}
+  .bigbtn.ghost{background:var(--surface);color:var(--teal);border:2px solid var(--teal);box-shadow:0 5px 0 rgba(7,94,84,.22),var(--soft)}
+  body.dark .bigbtn.ghost{color:#8ee0cf}
+  .testbtn{width:100%;padding:16px;font-size:16px;font-weight:850;border:none;border-radius:18px;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#332300;cursor:pointer;margin-top:14px;box-shadow:0 7px 0 #9a6a12,0 16px 26px rgba(217,154,38,.32),inset 0 1px 0 rgba(255,255,255,.65);transition:transform .15s,box-shadow .15s}
+  /* 3D hero building */
+  .hero{position:relative;overflow:hidden;border-radius:26px;padding:18px 16px 14px;margin-bottom:18px;color:#fff;background:linear-gradient(160deg,#073f39,#0b7a68 58%,#d99a26 145%);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.35)}
+  .hero h2{font-size:27px;line-height:1.2;margin:0 0 4px;max-width:270px}
+  .hero p{font-size:13.5px;line-height:1.5;opacity:.94;max-width:285px}
+  .hero .draghint{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:750}
+  .scene3d{height:218px;perspective:850px;display:grid;place-items:center;touch-action:pan-y;cursor:grab;margin-top:4px}
+  .scene3d:active{cursor:grabbing}
+  .building{position:relative;width:132px;height:158px;transform-style:preserve-3d;transform:rotateX(-12deg) rotateY(-28deg);transition:transform .12s linear;filter:drop-shadow(0 28px 20px rgba(0,0,0,.35))}
+  .building.spin{animation:swayB 7s ease-in-out infinite alternate}
+  @keyframes swayB{from{transform:rotateX(-11deg) rotateY(-24deg)}to{transform:rotateX(-8deg) rotateY(24deg)}}
+  .face{position:absolute;inset:0;border-radius:8px 8px 3px 3px;backface-visibility:hidden}
+  .face.front{transform:translateZ(46px);background:linear-gradient(180deg,#fff8e8,#f4dfae);border:2px solid rgba(120,82,10,.25)}
+  .face.back{transform:rotateY(180deg) translateZ(46px);background:linear-gradient(180deg,#e9d9ae,#cdb27c)}
+  .face.side{width:92px;left:20px;transform:rotateY(90deg) translateZ(66px);background:linear-gradient(180deg,#0e8a75,#075e54)}
+  .face.side2{width:92px;left:20px;transform:rotateY(-90deg) translateZ(66px);background:linear-gradient(180deg,#0a6d5f,#05463f)}
+  .face.top{height:92px;top:33px;transform:rotateX(90deg) translateZ(79px);background:linear-gradient(135deg,#f3c969,#b97d16);border-radius:8px}
+  .windows{position:absolute;inset:36px 14px 52px;background-color:#0b7a68;background-image:linear-gradient(#fff3d6 7px,transparent 7px),linear-gradient(90deg,#fff3d6 9px,transparent 9px);background-size:35px 34px;border-radius:5px;box-shadow:inset 0 0 0 2px rgba(255,243,214,.8)}
+  .face.side .windows,.face.side2 .windows{inset:36px 10px 52px;background-color:#ffe9a8;background-image:linear-gradient(#075e54 7px,transparent 7px),linear-gradient(90deg,#075e54 8px,transparent 8px);background-size:31px 34px}
+  .sign3d{position:absolute;left:8px;right:8px;top:8px;background:#075e54;color:#ffe8ad;text-align:center;font-weight:900;font-size:12px;letter-spacing:.6px;padding:6px 2px;border-radius:7px;box-shadow:0 4px 8px rgba(0,0,0,.22)}
+  .door3d{position:absolute;left:50%;bottom:0;width:34px;height:48px;transform:translateX(-50%);background:linear-gradient(180deg,#7a4b12,#4c2c08);border-radius:17px 17px 0 0;border:3px solid #f3c969;border-bottom:none}
+  .ground3d{width:230px;height:34px;margin:-18px auto 0;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.42),transparent 68%);transform:rotateX(62deg)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 16px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center;box-shadow:var(--soft)}
+  .stat b{display:block;font-size:19px;color:var(--teal)} body.dark .stat b{color:#8ee0cf}
+  .stat span{font-size:11.5px;color:var(--muted);font-weight:700}
+  .filters{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px;margin-bottom:15px;box-shadow:var(--soft)}
+  .filters .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .searchbox{position:relative;margin-bottom:12px}
+  .searchbox input{padding-left:46px;border-radius:999px;box-shadow:var(--soft)}
+  .searchbox span{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px}
+  .chip{padding:10px 14px;font-size:13.5px;font-weight:750;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(7,60,52,.12);transition:all .15s}
+  .chip.sel{background:linear-gradient(145deg,var(--teal2),var(--teal));color:#fff;border-color:var(--teal);transform:translateY(2px);box-shadow:0 1px 0 rgba(7,60,52,.2)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:17px;cursor:pointer;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s ease;animation:fadeUp .4s ease both}
+  .card:hover{box-shadow:0 22px 42px rgba(7,60,52,.22)}
+  .photo{position:relative;height:168px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:800;font-size:12.5px;text-shadow:0 2px 8px rgba(0,0,0,.55);overflow:hidden;perspective:620px}
+  .photo.big{height:190px;font-size:14px}
+  .photo .initial{position:absolute;left:14px;top:14px;width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--teal);font-size:27px;font-weight:950;text-shadow:none;box-shadow:0 10px 20px rgba(0,0,0,.28),inset 0 1px 0 #fff;transform:translateZ(34px)}
+  .photo .photonote{position:relative;z-index:3;background:rgba(0,0,0,.34);backdrop-filter:blur(3px);padding:6px 9px;border-radius:999px}
+  .miniroom{position:absolute;right:38px;top:26px;width:112px;height:90px;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-24deg);opacity:.96}
+  .mr{position:absolute;border-radius:4px}
+  .mr.rear{inset:0;background:linear-gradient(180deg,rgba(255,248,225,.96),rgba(244,220,166,.96));transform:translateZ(-34px)}
+  .mr.left{width:56px;height:90px;left:-28px;background:linear-gradient(180deg,rgba(14,138,117,.96),rgba(7,94,84,.96));transform:rotateY(90deg)}
+  .mr.floor{width:112px;height:56px;bottom:-28px;background:repeating-linear-gradient(90deg,#9b6220 0 14px,#7c4c15 14px 16px);transform:rotateX(90deg)}
+  .mr.window{width:42px;height:48px;right:14px;top:13px;background:linear-gradient(180deg,#dff7ff,#8fd4e8);border:4px solid #fff;transform:translateZ(-31px);box-shadow:inset 0 0 0 2px rgba(7,94,84,.25)}
+  .mr.bed{width:76px;height:25px;left:8px;bottom:10px;background:linear-gradient(180deg,#fff,#d9eee7);border-radius:8px;transform:translateZ(2px) rotateX(18deg);box-shadow:0 12px 14px rgba(0,0,0,.28)}
+  .mr.bed:before{content:"";position:absolute;left:4px;top:3px;width:24px;height:13px;border-radius:5px;background:#f3c969}
+  .mr.bed:after{content:"";position:absolute;right:0;top:0;width:38px;height:25px;border-radius:0 8px 8px 0;background:linear-gradient(135deg,#0b7a68,#075e54)}
+  .cardbody{padding:15px 16px 16px}
+  .cardbody h3{font-size:18px;line-height:1.3}
+  .meta{font-size:13.5px;color:var(--muted);margin-top:5px;line-height:1.6}
+  .price{font-size:17px;font-weight:900;color:var(--teal);margin-top:8px} body.dark .price{color:#8ee0cf}
+  .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:850;vertical-align:middle;margin-top:5px}
+  .badge.high{background:#dcf5e9;color:#067647}.badge.medium{background:#fff0bd;color:#7a5600}.badge.verified{background:#dff2ec;color:#075e54}.badge.google{background:#fff0bd;color:#7a5600}
+  .fac{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .fac span{font-size:12px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:5px 9px}
+  .cardactions{display:flex;gap:9px;margin-top:14px}
+  .cardactions a{flex:1;text-align:center;text-decoration:none;color:#fff;font-weight:850;padding:13px 6px;border-radius:15px;box-shadow:0 5px 0 rgba(0,0,0,.22),0 12px 20px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s}
+  .check{list-style:none;margin:10px 0}
+  .check li{padding:12px 13px;background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;font-size:14.5px;line-height:1.55;box-shadow:var(--soft)}
+  .check li b{float:right}.yes{color:#067647}.no{color:#b42318}
+  .actions{display:flex;gap:10px;margin-top:14px}
+  .actions button,.actions a{flex:1;padding:15px 6px;font-size:15.5px;font-weight:850;border:none;border-radius:16px;cursor:pointer;color:#fff;text-align:center;text-decoration:none;box-shadow:0 5px 0 rgba(0,0,0,.22),0 13px 22px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s}
+  .call{background:linear-gradient(145deg,#0e8a75,#075e54)}.wa{background:linear-gradient(145deg,#27bd63,#128a43)}.report{background:var(--surface);color:#b42318;border:2px solid #f0b8b2 !important}
+  .back{background:var(--surface);border:1px solid var(--line);color:var(--teal);font-size:14.5px;font-weight:850;cursor:pointer;padding:10px 14px;border-radius:999px;margin-bottom:14px;box-shadow:var(--soft)} body.dark .back{color:#8ee0cf}
+  .note{background:linear-gradient(145deg,#e9f6f0,#fff8e3);border:1px solid #c9e5d8;border-radius:18px;padding:13px;font-size:13.5px;line-height:1.65;margin:12px 0;box-shadow:var(--soft)}
+  body.dark .note{background:linear-gradient(145deg,#14322b,#2c2510);border-color:#31584d}
+  .warn{background:linear-gradient(145deg,#fff7dc,#ffedb5);border-color:#efd27a} body.dark .warn{background:#2c2510;border-color:#66551f}
+  /* 3D room gallery */
+  .roomwrap{background:linear-gradient(160deg,#073f39,#0b7a68 65%,#d99a26 150%);border-radius:26px;padding:14px;color:#fff;box-shadow:var(--shadow);overflow:hidden}
+  .roomscene{height:252px;perspective:760px;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
+  .roomscene:active{cursor:grabbing}
+  .room3d{position:relative;width:210px;height:168px;transform-style:preserve-3d;transform:rotateX(-13deg) rotateY(-24deg);transition:transform .12s linear}
+  .rp{position:absolute;border-radius:7px}
+  .rp.rear{inset:0;background:linear-gradient(180deg,#fff8e8,#f0d9a6);transform:translateZ(-72px)}
+  .rp.left{width:144px;height:168px;left:-72px;background:linear-gradient(180deg,#0e8a75,#075e54);transform:rotateY(90deg)}
+  .rp.right{width:144px;height:168px;right:-72px;background:linear-gradient(180deg,rgba(243,201,105,.88),rgba(201,141,32,.88));transform:rotateY(-90deg)}
+  .rp.floor{width:210px;height:144px;bottom:-72px;background:repeating-linear-gradient(90deg,#a56a25 0 24px,#7c4c15 24px 27px);transform:rotateX(90deg)}
+  .rp.window{width:66px;height:76px;right:24px;top:22px;background:linear-gradient(180deg,#e6faff,#8fd4e8);border:6px solid #fff;transform:translateZ(-68px);box-shadow:inset 0 0 0 2px rgba(7,94,84,.25)}
+  .rp.poster{width:52px;height:64px;left:24px;top:24px;background:linear-gradient(150deg,#0b7a68,#d99a26);border:5px solid #fff;transform:translateZ(-68px)}
+  .rp.bed{width:132px;height:42px;left:18px;bottom:18px;background:linear-gradient(180deg,#fff,#d9eee7);border-radius:12px;transform:translateZ(-8px) rotateX(16deg);box-shadow:0 20px 24px rgba(0,0,0,.32)}
+  .rp.bed:before{content:"";position:absolute;left:7px;top:6px;width:42px;height:22px;border-radius:8px;background:#f3c969}
+  .rp.bed:after{content:"";position:absolute;right:0;top:0;width:68px;height:42px;border-radius:0 12px 12px 0;background:linear-gradient(135deg,#0b7a68,#075e54)}
+  .rp.desk{width:64px;height:34px;right:16px;bottom:20px;background:linear-gradient(180deg,#b97d16,#7c4c15);border-radius:8px;transform:translateZ(18px) rotateX(14deg);box-shadow:0 16px 20px rgba(0,0,0,.3)}
+  .rp.lamp{width:18px;height:18px;right:38px;bottom:58px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 28px 12px rgba(255,220,120,.75);transform:translateZ(22px)}
+  .gallerymeta{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12.5px;font-weight:750;line-height:1.45}
+  .gallerymeta .pill{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;white-space:nowrap}
+  .stickybar{position:sticky;bottom:86px;z-index:20;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--shadow)}
+  .stickybar .actions{margin:0}
+  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(448px,calc(100% - 24px));display:flex;gap:5px;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;padding:7px;box-shadow:0 18px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55);z-index:50}
+  nav button{flex:1;padding:11px 3px;font-size:12.5px;font-weight:850;background:transparent;border:none;border-radius:17px;cursor:pointer;color:var(--muted);transition:all .18s}
+  nav button span{display:block;font-size:19px;line-height:1.1;margin-bottom:2px}
+  nav button.sel{color:#fff;background:linear-gradient(145deg,var(--teal2),var(--teal));box-shadow:0 6px 0 #043f38,0 12px 20px rgba(7,94,84,.32),inset 0 1px 0 rgba(255,255,255,.5);transform:translateY(-3px)}
+  .viewbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 13px}
+  .viewbar .count{font-size:13.5px;font-weight:800;color:var(--muted)}
+  .viewtoggle{display:flex;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--soft)}
+  .viewtoggle button{border:none;background:transparent;color:var(--muted);font-weight:850;font-size:13.5px;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+  .viewtoggle button.sel{background:linear-gradient(145deg,var(--teal2),var(--teal));color:#fff;box-shadow:0 4px 0 #043f38,0 8px 14px rgba(7,94,84,.3)}
+  .listrow{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px 14px;margin-bottom:10px;cursor:pointer;box-shadow:var(--soft);animation:fadeUp .35s ease both}
+  .listrow .avatar{flex:0 0 auto;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;font-size:22px;font-weight:950;box-shadow:0 8px 16px rgba(7,60,52,.28),inset 0 1px 0 rgba(255,255,255,.5)}
+  .listrow .info{flex:1;min-width:0}
+  .listrow h3{font-size:15.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .listrow .sub{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .listrow .callbtn{flex:0 0 auto;text-decoration:none;color:#fff;font-weight:850;font-size:13.5px;padding:11px 14px;border-radius:13px;background:linear-gradient(145deg,#0e8a75,#075e54);box-shadow:0 4px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.45)}
+  .listrow .nocall{flex:0 0 auto;font-size:11.5px;color:var(--muted);font-weight:750;text-align:center;max-width:74px;line-height:1.4}
+  .empty{text-align:center;color:var(--muted);padding:36px 14px;font-size:15px;line-height:1.65;background:var(--surface);border:1px dashed var(--line);border-radius:22px}
+  @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+  [dir="rtl"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Nastaliq Urdu",sans-serif}
+  [dir="rtl"] .searchbox input{padding-left:15px;padding-right:46px}
+  [dir="rtl"] .searchbox span{left:auto;right:16px}
+  [dir="rtl"] .check li b{float:left;text-align:left}
+  [dir="rtl"] .photo .initial{left:auto;right:14px}
+  [dir="rtl"] header:after{right:auto;left:-55px}
+
+  .herobtns{display:flex;gap:10px;margin:14px 0 4px;position:relative;z-index:2}
+  .herobtn{flex:1;padding:15px 8px;font-size:15.5px;font-weight:900;border-radius:16px;cursor:pointer;transition:transform .15s}
+  .herobtn.gold{border:none;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#332300;box-shadow:0 6px 0 #9a6a12,0 14px 24px rgba(0,0,0,.30)}
+  .herobtn.ghostw{border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.12);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+  .otpbox{background:var(--surface);border:1.5px solid var(--line);border-radius:20px;padding:16px;margin-top:18px;box-shadow:var(--soft)}
+  .otpbox h3{font-size:17px;margin-bottom:6px}
+  .otpcode{letter-spacing:8px;text-align:center;font-size:24px !important;font-weight:900}
+  .linkbtn{background:none;border:none;color:var(--teal);font-weight:800;font-size:14px;cursor:pointer;padding:10px 4px;text-decoration:underline}
+  body.dark .linkbtn{color:#8ee0cf}
+  .verifiedbadge{display:none;background:#dcf5e9;color:#067647;font-weight:900;border-radius:999px;padding:7px 14px;font-size:14px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <div class="headrow"><div>
+      <h1>Hostel<span class="gold">Nest</span></h1>
+      <p>Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone</p>
+    </div><div style="display:flex;gap:8px;flex:0 0 auto;position:relative;z-index:1"><button id="langBtn" onclick="toggleLang()" aria-label="Language">اردو / English</button><button id="themeBtn" onclick="toggleTheme()" aria-label="Dark mode">🌙 Dark</button></div></div>
+  </header>
+  <div class="samplebar">ℹ️ Is app mein <b>37 asal Bahawalpur hostel</b> hain (24 girls, 13 boys) — naam, pata aur phone Google/places se liye gaye hain. Har hostel par <b>"Google par mojood — malik se tasdeeq baqi"</b> likha hai: kiraya, facilities, security aur tasveer malik se confirm karo.</div>
+
+  <main>
+    <!-- PROFILE -->
+    <section id="scr-profile" class="screen active">
+      <div class="hero">
+        <h2>Student ka ghar, sheher ke dil mein</h2>
+        <p>Bahawalpur ke asal girls aur boys hostel — security, rating ke usool aur seedha malik se rabta, sab ek app mein.</p>
+        <div class="herobtns"><button class="herobtn gold" onclick="quickFind()">🔎 Find a Hostel</button><button class="herobtn ghostw" onclick="go('malik')">🏢 List Your Hostel</button></div><span class="draghint">👆 3D imarat ko ungli se ghumao</span>
+        <div class="scene3d" id="buildingScene" aria-label="3D hostel building">
+          <div class="building spin" id="building3d">
+            <div class="face back"><div class="windows"></div></div>
+            <div class="face side"><div class="windows"></div></div>
+            <div class="face side2"><div class="windows"></div></div>
+            <div class="face top"></div>
+            <div class="face front"><div class="sign3d">HOSTELNEST</div><div class="windows"></div><div class="door3d"></div></div>
+          </div>
+        </div><div class="ground3d"></div>
+      </div>
+      <div class="stats"><div class="stat"><b>37</b><span>Asal hostel</span></div><div class="stat"><b>24 + 13</b><span>Girls + Boys</span></div><div class="stat"><b>30 din</b><span>Rating usool</span></div></div>
+      <h2>Pehle apni profile banao</h2>
+      <p class="hint">Profile ke mutabiq hi hostel nazar aayenge — girls ko sirf girls hostel, boys ko sirf boys hostel.</p>
+      <label>Main hoon</label>
+      <div class="choice">
+        <button id="btn-girl" onclick="setGender('girl')">👧 Girl</button>
+        <button id="btn-boy" onclick="setGender('boy')">👦 Boy</button>
+      </div>
+      <label for="name">Naam</label>
+      <input type="text" id="name" placeholder="Maslan: Fatima Noor">
+      <label for="uni">University / College</label>
+      <input type="text" id="uni" placeholder="Maslan: Islamia University Bahawalpur">
+      <label for="loc">Apni location chuno (jahan parhna / rehna hai)</label>
+      <select id="loc">
+        <option>Railway Campus Bahawalpur</option>
+        <option>Islamia University Abbasia Campus</option>
+        <option>Baghdad-ul-Jadeed Campus</option>
+        <option>Model Town</option>
+        <option>Satellite Town</option>
+        <option>Cantt</option>
+        <option>Railway Road</option>
+        <option>Faisal Colony</option>
+        <option>Gulberg Colony</option>
+        <option>Goheer Town</option>
+      </select>
+      
+      <div class="otpbox" id="otpBox">
+        <h3>📱 Verify your number</h3>
+        <p class="hint" style="margin-bottom:4px">The code will come on your WhatsApp. Demo: no real WhatsApp message will be sent — in the real version the code will come on WhatsApp. For testing, the code is shown on this screen.</p>
+        <label for="otpPhone">WhatsApp number</label>
+        <input type="text" id="otpPhone" inputmode="tel" placeholder="03XX-XXXXXXX">
+        <button class="bigbtn green" id="otpSendBtn" onclick="sendOtp('whatsapp')">💬 Send code on WhatsApp</button>
+        <div id="otpCodeWrap" style="display:none">
+          <label for="otpCode">Enter the 6-digit code</label>
+          <input type="text" id="otpCode" class="otpcode" inputmode="numeric" maxlength="6" placeholder="------">
+          <button class="bigbtn" id="otpVerifyBtn" onclick="verifyOtp()">✓ Verify code</button>
+          <button class="linkbtn" id="otpResendBtn" onclick="sendOtp(otpState.channel)">Resend code</button>
+        </div>
+        <button class="linkbtn" id="otpSmsBtn" onclick="sendOtp('sms')">No WhatsApp? Get the code by SMS</button>
+        <div id="otpMsg"></div>
+        <span class="verifiedbadge" id="otpBadge">✅ WhatsApp Verified</span>
+        <p class="hint" style="margin:12px 0 0">Rules: code expires in 5 minutes · 3 wrong tries and it stops · wait 60 seconds to resend · one number, one account · your number is never shown to other students · only a verified student gets a hostel's real number · for rating, both Gmail and number must be verified.</p>
+      </div>
+      <button class="bigbtn" onclick="showList()">Qareebi Hostel Dikhao →</button>
+      <button class="testbtn" id="testBtn" onclick="runTest()">▶ Test Misal Chalao</button>
+      <div class="note" style="margin-top:16px">🍔 <b>Qareebi Khana — jald aa raha hai!</b><br>Hostel ke qareeb sasta aur acha khana (dhaba, hotel, mess) bhi isi app mein milega. Abhi sirf hostel par kaam hai, khana wala hissa baad mein add hoga.</div>
+      <p class="hint" style="margin-top:10px">Test misal: ek click mein Girl profile + Railway Campus Bahawalpur set hokar asal girls hostel ki list aa jayegi (Railway Road walay pehle).</p>
+    </section>
+
+    <!-- LIST -->
+    <section id="scr-list" class="screen">
+      <button class="back" onclick="go('profile')">← Profile badlo</button>
+      <h2 id="listTitle">Qareebi Hostel</h2>
+      <p class="hint" id="listHint"></p>
+      <div class="searchbox"><span>🔎</span><input type="text" id="searchBox" list="areaList" placeholder="Hostel ka naam ya ilaqa dhoondo…" oninput="setSearch(this.value)"></div>
+      <datalist id="areaList">
+        <option value="Satellite Town"></option><option value="Faisal Colony"></option>
+        <option value="Railway Road"></option><option value="Railway Campus"></option>
+        <option value="Model Town"></option><option value="Cantt"></option>
+        <option value="Gulberg Colony"></option><option value="Goheer Town"></option>
+        <option value="University Chowk"></option><option value="One Unit Chowk"></option>
+        <option value="Muhammadia Colony"></option><option value="Baghdad-ul-Jadeed Campus"></option>
+        <option value="Abbasia Campus"></option><option value="Bus Stand"></option>
+      </datalist>
+      <div class="filters">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <b style="font-size:14px">Jo cheezein chahiyein, select karo</b>
+          <button class="chip" id="clearFiltersBtn" onclick="clearAllFilters()">🧹 Saaf karo</button>
+        </div>
+        <div class="row" id="priceFilters">
+          <button class="chip sel" data-price="0" onclick="setPrice(this)">Har kiraya</button>
+          <button class="chip" data-price="8000" onclick="setPrice(this)">Rs 8,000 tak</button>
+          <button class="chip" data-price="12000" onclick="setPrice(this)">Rs 12,000 tak</button>
+          <button class="chip" data-price="18000" onclick="setPrice(this)">Rs 18,000 tak</button>
+        </div>
+        <div class="row" id="facFilters">
+          <button class="chip" id="f-ac" onclick="toggleFilter('ac',this)">❄️ AC</button>
+          <button class="chip" id="f-food" onclick="toggleFilter('food',this)">🍛 Apna Mess (Khana)</button>
+          <button class="chip" id="f-transport" onclick="toggleFilter('transport',this)">🚌 Transport</button>
+          <button class="chip" id="f-wifi" onclick="toggleFilter('wifi',this)">📶 WiFi</button>
+          <button class="chip" id="f-ups" onclick="toggleFilter('ups',this)">🔋 Generator/UPS</button>
+          <button class="chip" id="f-bath" onclick="toggleFilter('bath',this)">🚿 Attached Bath</button>
+          <button class="chip" id="f-sec" onclick="toggleFilter('sec',this)">🛡️ High Security</button>
+        </div>
+        <p class="hint" style="margin:10px 0 0">Jo select karo ge, sirf wohi hostel aayenge jin mein wo <b>sab</b> cheezein hon. Transport ka matlab hai hostel ki apni gaari university/college aanay janay ke liye.</p>
+      </div>
+      <div class="viewbar">
+        <span class="count" id="listCount"></span>
+        <div class="viewtoggle" role="group" aria-label="Card ya List view">
+          <button id="view-card" class="sel" onclick="setView('card')">▦ Card</button>
+          <button id="view-list" onclick="setView('list')">☰ List</button>
+        </div>
+      </div>
+      <div id="cards"></div>
+    </section>
+
+    <!-- DETAIL -->
+    <section id="scr-detail" class="screen">
+      <button class="back" onclick="go('list')">← Wapas list par</button>
+      <div id="detail"></div>
+    </section>
+
+    <!-- HOSTEL MALIK -->
+    <section id="scr-malik" class="screen">
+      <h2>🏢 Hostel Malik — Apna Hostel Lagao</h2>
+      <p class="hint">Hostel malik yahan apni listing lagaye, listing foran students ki list mein aa jayegi. Demo mein listing sirf is phone par banti hai.</p>
+      <div class="note">✅ <b>Verified Hostel badge ka matlab:</b> asal version mein pehle hamari team hostel ki jaanch karegi — pata, malik ki pehchan aur security check hoga — <b>phir</b> badge milega. Badge ke baghair listing par "Ghair-tasdeeq-shuda" likha aayega. Demo mein nayi listing ko badge nahi milta.</div>
+      <label for="o-name">Hostel ka naam</label>
+      <input type="text" id="o-name" placeholder="Maslan: Al-Noor Girls Hostel">
+      <label>Ye hostel kis ke liye hai?</label>
+      <div class="choice">
+        <button id="o-girl" onclick="setOwnerGender('girl')">👧 Girls</button>
+        <button id="o-boy" onclick="setOwnerGender('boy')">👦 Boys</button>
+      </div>
+      <label for="o-area">Ilaqa</label>
+      <select id="o-area">
+        <option>Railway Campus Bahawalpur</option>
+        <option>Islamia University Abbasia Campus</option>
+        <option>Baghdad-ul-Jadeed Campus</option>
+        <option>Model Town</option>
+        <option>Satellite Town</option>
+        <option>Cantt</option>
+        <option>Railway Road</option>
+        <option>Faisal Colony</option>
+        <option>Gulberg Colony</option>
+        <option>Goheer Town</option>
+        <option>University Chowk</option>
+        <option>One Unit Chowk</option>
+        <option>Muhammadia Colony</option>
+      </select>
+      <label for="o-rent">Kiraya mahina (Rs)</label>
+      <input type="text" id="o-rent" inputmode="numeric" placeholder="Maslan: 10000">
+      <label for="o-advance">Advance (Rs)</label>
+      <input type="text" id="o-advance" inputmode="numeric" placeholder="Maslan: 10000">
+      <label for="o-seats">Kamray / seats khaali kitni hain?</label>
+      <input type="text" id="o-seats" placeholder="Maslan: 4 seats khaali, 2 larkiyan / kamra">
+      <label>Sahulatein (jo hain un par nishan lagao)</label>
+      <div class="filters"><div class="row" id="o-fac">
+        <button class="chip" data-fac="wifi" onclick="toggleOwnerChip(this)">📶 WiFi</button>
+        <button class="chip" data-fac="food" onclick="toggleOwnerChip(this)">🍛 Khana</button>
+        <button class="chip" data-fac="ac" onclick="toggleOwnerChip(this)">❄️ AC</button>
+        <button class="chip" data-fac="ups" onclick="toggleOwnerChip(this)">🔋 Generator/UPS</button>
+        <button class="chip" data-fac="laundry" onclick="toggleOwnerChip(this)">👕 Laundry</button>
+        <button class="chip" data-fac="study" onclick="toggleOwnerChip(this)">📚 Study Room</button>
+        <button class="chip" data-fac="bath" onclick="toggleOwnerChip(this)">🚿 Attached Bath</button>
+        <button class="chip" data-fac="transport" onclick="toggleOwnerChip(this)">🚌 Transport</button>
+      </div></div>
+      <label>Security (jo hai us par nishan lagao)</label>
+      <div class="filters"><div class="row" id="o-sec">
+        <button class="chip" data-sec="cctv" onclick="toggleOwnerChip(this)">📹 CCTV</button>
+        <button class="chip" data-sec="guard" onclick="toggleOwnerChip(this)">💂 Guard</button>
+        <button class="chip" data-sec="biometric" onclick="toggleOwnerChip(this)">👆 Biometric Entry</button>
+      </div></div>
+      <label for="o-transport-route">Transport: kis university / college tak jati hai? (agar transport hai)</label>
+      <input type="text" id="o-transport-route" placeholder="Maslan: Islamia University Abbasia + Baghdad Campus, QAMC">
+      <label for="o-transport-time">Transport ki timing</label>
+      <input type="text" id="o-transport-time" placeholder="Maslan: Subah 7:30 jati hai, dopahar 2:30 wapas">
+      <label for="o-menu">Khane ka menu / timing</label>
+      <input type="text" id="o-menu" placeholder="Maslan: Nashta 7-9, dopahar 1-2, raat 8-9">
+      <label for="o-gate">Gate band honay ka waqt</label>
+      <input type="text" id="o-gate" placeholder="Maslan: Raat 9:30 baje">
+      <label for="o-rules">Rules (qawaneen)</label>
+      <input type="text" id="o-rules" placeholder="Maslan: Visitor sirf khandan, warden ki ijazat se">
+      <label for="o-warden">Warden ka naam</label>
+      <input type="text" id="o-warden" placeholder="Maslan: Baji Shazia">
+      <label for="o-contact">Contact number</label>
+      <input type="text" id="o-contact" placeholder="Maslan: 0300 1234567">
+      <label>Tasveer ka rang chuno (asal photo baad mein lagegi)</label>
+      <div class="choice" id="o-photo">
+        <button data-hue="210" onclick="setOwnerHue(this)" style="background:#dcecfb">Neela</button>
+        <button data-hue="150" onclick="setOwnerHue(this)" style="background:#d9f2e4">Hara</button>
+        <button data-hue="330" onclick="setOwnerHue(this)" style="background:#fbe0ee">Gulabi</button>
+        <button data-hue="30" onclick="setOwnerHue(this)" style="background:#fdeed3">Narangi</button>
+      </div>
+      <button class="bigbtn green" id="ownerSaveBtn" onclick="saveOwnerListing()">Listing Lagao ✓</button>
+      <button class="testbtn" id="ownerTestBtn" onclick="runOwnerTest()">▶ Malik Test Misal Chalao</button>
+      <div id="ownerResult"></div>
+      <h2 style="margin-top:22px">Meri Listing</h2>
+      <div id="myListings"><p class="hint">Abhi koi listing nahi lagayi. Upar form bhar kar "Listing Lagao" dabao.</p></div>
+    </section>
+
+    <!-- HIFAZAT -->
+    <section id="scr-hifazat" class="screen">
+      <h2>🛡️ Hifazat aur Privacy</h2>
+      <p class="hint">Khaas taur par girls ke liye ye app is tarah banayi jayegi ke maloomat mehfooz rahen:</p>
+      <ul class="check">
+        <li>🔒 <b style="float:none">Number chhupa rahega:</b> student ka apna number hostel walon ko kabhi nazar nahi aayega. Baat app ke andar se hogi.</li>
+        <li>🎓 <b style="float:none">Sirf verified student:</b> hostel ka asal contact number sirf us student ko milega jis ki university ID / admission slip verify ho chuki ho.</li>
+        <li>✅ <b style="float:none">Verified Hostel badge:</b> jis hostel par ye badge ho, us ka pata, malik aur security jaanch kar tasdeeq ki gayi hogi. Badge ke baghair wala hostel "ghair-tasdeeq-shuda" likha nazar aayega.</li>
+        <li>🚩 <b style="float:none">Report system:</b> koi hostel ghalat maloomat de, zyada paisay maange ya badtameezi kare to "Report karo" dabao — report foran team ke paas jayegi aur hostel ki listing rok di jayegi.</li>
+        <li>📍 <b style="float:none">Location ki hifazat:</b> tumhari asal location kisi ko nahi dikhayi jayegi, sirf ilaqa (maslan Railway Campus) istemal hoga qareebi hostel dikhane ke liye.</li>
+        <li>👧 <b style="float:none">Girls ki alag hifazat:</b> girls hostel ki maloomat sirf girl profile ko milegi, aur warden/guard ki maloomat har listing mein saaf likhi hogi.</li>
+        <li>⭐ <b style="float:none">Fair rating:</b> asal version mein sirf wohi student rating/comment dega jo asal mein hostel mein raha ho (verified stay). Malik apne hostel ko khud rating nahi de sakega, aur ek student ek hostel ko sirf ek dafa rating dega.</li>
+        <li>🚩 <b style="float:none">Fake comment ki rok:</b> gaali/spam walay alfaaz wala comment foran ruk jayega, dohraaye gaye comments par "Shak hai" ka nishan lagega, aur report honay par comment jaanch tak chhup jayega.</li>
+        <li>💸 <b style="float:none">Paisay ki hifazat:</b> advance dene se pehle hostel khud ja kar dekho. App kabhi tum se paisay nahi maangegi.</li>
+      </ul>
+      <h2 style="margin-top:20px">⭐ Rating ke Usool</h2>
+      <ul class="check">
+        <li>📧 <b style="float:none">Asal Gmail zaroori:</b> rating/comment sirf wohi de sakega jis ki asal (authentic) Gmail app mein registered aur verified ho. Baghair Gmail verify kiye rating nahi khulegi.</li>
+        <li>🏠 <b style="float:none">30 din ka verified stay:</b> naya user aate hi kisi hostel ko bad rating nahi de sakega. Rating tab khulegi jab student ne wo hostel join kiya ho aur wahan kam az kam <b>30 din</b> raha ho, hostel malik/warden ki tasdeeq ke saath.</li>
+        <li>⚖️ <b style="float:none">Purane user ka wazan zyada:</b> purana, acha aur active user ki rating ka wazan zyada hoga. Naye user ki rating pehle jaanch mein jayegi aur foran gin-ti mein nahi aayegi.</li>
+        <li>🏢 <b style="float:none">Malik ka bharosa:</b> malik har comment ka jawab de sakega, ghalat rating par aitraaz (dispute) kar sakega, aur listing baghair wajah nahi hatayi jayegi — pehle wajah batai jayegi aur malik ko jawab ka mauqa milega.</li>
+        <li>🆓 <b style="float:none">Pehli listing bilkul free:</b> taake har hostel malik khud apna hostel, tasveerein aur tafseel app mein daal sake.</li>
+      </ul>
+      <div class="note warn">Abhi hostel ke naam, patay aur phone Google/places se liye gaye hain aur malik se tasdeeq baqi hai — kisi hostel ko Verified badge nahi diya gaya. Login, ID verification aur report system asal app mein kaam karega.</div>
+    </section>
+  </main>
+
+  <nav>
+    <button id="nav-profile" class="sel" onclick="go('profile')"><span>🏠</span>Home</button>
+    <button id="nav-list" onclick="go('list')"><span>🏢</span>Hostel</button>
+    <button id="nav-malik" onclick="go('malik')"><span>🔑</span>Malik</button>
+    <button id="nav-hifazat" onclick="go('hifazat')"><span>🛡️</span>Hifazat</button>
+  </nav>
+</div>
+
+<script>
+// Ilaqon ki fehrist profile location ke liye hai.
+var AREAS = {
+  "Railway Campus Bahawalpur":[0,0],
+  "Islamia University Abbasia Campus":[1.2,0.8],
+  "Baghdad-ul-Jadeed Campus":[4.5,2.5],
+  "Model Town":[-1.5,1.0],
+  "Satellite Town":[-2.5,-1.2],
+  "Cantt":[2.0,-2.0],
+  "Railway Road":[0.2,0.1],
+  "Faisal Colony":[0.6,0.4],
+  "Gulberg Colony":[-0.8,-0.9],
+  "Goheer Town":[-0.4,-0.3],
+  "University Chowk":[0.9,0.6],
+  "One Unit Chowk":[-1.1,-0.6],
+  "Muhammadia Colony":[-0.6,0.5]
+};
+// Asal hostel — Google/places data (data/places-raw.json) se liye gaye naam, pata, phone.
+// Kiraya/facilities/security/rating/tasveer data mein nahi — 'Malik se confirm karo' likha hai, kuch ghada nahi gaya.
+var HOSTELS = [
+ {
+  "id": 1,
+  "gender": "girl",
+  "name": "Al Ghazi Girls Hostel",
+  "area": "Railway Road",
+  "address": "H no 23, Railway Rd, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 294,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0301 7707553",
+  "phoneE164": "+923017707553",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 2,
+  "gender": "girl",
+  "name": "Al Hijab Girls Hostel",
+  "area": "Bahawalpur",
+  "address": "Street No 2, near wapda Ground, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 200,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0333 3333432",
+  "phoneE164": "+923333333432",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 3,
+  "gender": "girl",
+  "name": "Aresh Girls Hostel",
+  "area": "Faisal Colony",
+  "address": "EAST, Faisal colony street no 1, Girls College Rd, near Gul e ilhai masjid, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 169,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0300 0858101",
+  "phoneE164": "+923000858101",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 4,
+  "gender": "girl",
+  "name": "Ayesha Women Hostel",
+  "area": "Bahawalpur",
+  "address": "Street No 1, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 232,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0309 0662201",
+  "phoneE164": "+923090662201",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 5,
+  "gender": "girl",
+  "name": "Bint ul Nisa Girls Hostel",
+  "area": "Satellite Town",
+  "address": "Hussini Chowk, 691-C, Satellite Town, St 4, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 247,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0300 7804004",
+  "phoneE164": "+923007804004",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 6,
+  "gender": "girl",
+  "name": "Bwp Girls Hostel",
+  "area": "Muhammadia Colony",
+  "address": "Mehal, Muhammadia Colony Noor, Road, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 122,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0317 6994496",
+  "phoneE164": "+923176994496",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 7,
+  "gender": "girl",
+  "name": "Gulshan-e-Amna Girls Hostel",
+  "area": "Noor Ul Haq Colony",
+  "address": "Noor Ul Haq Colony, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 263,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0306 7784002",
+  "phoneE164": "+923067784002",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 8,
+  "gender": "girl",
+  "name": "Jinnah Girls Hostel",
+  "area": "Bahawalpur",
+  "address": "Pata Google par wazeh nahi — malik se confirm karo",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 357,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0333 1411444",
+  "phoneE164": "+923331411444",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 9,
+  "gender": "girl",
+  "name": "Maryum Girls Hostel",
+  "area": "Bahawalpur",
+  "address": "East, Street No 1, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 185,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0333 6891920",
+  "phoneE164": "+923336891920",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 10,
+  "gender": "girl",
+  "name": "Premium Girls Hostel",
+  "area": "One Unit Chowk",
+  "address": "near One Unit chowk, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 91,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0309 4321122",
+  "phoneE164": "+923094321122",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 11,
+  "gender": "girl",
+  "name": "Ume Muhammadia Girls Hostel",
+  "area": "Bahawalpur",
+  "address": "Street No 1, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 75,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0300 4383589",
+  "phoneE164": "+923004383589",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 12,
+  "gender": "girl",
+  "name": "Welcome Girls Hostel",
+  "area": "Railway Road",
+  "address": "H، 25-A Railway Rd, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 138,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0335 3966787",
+  "phoneE164": "+923353966787",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 13,
+  "gender": "boy",
+  "name": "Ajwa Boys Hostel",
+  "area": "Bahawalpur",
+  "address": "Plot 284 C, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 28,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0304 1777753",
+  "phoneE164": "+923041777753",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 14,
+  "gender": "boy",
+  "name": "Al hadi boys hostel - Gulberg Colony, Bahawalpur",
+  "area": "Gulberg Colony",
+  "address": "Maila gali, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 216,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0300 1032664",
+  "phoneE164": "+923001032664",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 15,
+  "gender": "boy",
+  "name": "Al-Hafiz Boys Hostel",
+  "area": "Darbar Road",
+  "address": "45 Darbar Rd, near Sadiq Girls High School, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 279,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0324 5703103",
+  "phoneE164": "+923245703103",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 16,
+  "gender": "boy",
+  "name": "Arbi Boys Hostel",
+  "area": "Bus Stand",
+  "address": "House No. bvii, 288-8 Bus Stand, near Faisal Movers, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 326,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0305 6765351",
+  "phoneE164": "+923056765351",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 17,
+  "gender": "boy",
+  "name": "Bilal Manzil Boys Hostel",
+  "area": "Goheer Town",
+  "address": "Goheer Town Main Rd, near MCB bank, Bahawalpur",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 44,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0320 7675700",
+  "phoneE164": "+923207675700",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 18,
+  "gender": "boy",
+  "name": "Jameel Hostel for Boys",
+  "area": "Bahawalpur",
+  "address": "Pata Google par wazeh nahi — malik se confirm karo",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 13,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "Number mojood nahi — malik se confirm karo",
+  "phoneE164": null,
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 19,
+  "gender": "boy",
+  "name": "Minhas plaza Boys Hostel",
+  "area": "Bahawalpur",
+  "address": "Pata Google par wazeh nahi — malik se confirm karo",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 341,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0345 8715191",
+  "phoneE164": "+923458715191",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+ {
+  "id": 20,
+  "gender": "boy",
+  "name": "Park View Boys Hostel",
+  "area": "Bahawalpur",
+  "address": "Pata Google par wazeh nahi — malik se confirm karo",
+  "rent": null,
+  "advance": null,
+  "security": null,
+  "verified": false,
+  "real": true,
+  "fac": {
+   "wifi": 0,
+   "food": 0,
+   "ac": 0,
+   "ups": 0,
+   "laundry": 0,
+   "study": 0,
+   "bath": 0
+  },
+  "sec": {
+   "cctv": null,
+   "guard": null,
+   "biometric": null,
+   "warden": "Malik se confirm karo",
+   "gate": "Malik se confirm karo",
+   "visitor": "Malik se confirm karo"
+  },
+  "hue": 310,
+  "rooms": "Malik se confirm karo",
+  "seats": "Malik se confirm karo",
+  "menu": "Malik se confirm karo",
+  "rules": "Malik se confirm karo",
+  "wardenName": "Malik se confirm karo",
+  "contact": "0311 9881413",
+  "phoneE164": "+923119881413",
+  "ratingSum": 0,
+  "ratingCount": 0,
+  "comments": []
+ },
+{
+ "id": 21,
+ "gender": "girl",
+ "name": "University Girls Hostel",
+ "area": "University Road",
+ "address": "Akhter Colony, st 2, University Rd, near Baqri pump 10 BC, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 267,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0306 3414132",
+ "phoneE164": "+923063414132",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 22,
+ "gender": "boy",
+ "name": "Hanif Boys Hostel Branch 3",
+ "area": "Faisal Colony Sharqi",
+ "address": "Back side to, Darbar Mahal, near to moon academy, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 314,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0304 7860411",
+ "phoneE164": "+923047860411",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 23,
+ "gender": "boy",
+ "name": "Umar Hall",
+ "area": "Islamia University Bahawalpur",
+ "address": "Pata Google par wazeh nahi — malik se confirm karo",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 1,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "Number mojood nahi — malik se confirm karo",
+ "phoneE164": null,
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 24,
+ "gender": "girl",
+ "name": "Ideal Girls Hostel",
+ "area": "Bahawalpur",
+ "address": "Commerical area, near panda ice cream, near baba shopping mart, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 48,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0301 1939922",
+ "phoneE164": "+923011939922",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 25,
+ "gender": "girl",
+ "name": "Zainab Hall",
+ "area": "Islamia University Bahawalpur",
+ "address": "Pata Google par wazeh nahi — malik se confirm karo",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 95,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0304 8480455",
+ "phoneE164": "+923048480455",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 26,
+ "gender": "girl",
+ "name": "Rabia Hall",
+ "area": "Islamia University Abbasia Campus",
+ "address": "، Islamia University Bwp Girls Hostel Rabia Hall Abbasia Campus, Girls College Rd, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 142,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0333 3333432",
+ "phoneE164": "+923333333432",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 27,
+ "gender": "girl",
+ "name": "City Girls hostel",
+ "area": "Satellite Town",
+ "address": "commercial area tailor market, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 189,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0321 5281231",
+ "phoneE164": "+923215281231",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 28,
+ "gender": "boy",
+ "name": "Hero Boys Hostel",
+ "area": "Satellite Town",
+ "address": "House, Hussaini Chowk Bank vali Gali Street, 1 St 1, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 236,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0309 5206896",
+ "phoneE164": "+923095206896",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 29,
+ "gender": "girl",
+ "name": "Luxury Girls Hostel",
+ "area": "Rafi Qamar Road",
+ "address": "Rafi Qamar Road, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 283,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0326 6813033",
+ "phoneE164": "+923266813033",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 30,
+ "gender": "boy",
+ "name": "Unique hostels for boys",
+ "area": "Bahawalpur",
+ "address": "near makeover building, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 330,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0320 7675700",
+ "phoneE164": "+923207675700",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 31,
+ "gender": "girl",
+ "name": "Iram Girls hostel",
+ "area": "Goheer Town",
+ "address": "Street No 3A Goheer Town Main Rd, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 17,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0305 7722679",
+ "phoneE164": "+923057722679",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 32,
+ "gender": "girl",
+ "name": "Almadina Girls Hostel",
+ "area": "Faisal Colony",
+ "address": "Girls College Rd, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 64,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "Number mojood nahi — malik se confirm karo",
+ "phoneE164": null,
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 33,
+ "gender": "girl",
+ "name": "Khadija Hall",
+ "area": "Islamia University Bahawalpur",
+ "address": "University Rd, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 111,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0306 0606206",
+ "phoneE164": "+923060606206",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 34,
+ "gender": "girl",
+ "name": "Executive Girls Hostel",
+ "area": "Faisal Colony",
+ "address": "Girls College Rd, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 158,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0300 0272720",
+ "phoneE164": "+923000272720",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 35,
+ "gender": "boy",
+ "name": "Uni Hostel",
+ "area": "University Chowk",
+ "address": "No G5 Ground Floor, Sony Mobile, uni tower, Uni HosTelShop, University Chowk, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 205,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0303 5000801",
+ "phoneE164": "+923035000801",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 36,
+ "gender": "girl",
+ "name": "D. Zee Girls Hostel",
+ "area": "Satellite Town",
+ "address": "Plot 687 C, C, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 252,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0300 2917800",
+ "phoneE164": "+923002917800",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 37,
+ "gender": "girl",
+ "name": "Luxury Girls Hostel",
+ "area": "Noor Ul Haq Colony",
+ "address": "39-C Noor ul Haq colony, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 299,
+ "rooms": "Malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0340 8712552",
+ "phoneE164": "+923408712552",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+}
+];
+
+var FAC_LABELS = {wifi:"📶 WiFi",food:"🍛 Apna Mess",ac:"❄️ AC",transport:"🚌 Transport",ups:"🔋 Generator/UPS",laundry:"👕 Laundry",study:"📚 Study Room",bath:"🚿 Attached Bath"};
+var state = {gender:"", maxPrice:0, food:false, ac:false, transport:false, wifi:false, ups:false, bath:false, sec:false, query:"", view:"card"};
+
+function go(scr){
+  ["profile","list","detail","malik","hifazat"].forEach(function(s){
+    document.getElementById("scr-"+s).classList.toggle("active", s===scr);
+    var nav = document.getElementById("nav-"+s);
+    if(nav) nav.classList.toggle("sel", s===scr);
+  });
+  if(scr==="list" && state.gender) renderList();
+  window.scrollTo(0,0);
+}
+function setGender(g){
+  state.gender = g;
+  document.getElementById("btn-girl").classList.toggle("sel", g==="girl");
+  document.getElementById("btn-boy").classList.toggle("sel", g==="boy");
+}
+function photoStyle(h){
+  return "background:linear-gradient(135deg,hsl("+(150+(h.hue%55))+",72%,34%),hsl("+(32+(h.hue%28))+",72%,34%))";
+}
+function facChips(h){
+  var out = "";
+  for(var k in FAC_LABELS){ if(h.fac[k]) out += "<span>"+FAC_LABELS[k]+"</span>"; }
+  return out || "<span>Koi khaas sahulat nahi</span>";
+}
+function showList(){
+  if(!state.gender){ alert("Pehle Girl ya Boy chuno."); return; }
+  renderList();
+  go("list");
+}
+// ---------- Search: naam + ilaqa (mukhtalif spelling bhi chalein) ----------
+// Har ilaqay ke mashhoor naam/spelling aur qareebi ilaqay. Qareebi wali tartib sirf
+// list ki tartib ke liye hai — asal distance map walay version mein aayegi.
+var AREA_INFO = {
+  "satellite town":{label:"Satellite Town", aliases:["satellite town","satelite town","sattellite town","satellite","hussini chowk","husaini chowk"], near:["model town","one unit chowk","gulberg colony"]},
+  "faisal colony":{label:"Faisal Colony", aliases:["faisal colony","faisal coloney","faisal colony sharqi","girls college road","girls college rd"], near:["railway road","university chowk","muhammadia colony"]},
+  "railway road":{label:"Railway Road", aliases:["railway road","railway rd","railway campus","railway"], near:["faisal colony","muhammadia colony","university chowk"]},
+  "model town":{label:"Model Town", aliases:["model town","model town a","model town b","model town c"], near:["satellite town","one unit chowk"]},
+  "cantt":{label:"Cantt", aliases:["cantt","cantonment","cant"], near:["darbar road","one unit chowk"]},
+  "gulberg colony":{label:"Gulberg Colony", aliases:["gulberg colony","gulberg","gul barg"], near:["goheer town","satellite town"]},
+  "goheer town":{label:"Goheer Town", aliases:["goheer town","gohir town","goheer","gohir"], near:["gulberg colony","bus stand"]},
+  "university chowk":{label:"University Chowk", aliases:["university chowk","uni chowk","university road","abbasia campus","abbasia","baghdad ul jadeed","baghdad campus","baghdad"], near:["faisal colony","railway road"]},
+  "one unit chowk":{label:"One Unit Chowk", aliases:["one unit chowk","1 unit chowk","one unit"], near:["satellite town","model town","cantt"]},
+  "muhammadia colony":{label:"Muhammadia Colony", aliases:["muhammadia colony","mohammadia colony"], near:["railway road","faisal colony"]},
+  "darbar road":{label:"Darbar Road", aliases:["darbar road","darbar rd","darbar"], near:["cantt"]},
+  "bus stand":{label:"Bus Stand", aliases:["bus stand","faisal movers"], near:["goheer town","gulberg colony"]},
+  "wapda ground":{label:"Wapda Ground", aliases:["wapda ground","wapda"], near:["faisal colony","railway road"]}
+};
+function normText(t){
+  return (" "+(t||"").toLowerCase().replace(/[-_.,/]/g," ").replace(/\s+/g," ")+" ");
+}
+function areaTags(h){
+  // Hostel ke ilaqay ki pehchan us ke naam, area aur patay se.
+  var hay = normText(h.name+" "+h.area+" "+(h.address||""));
+  var tags = [];
+  for(var key in AREA_INFO){
+    var aliases = AREA_INFO[key].aliases;
+    for(var i=0;i<aliases.length;i++){
+      if(hay.indexOf(" "+aliases[i]+" ")!==-1 || hay.indexOf(" "+aliases[i])!==-1){ tags.push(key); break; }
+    }
+  }
+  return tags;
+}
+function queryArea(q){
+  // Search mein likha ilaqa pehchano, spelling thodi mukhtalif ho tab bhi.
+  var nq = normText(q).trim();
+  if(!nq) return null;
+  var best = null, bestLen = 0;
+  for(var key in AREA_INFO){
+    var aliases = AREA_INFO[key].aliases;
+    for(var i=0;i<aliases.length;i++){
+      var a = aliases[i];
+      if((nq===a || nq.indexOf(a)!==-1 || (a.length>=5 && a.indexOf(nq)!==-1)) && a.length>bestLen){
+        best = key; bestLen = a.length;
+      }
+    }
+  }
+  return best;
+}
+function areaScore(h, loc){
+  var locArea = queryArea(loc);
+  if(!locArea) return h.area===loc ? 0 : 1;
+  var tags = areaTags(h);
+  if(tags.indexOf(locArea)!==-1) return 0;
+  var near = AREA_INFO[locArea].near;
+  for(var i=0;i<near.length;i++){ if(tags.indexOf(near[i])!==-1) return 1; }
+  return 2;
+}
+function searchScore(h, q, qArea){
+  // 0 = naam mila, 1 = wohi ilaqa, 2 = qareebi ilaqa, -1 = nahi mila
+  var nq = normText(q).trim();
+  if(!nq) return 3;
+  if(normText(h.name).indexOf(nq)!==-1) return 0;
+  if(qArea){
+    var tags = areaTags(h);
+    if(tags.indexOf(qArea)!==-1) return 1;
+    var near = AREA_INFO[qArea].near;
+    for(var i=0;i<near.length;i++){ if(tags.indexOf(near[i])!==-1) return 2; }
+    return -1;
+  }
+  var hay = normText(h.name+" "+h.area+" "+(h.address||""));
+  return hay.indexOf(nq)!==-1 ? 1 : -1;
+}
+function activeFilterLabels(){
+  var labels = {ac:"AC",food:"Apna Mess",transport:"Transport",wifi:"WiFi",ups:"Generator/UPS",bath:"Attached Bath",sec:"High Security"};
+  var out = [];
+  for(var k in labels){ if(state[k]) out.push(labels[k]); }
+  if(state.maxPrice) out.push("Rs "+state.maxPrice.toLocaleString()+" tak kiraya");
+  return out;
+}
+function matchesFilters(h){
+  if(state.maxPrice && !(h.rent && h.rent<=state.maxPrice)) return false;
+  if(state.ac && !h.fac.ac) return false;
+  if(state.food && !h.fac.food) return false;
+  if(state.transport && !h.fac.transport) return false;
+  if(state.wifi && !h.fac.wifi) return false;
+  if(state.ups && !h.fac.ups) return false;
+  if(state.bath && !h.fac.bath) return false;
+  if(state.sec && h.security!=="High") return false;
+  return true;
+}
+function setView(v){
+  state.view = v;
+  document.getElementById("view-card").classList.toggle("sel", v==="card");
+  document.getElementById("view-list").classList.toggle("sel", v==="list");
+  renderList();
+}
+function clearAllFilters(){
+  state.maxPrice = 0;
+  ["ac","food","transport","wifi","ups","bath","sec"].forEach(function(k){ state[k]=false; });
+  document.querySelectorAll("#facFilters .chip").forEach(function(c){ c.classList.remove("sel"); });
+  document.querySelectorAll("#priceFilters .chip").forEach(function(c){
+    c.classList.toggle("sel", c.getAttribute("data-price")==="0");
+  });
+  state.query = "";
+  document.getElementById("searchBox").value = "";
+  renderList();
+}
+function listRowHtml(h,i){
+  var e164 = phoneE164(h);
+  return '<div class="listrow" style="animation-delay:'+Math.min(i*35,300)+'ms" onclick="showDetail('+h.id+')">' +
+    '<div class="avatar" style="'+photoStyle(h)+'">'+h.name.trim().charAt(0).toUpperCase()+'</div>' +
+    '<div class="info"><h3>'+h.name+'</h3>' +
+    '<div class="sub">📍 '+h.area+' · '+ratingLine(h)+'</div>' +
+    '<div class="sub">'+(h.rent ? 'Rs '+h.rent.toLocaleString()+' / mahina' : 'Kiraya: Malik se confirm karo') +
+      (h.real ? ' · Google par mojood — tasdeeq baqi' : '')+'</div></div>' +
+    (e164 ? '<a class="callbtn" href="tel:'+e164+'" onclick="event.stopPropagation()">📞 Call</a>'
+          : '<span class="nocall">Number mojood nahi</span>') +
+    '</div>';
+}
+function cardHtml(h,i){
+  var e164 = phoneE164(h);
+  return '<div class="card" style="animation-delay:'+Math.min(i*45,360)+'ms" onclick="showDetail('+h.id+')" onpointermove="tiltCard(event,this)" onpointerleave="untiltCard(this)">' +
+    '<div class="photo" style="'+photoStyle(h)+'"><div class="initial">'+h.name.trim().charAt(0).toUpperCase()+'</div>' +
+    '<div class="miniroom"><div class="mr rear"></div><div class="mr left"></div><div class="mr floor"></div><div class="mr window"></div><div class="mr bed"></div></div>' +
+    '<span class="photonote">📷 Tasveer ki jagah — asal tasveer malik dega</span></div>' +
+    '<div class="cardbody"><h3>'+h.name+'</h3>' +
+      (h.real ? '<span class="badge google">Google par mojood — malik se tasdeeq baqi</span>'
+              : '<span class="badge '+(h.security==="High"?"high":"medium")+'">🛡️ '+h.security+' Security</span> ' +
+                (h.verified ? '<span class="badge verified">✅ Verified</span>' : '<span class="badge medium">Ghair-tasdeeq-shuda</span>')) +
+    '<div class="meta">📍 '+(h.address||h.area)+'<br>📞 '+h.contact+'</div>' +
+    '<div class="price">'+(h.rent ? 'Rs '+h.rent.toLocaleString()+' / mahina' : 'Kiraya: Malik se confirm karo')+'</div>' +
+    '<div class="meta">'+ratingLine(h)+'</div>' +
+    '<div class="fac">'+(h.real ? '<span>Facilities: Malik se confirm karo</span>' : facChips(h))+'</div>' +
+    (e164 ? '<div class="cardactions"><a class="call" href="tel:'+e164+'" onclick="event.stopPropagation()">📞 Call</a><a class="wa" href="https://wa.me/'+e164.replace("+","")+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 WhatsApp</a></div>' : '') +
+    '</div></div>';
+}
+function ratingLine(h){
+  return h.ratingCount ? stars(avgRating(h))+' '+avgRating(h).toFixed(1)+' ('+h.ratingCount+' ratings)'
+                       : '☆ Abhi koi rating nahi';
+}
+function transportLine(h){
+  if(h.real) return 'Malik se confirm karo';
+  if(!h.fac.transport) return 'Nahi hai';
+  var parts = [];
+  if(h.transportRoute) parts.push(h.transportRoute);
+  if(h.transportTime) parts.push(h.transportTime);
+  return 'Hai ✓' + (parts.length ? ' — '+parts.join(' · ') : '');
+}
+function renderList(){
+  var loc = document.getElementById("loc").value;
+  var name = document.getElementById("name").value.trim();
+  document.getElementById("listTitle").textContent =
+    (state.gender==="girl" ? "👧 Qareebi Girls Hostel" : "👦 Qareebi Boys Hostel");
+  var q = state.query.trim();
+  var qArea = queryArea(q);
+  document.getElementById("listHint").textContent =
+    (name ? name+" — " : "") + loc + " ke hisaab se tartib hai (usi ilaqay walay pehle). " +
+    (qArea ? "Search: "+AREA_INFO[qArea].label+" aur us ke qareebi ilaqay walay hostel dikh rahe hain. " : "") +
+    "Naam, pata aur phone Google/places se hain; kiraya aur facilities malik se confirm karo.";
+  var scored = HOSTELS.filter(function(h){ return h.gender===state.gender; })
+    .map(function(h){ return {h:h, s:searchScore(h,q,qArea)}; })
+    .filter(function(x){ return x.s!==-1 && matchesFilters(x.h); })
+    .sort(function(a,b){
+      return a.s-b.s || areaScore(a.h,loc)-areaScore(b.h,loc) || a.h.name.localeCompare(b.h.name);
+    });
+  var list = scored.map(function(x){ return x.h; });
+  document.getElementById("listCount").textContent =
+    list.length + (list.length===1 ? " hostel mila" : " hostel mile");
+  var box = document.getElementById("cards");
+  if(!list.length){
+    var fl = activeFilterLabels();
+    box.innerHTML = '<div class="empty">Is search/filter par koi hostel nahi mila.' +
+      (fl.length ? '<br><br>Tum ne ye select kiya hai: <b>'+fl.join(" + ")+'</b>.<br>' +
+        'Asal 37 hostelon ki facilities (AC, mess, transport waghera) abhi malik se tasdeeq baqi hain, ' +
+        'is liye facility filter lagane par wo nazar nahi aate. Jab malik apni listing mein ye cheezein bharega, ' +
+        'tab wo hostel is filter mein aayega.' : '<br>Naam ya ilaqa dobara check karke likho, maslan "Satellite Town" ya "Faisal Colony".') +
+      '<br><br><button class="chip" id="emptyClearBtn" onclick="clearAllFilters()">🧹 Filter aur search saaf karo</button></div>';
+    return;
+  }
+  box.innerHTML = list.map(function(h,i){
+    return state.view==="list" ? listRowHtml(h,i) : cardHtml(h,i);
+  }).join("");
+}
+function setPrice(btn){
+  state.maxPrice = parseInt(btn.getAttribute("data-price"),10);
+  var chips = document.querySelectorAll("#priceFilters .chip");
+  chips.forEach(function(c){ c.classList.toggle("sel", c===btn); });
+  renderList();
+}
+function toggleFilter(key, btn){
+  state[key] = !state[key];
+  btn.classList.toggle("sel", state[key]);
+  renderList();
+}
+function yn(v){
+  if(v===null || v===undefined) return '<b class="no">Malik se confirm karo</b>';
+  return v ? '<b class="yes">Hai ✓</b>' : '<b class="no">Nahi ✗</b>';
+}
+function phoneE164(h){
+  var e164 = h.phoneE164;
+  if(!e164 && h.contact){
+    var digits = h.contact.replace(/[^0-9]/g,"");
+    if(/^03[0-9]{9}$/.test(digits)) e164 = "+92"+digits.slice(1);
+    else if(/^923[0-9]{9}$/.test(digits)) e164 = "+"+digits;
+  }
+  return e164;
+}
+function contactActions(h){
+  var e164 = phoneE164(h);
+  if(e164){
+    return '<div class="stickybar"><div class="actions">' +
+      '<a class="call" id="callBtn" href="tel:'+e164+'">📞 Call Karo</a>' +
+      '<a class="wa" id="waBtn" href="https://wa.me/'+e164.replace("+","")+'" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>';
+  }
+  return '<div class="note warn">📞 '+(h.real ? 'Is hostel ka number Google par mojood nahi — malik se confirm karo.' : 'Is listing ka asal number nahi diya gaya.')+'</div>';
+}
+function showDetail(id){
+  var h = HOSTELS.filter(function(x){ return x.id===id; })[0];
+  document.getElementById("detail").innerHTML =
+    galleryHtml(h) +
+    '<h2 style="margin-top:14px">'+h.name+' ' +
+      (h.real ? '<span class="badge google">Google par mojood — malik se tasdeeq baqi</span>'
+              : '<span class="badge '+(h.security==="High"?"high":"medium")+'">🛡️ '+h.security+' Security</span> ' +
+                (h.verified ? '<span class="badge verified">✅ Verified Hostel</span>' : '<span class="badge medium">Ghair-tasdeeq-shuda</span>')) + '</h2>' +
+    '<div class="meta">📍 '+(h.address||(h.area+", Bahawalpur"))+'<br>🛏️ Kamray/seats: '+h.seats+'</div>' +
+    '<div class="price">'+(h.rent ? 'Rs '+h.rent.toLocaleString()+' / mahina · Advance Rs '+h.advance.toLocaleString()
+                                   : 'Kiraya aur advance: Malik se confirm karo')+'</div>' +
+    '<h2 style="margin-top:18px">Sahulatein (Facilities)</h2><div class="fac">'+
+      (h.real ? '<span>Facilities: Malik se confirm karo</span>' : facChips(h))+'</div>' +
+    '<h2 style="margin-top:18px">🛡️ Security Checklist</h2><ul class="check">' +
+      '<li>CCTV camera '+yn(h.sec.cctv)+'</li>' +
+      '<li>Guard (chowkidar) '+yn(h.sec.guard)+'</li>' +
+      '<li>Biometric entry (angootha) '+yn(h.sec.biometric)+'</li>' +
+      '<li>Warden <b>'+h.sec.warden+'</b></li>' +
+      '<li>Gate band honay ka waqt <b>'+h.sec.gate+'</b></li>' +
+      '<li>Visitor (mehman) ka rule <b>'+h.sec.visitor+'</b></li>' +
+    '</ul>' +
+    '<ul class="check"><li>🚌 Transport (university/college aanay janay) <b>'+transportLine(h)+'</b></li>' +
+    '<li>🍛 Khane ka menu/timing <b>'+(h.menu||'Malik se confirm karo')+'</b></li><li>📜 Rules <b>'+(h.rules||'Malik se confirm karo')+'</b></li><li>🧕 Warden <b>'+(h.wardenName||'Malik se confirm karo')+'</b></li><li>🛏️ Khaali seats <b>'+(h.seats||'Malik se confirm karo')+'</b></li></ul>' +
+    '<div class="note">📞 Contact number: <b>'+h.contact+'</b>'+(h.real ? ' (Google/places se liya gaya hai — call karke malik se tasdeeq kar lo)' : '')+'</div>' +
+    contactActions(h) +
+    '<div class="actions"><button class="report" onclick="alert(\'Report darj ho gayi (demo). Asal app mein report team ke paas jayegi aur listing rok di jayegi.\')">🚩 Report Karo</button></div>' +
+    ratingSection(h) +
+    '<div class="note warn">Advance dene se pehle hostel khud ja kar dekho, kamra aur security apni aankh se check karo.</div>';
+  go("detail");
+  attachDrag("roomScene","room3d",-24,-13);
+}
+
+// ---------- Rating aur comments ----------
+var myRatings = {};
+var demoUser = {gmailVerified:false, stayVerified:false, oldActive:false};
+var galleryIdx = {}; // hostelId -> true (ek student, ek hostel, ek rating)
+var BAD_WORDS = ["gaali","gali","bewaqoof","fraud hai","loot","chor hai","spam","free paisay","click karo","whatsapp par paisay"];
+function avgRating(h){ return h.ratingCount ? h.ratingSum/h.ratingCount : 0; }
+function ratingSummaryHtml(h){
+  return h.ratingCount ? stars(avgRating(h))+' <b>'+avgRating(h).toFixed(1)+' / 5</b> · kul '+h.ratingCount+' ratings'
+                       : '☆ <b>Abhi koi rating nahi</b> — pehli rating wohi dega jo yahan 30 din raha ho (verified stay).';
+}
+function stars(r){ var full=Math.round(r), out=""; for(var i=1;i<=5;i++) out += (i<=full?"⭐":"☆"); return out; }
+function ratingSection(h){
+  var comments = h.comments.map(function(c,idx){
+    return '<li><b style="float:none">'+c.name+'</b> <span class="badge '+(c.badge==="Verified Resident"?"verified":"medium")+'">'+c.badge+'</span>' +
+      (c.suspect ? ' <span class="badge medium">⚠️ Shak hai — jaanch mein</span>' : '') +
+      '<br><span style="color:#4a5a73;font-size:12.5px">'+c.date+'</span><br>'+c.text +
+      '<br><button class="chip" style="margin-top:7px" onclick="reportComment('+h.id+','+idx+')">🚩 Report</button>' +
+      (c.reply ? '<div class="note" style="margin:9px 0 0">🏢 <b>Malik ka jawab:</b> '+c.reply+'</div>' : '') +
+      '<div style="margin-top:9px"><input type="text" id="reply-'+h.id+'-'+idx+'" placeholder="Malik ka jawab likho (demo)">' +
+      '<button class="chip" style="margin-top:7px" onclick="ownerReply('+h.id+','+idx+')">🏢 Jawab Do</button></div></li>';
+  }).join("");
+  return '<h2 style="margin-top:20px">⭐ Rating aur Comments</h2>' +
+    '<div class="note" id="ratingSummary">'+ratingSummaryHtml(h)+'</div>' +
+    '<div class="note" id="verifyBox">'+verifyBoxHtml()+'</div>' +
+    '<label>Apni rating do (ek student, ek hostel, sirf ek dafa)</label>' +
+    '<div class="choice" id="starBtns">' +
+      [1,2,3,4,5].map(function(n){ return '<button onclick="giveRating('+h.id+','+n+')">'+n+' ⭐</button>'; }).join("") +
+    '</div><div id="ratingMsg"></div>' +
+    '<label for="commentText">Apna comment likho (sach aur tameez se)</label>' +
+    '<input type="text" id="commentText" placeholder="Maslan: Khana acha hai, warden madadgar hai">' +
+    '<button class="bigbtn" id="commentBtn" onclick="addComment('+h.id+')">Comment Lagao</button>' +
+    '<div id="commentMsg"></div>' +
+    '<ul class="check" id="commentList" style="margin-top:14px">'+(comments || '<li>Abhi koi comment nahi.</li>')+'</ul>' +
+    '<button class="bigbtn ghost" onclick="disputeRating('+h.id+')">⚖️ Rating par Aitraaz (Malik ke liye)</button>' +
+    '<button class="bigbtn ghost" onclick="alert(\'Demo hai. Asal app mein ye Google ka page kholega jahan tum khud rating doge. App se rating khud-ba-khud Google par nahi jaati.\')">⭐ Google par rating do</button>' +
+    '<p class="hint" style="margin-top:8px">Ye button Google ka page kholega jahan student khud rating dega — app se rating khud-ba-khud Google par nahi jaati.</p>';
+}
+function giveRating(id, n){
+  var h = HOSTELS.filter(function(x){return x.id===id;})[0];
+  var msg = document.getElementById("ratingMsg");
+  if(!demoUser.gmailVerified){
+    msg.innerHTML = '<div class="note warn">⛔ Rating ruk gayi: pehle apni asal Gmail app mein register aur verify karo. Baghair verified Gmail ke rating nahi khulti.</div>';
+    return;
+  }
+  if(!demoUser.stayVerified){
+    msg.innerHTML = '<div class="note warn">⛔ Rating ruk gayi: rating ke liye is hostel mein kam az kam 30 din rehna zaroori hai (verified stay, warden ki tasdeeq ke saath). Naya user aate hi bad rating nahi de sakta.</div>';
+    return;
+  }
+  if(myRatings[id]){
+    msg.innerHTML = '<div class="note warn">⛔ Tum is hostel ko pehle hi rating de chuke ho. Fake rating rokne ke liye ek student ek hostel ko sirf ek dafa rating de sakta hai.</div>';
+    return;
+  }
+  myRatings[id] = n;
+  if(!demoUser.oldActive){
+    msg.innerHTML = '<div class="note warn">🕵️ Tum naye user ho, is liye tumhari '+n+' ⭐ rating pehle jaanch mein gayi hai aur foran gin-ti mein nahi aayegi. Purane, ache aur active user ki rating ka wazan zyada hota hai.</div>';
+    return;
+  }
+  h.ratingSum += n; h.ratingCount += 1;
+  document.getElementById("ratingSummary").innerHTML = ratingSummaryHtml(h);
+  msg.innerHTML = '<div class="note">✅ Shukriya! Tumhari '+n+' ⭐ rating lag gayi.</div>';
+}
+function addComment(id){
+  var h = HOSTELS.filter(function(x){return x.id===id;})[0];
+  var input = document.getElementById("commentText");
+  var text = input.value.trim();
+  var msg = document.getElementById("commentMsg");
+  if(!text){ msg.innerHTML = '<div class="note warn">Pehle comment likho.</div>'; return; }
+  if(!demoUser.gmailVerified){
+    msg.innerHTML = '<div class="note warn">⛔ Comment ruk gaya: pehle apni asal Gmail verify karo.</div>';
+    return;
+  }
+  if(!demoUser.stayVerified){
+    msg.innerHTML = '<div class="note warn">⛔ Comment ruk gaya: comment ke liye is hostel mein 30 din ka verified stay zaroori hai.</div>';
+    return;
+  }
+  var low = text.toLowerCase();
+  for(var i=0;i<BAD_WORDS.length;i++){
+    if(low.indexOf(BAD_WORDS[i]) !== -1){
+      msg.innerHTML = '<div class="note warn">⛔ Comment ruk gaya: is mein gaali/spam wala lafz hai ("'+BAD_WORDS[i]+'"). Tameez se, sach likho — phir comment lagega.</div>';
+      return;
+    }
+  }
+  if(h.comments.some(function(c){ return c.mine; })){
+    msg.innerHTML = '<div class="note warn">⛔ Tum is hostel par pehle hi comment kar chuke ho. Fake comments rokne ke liye ek student ka ek hi comment lagta hai.</div>';
+    return;
+  }
+  var duplicate = h.comments.some(function(c){ return c.text.toLowerCase().indexOf(low) !== -1 || low.indexOf(c.text.toLowerCase().slice(0,25)) !== -1; });
+  h.comments.unshift({name:(document.getElementById("name").value.trim()||"Student"), badge:"Visitor", date:"Aaj", text:text, suspect:duplicate, mine:true});
+  input.value = "";
+  showDetail(id);
+  document.getElementById("commentMsg").innerHTML = duplicate
+    ? '<div class="note warn">⚠️ Comment lag gaya lekin is par "Shak hai" ka nishan laga hai kyun ke ye pehle walay comment jaisa hai. Jaanch ke baad nishan hat jayega.</div>'
+    : '<div class="note">✅ Comment lag gaya.</div>';
+}
+function reportComment(id, idx){
+  var h = HOSTELS.filter(function(x){return x.id===id;})[0];
+  h.comments[idx].suspect = true;
+  showDetail(id);
+  document.getElementById("commentMsg").innerHTML = '<div class="note warn">🚩 Report darj ho gayi. Asal app mein report honay par comment jaanch tak chhup jayega.</div>';
+}
+
+
+function galleryHtml(h){
+  var idx = galleryIdx[h.id]||0;
+  var labels=["Kamra","Study Room","Bistar","Khirki"];
+  return '<div class="roomwrap"><div class="roomscene" id="roomScene" aria-label="3D kamra preview">' +
+    '<div class="room3d" id="room3d"><div class="rp rear"></div><div class="rp left"></div><div class="rp right"></div><div class="rp floor"></div><div class="rp window"></div><div class="rp poster"></div><div class="rp bed"></div><div class="rp desk"></div><div class="rp lamp"></div></div></div>' +
+    '<div class="gallerymeta"><span>🧊 3D kamra — ungli se ghuma kar dekho<br>Ye namuna manzar hai, asal tasveer malik dega.</span><span class="pill" id="galleryCount">'+(idx+1)+'/4 · '+labels[idx]+'</span></div></div>' +
+    '<div class="actions"><button class="call" onclick="moveGallery('+h.id+',-1)">← Pehli</button>' +
+    '<button class="wa" onclick="moveGallery('+h.id+',1)">Agli →</button></div>' +
+    '<p class="hint" style="margin-top:6px">Tasveerein app ke andar hi dekho, bahar jaane ki zaroorat nahi.</p>';
+}
+function moveGallery(id,dir){
+  galleryIdx[id]=(((galleryIdx[id]||0)+dir)%4+4)%4;
+  showDetail(id);
+}
+function verifyGmailDemo(){
+  demoUser.gmailVerified=true;
+  document.getElementById("ratingMsg").innerHTML='<div class="note">✅ Gmail verify ho gayi (demo). Ab 30 din stay ki tasdeeq bhi chahiye rating ke liye.</div>';
+  refreshVerifyBox();
+}
+function verifyStayDemo(){
+  demoUser.stayVerified=true;
+  document.getElementById("ratingMsg").innerHTML='<div class="note">✅ 30 din stay ki tasdeeq ho gayi (demo, warden ki tasdeeq ke saath). Ab rating de sakte ho.</div>';
+  refreshVerifyBox();
+}
+function toggleOldUser(){
+  demoUser.oldActive=!demoUser.oldActive;
+  refreshVerifyBox();
+}
+function refreshVerifyBox(){
+  var box=document.getElementById("verifyBox");
+  if(box) box.innerHTML=verifyBoxHtml();
+}
+function verifyBoxHtml(){
+  return '<b>Rating dene se pehle (demo):</b><br>' +
+    (demoUser.gmailVerified?'✅ Gmail verified':'❌ Gmail verify nahi')+' · '+
+    (demoUser.stayVerified?'✅ 30 din stay verified':'❌ 30 din stay verified nahi')+' · '+
+    (demoUser.oldActive?'⭐ Purana active user (wazan zyada)':'🆕 Naya user (rating jaanch mein jayegi)') +
+    '<div class="actions"><button class="call" onclick="verifyGmailDemo()">📧 Gmail Verify (demo)</button>' +
+    '<button class="wa" onclick="verifyStayDemo()">🏠 30 Din Stay (demo)</button></div>' +
+    '<div class="actions"><button class="report" style="color:#0b5cad;border-color:#bcd6f5 !important" onclick="toggleOldUser()">Purana / Naya User Badlo (demo)</button></div>';
+}
+function ownerReply(id,idx){
+  var input=document.getElementById("reply-"+id+"-"+idx);
+  var text=input.value.trim();
+  if(!text){ alert("Pehle jawab likho."); return; }
+  var h=HOSTELS.filter(function(x){return x.id===id;})[0];
+  h.comments[idx].reply=text;
+  showDetail(id);
+}
+function disputeRating(id){
+  document.getElementById("ratingMsg").innerHTML='<div class="note warn">⚖️ Aitraaz (dispute) darj ho gaya (demo). Asal app mein team rating ki jaanch karegi, malik ko jawab ka mauqa milega, aur listing baghair wajah nahi hatayi jayegi.</div>';
+}
+
+// ---------- Hostel Malik ----------
+var owner = {gender:"", hue:210, editingId:null};
+function setOwnerGender(g){
+  owner.gender = g;
+  document.getElementById("o-girl").classList.toggle("sel", g==="girl");
+  document.getElementById("o-boy").classList.toggle("sel", g==="boy");
+}
+function toggleOwnerChip(btn){ btn.classList.toggle("sel"); }
+function setOwnerHue(btn){
+  owner.hue = parseInt(btn.getAttribute("data-hue"),10);
+  document.querySelectorAll("#o-photo button").forEach(function(b){ b.classList.toggle("sel", b===btn); });
+}
+function chipValues(containerId, attr){
+  var out = {};
+  document.querySelectorAll("#"+containerId+" .chip").forEach(function(c){
+    out[c.getAttribute(attr)] = c.classList.contains("sel") ? 1 : 0;
+  });
+  return out;
+}
+function saveOwnerListing(){
+  var name = document.getElementById("o-name").value.trim();
+  var rent = parseInt(document.getElementById("o-rent").value,10);
+  var result = document.getElementById("ownerResult");
+  if(!name || !owner.gender || !rent){
+    result.innerHTML = '<div class="note warn">Naam, Girls/Boys aur kiraya zaroor bharo.</div>';
+    return;
+  }
+  var fac = chipValues("o-fac","data-fac");
+  var secChips = chipValues("o-sec","data-sec");
+  var secScore = (secChips.cctv||0)+(secChips.guard||0)+(secChips.biometric||0);
+  var area = document.getElementById("o-area").value;
+  var data = {
+    gender: owner.gender, name: name, area: area, xy: AREAS[area].slice(),
+    rent: rent, advance: parseInt(document.getElementById("o-advance").value,10)||rent,
+    security: secScore>=2 ? "High" : "Medium", verified:false, fac:fac,
+    sec:{cctv:secChips.cctv||0, guard:secChips.guard||0, biometric:secChips.biometric||0,
+      warden: document.getElementById("o-warden").value.trim()||"Warden",
+      gate: document.getElementById("o-gate").value.trim()||"—",
+      visitor: document.getElementById("o-rules").value.trim()||"—"},
+    hue: owner.hue, rooms: document.getElementById("o-seats").value.trim()||"—",
+    seats: document.getElementById("o-seats").value.trim()||"—",
+    transportRoute: document.getElementById("o-transport-route").value.trim(),
+    transportTime: document.getElementById("o-transport-time").value.trim(),
+    menu: document.getElementById("o-menu").value.trim()||"—",
+    rules: document.getElementById("o-rules").value.trim()||"—",
+    wardenName: document.getElementById("o-warden").value.trim()||"—",
+    contact: document.getElementById("o-contact").value.trim()||"Number nahi diya",
+    address: area+", Bahawalpur", real:false, phoneE164:null,
+    mine:true
+  };
+  if(owner.editingId){
+    var old = HOSTELS.filter(function(x){return x.id===owner.editingId;})[0];
+    Object.assign(old, data);
+    result.innerHTML = '<div class="note">✅ Listing badal gayi: <b>'+name+'</b> — ab students ki list mein nayi maloomat nazar aayegi.</div>';
+    owner.editingId = null;
+    document.getElementById("ownerSaveBtn").textContent = "Listing Lagao ✓";
+  } else {
+    data.id = Math.max.apply(null, HOSTELS.map(function(x){return x.id;})) + 1;
+    data.ratingSum = 0; data.ratingCount = 0; data.comments = [];
+    HOSTELS.unshift(data);
+    result.innerHTML = '<div class="note">✅ Listing lag gayi: <b>'+name+'</b> ('+(data.gender==="girl"?"Girls":"Boys")+', '+area+', Rs '+rent.toLocaleString()+'/mahina). Ye foran students ki list mein aa gayi hai. Verified badge jaanch ke baad milega.</div>';
+  }
+  renderMyListings();
+}
+function renderMyListings(){
+  var mine = HOSTELS.filter(function(h){ return h.mine; });
+  var box = document.getElementById("myListings");
+  if(!mine.length){ box.innerHTML = '<p class="hint">Abhi koi listing nahi lagayi.</p>'; return; }
+  box.innerHTML = mine.map(function(h){
+    return '<div class="card"><div class="photo" style="'+photoStyle(h)+'">📷 Tumhari listing — asal tasveer malik dega</div>' +
+      '<div class="cardbody"><h3>'+h.name+' <span class="badge medium">Ghair-tasdeeq-shuda</span></h3>' +
+      '<div class="meta">📍 '+h.area+' · '+(h.gender==="girl"?"Girls":"Boys")+' · 🛏️ '+h.seats+'</div>' +
+      '<div class="price">Rs '+h.rent.toLocaleString()+' / mahina</div>' +
+      '<div class="actions"><button class="call" onclick="showDetail('+h.id+')">👁️ Dekho</button>' +
+      '<button class="wa" onclick="editListing('+h.id+')">✏️ Badlo</button></div></div></div>';
+  }).join("");
+}
+function editListing(id){
+  var h = HOSTELS.filter(function(x){return x.id===id;})[0];
+  owner.editingId = id;
+  setOwnerGender(h.gender);
+  document.getElementById("o-name").value = h.name;
+  document.getElementById("o-area").value = h.area;
+  document.getElementById("o-rent").value = h.rent;
+  document.getElementById("o-advance").value = h.advance;
+  document.getElementById("o-seats").value = h.seats;
+  document.getElementById("o-transport-route").value = h.transportRoute||"";
+  document.getElementById("o-transport-time").value = h.transportTime||"";
+  document.getElementById("o-menu").value = h.menu;
+  document.getElementById("o-gate").value = h.sec.gate;
+  document.getElementById("o-rules").value = h.rules;
+  document.getElementById("o-warden").value = h.wardenName;
+  document.getElementById("o-contact").value = h.contact;
+  document.querySelectorAll("#o-fac .chip").forEach(function(c){ c.classList.toggle("sel", !!h.fac[c.getAttribute("data-fac")]); });
+  document.querySelectorAll("#o-sec .chip").forEach(function(c){ c.classList.toggle("sel", !!h.sec[c.getAttribute("data-sec")]); });
+  document.getElementById("ownerSaveBtn").textContent = "Tabdeeli Save Karo ✓";
+  go("malik");
+  window.scrollTo(0,0);
+}
+function runOwnerTest(){
+  setOwnerGender("girl");
+  document.getElementById("o-name").value = "Sample Al-Noor Girls Hostel";
+  document.getElementById("o-area").value = "Railway Campus Bahawalpur";
+  document.getElementById("o-rent").value = "10000";
+  document.getElementById("o-advance").value = "10000";
+  document.getElementById("o-seats").value = "4 seats khaali, 2 larkiyan / kamra";
+  document.getElementById("o-transport-route").value = "Islamia University Abbasia + Baghdad Campus, QAMC";
+  document.getElementById("o-transport-time").value = "Subah 7:30 jati hai, dopahar 2:30 wapas";
+  document.getElementById("o-menu").value = "Nashta 7-9, dopahar 1-2, raat 8-9";
+  document.getElementById("o-gate").value = "Raat 9:30 baje";
+  document.getElementById("o-rules").value = "Visitor sirf khandan, warden ki ijazat se";
+  document.getElementById("o-warden").value = "Baji Shazia";
+  document.getElementById("o-contact").value = "03XX-XXXXXXX";
+  document.querySelectorAll("#o-fac .chip").forEach(function(c){ c.classList.toggle("sel", ["wifi","food","ac","transport","ups","study"].indexOf(c.getAttribute("data-fac"))!==-1); });
+  document.querySelectorAll("#o-sec .chip").forEach(function(c){ c.classList.toggle("sel", ["cctv","guard"].indexOf(c.getAttribute("data-sec"))!==-1); });
+  saveOwnerListing();
+}
+
+
+function setSearch(v){ state.query=v; renderList(); }
+function toggleTheme(){
+  var dark=document.body.classList.toggle("dark");
+  document.getElementById("themeBtn").textContent=dark?"☀️ Light":"🌙 Dark";
+}
+function tiltCard(ev,card){
+  var r=card.getBoundingClientRect();
+  var x=(ev.clientX-r.left)/r.width-.5, y=(ev.clientY-r.top)/r.height-.5;
+  card.style.transform="perspective(800px) rotateX("+(-y*6).toFixed(2)+"deg) rotateY("+(x*7).toFixed(2)+"deg) translateY(-2px)";
+}
+function untiltCard(card){ card.style.transform=""; }
+function attachDrag(sceneId,targetId,startY,startX){
+  var scene=document.getElementById(sceneId), target=document.getElementById(targetId);
+  if(!scene||!target) return;
+  var dragging=false,lastX=0,lastY=0,ry=startY,rx=startX;
+  target.dataset.ry=ry; target.dataset.rx=rx;
+  scene.addEventListener("pointerdown",function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;target.classList.remove("spin");if(scene.setPointerCapture)scene.setPointerCapture(e.pointerId);});
+  scene.addEventListener("pointermove",function(e){
+    if(!dragging) return;
+    ry+=(e.clientX-lastX)*.55; rx-=(e.clientY-lastY)*.35;
+    rx=Math.max(-38,Math.min(8,rx)); if(sceneId==='roomScene') ry=Math.max(-58,Math.min(28,ry)); if(sceneId==='buildingScene'){ ry=Math.max(-25,Math.min(25,ry)); rx=Math.max(-18,Math.min(-4,rx)); } lastX=e.clientX; lastY=e.clientY;
+    target.style.transform="rotateX("+rx+"deg) rotateY("+ry+"deg)";
+    target.dataset.ry=ry; target.dataset.rx=rx;
+  });
+  ["pointerup","pointercancel","pointerleave"].forEach(function(t){scene.addEventListener(t,function(){dragging=false;});});
+}
+attachDrag("buildingScene","building3d",-18,-10);
+
+// ---------- Language: English (default) / Urdu ----------
+var LANG = "en";
+try{ var savedLang = localStorage.getItem("hostelnest-lang"); if(savedLang==="ur"||savedLang==="en") LANG = savedLang; }catch(e){}
+var I18N = [["ℹ️ Is app mein ", "ℹ️ This app has ", "ℹ️ اس ایپ میں "], ["37 asal Bahawalpur hostel", "37 real Bahawalpur hostels", "بہاولپور کے 37 اصل ہاسٹل"], [" hain (24 girls, 13 boys) — naam, pata aur phone Google/places se liye gaye hain. Har hostel par ", " (24 girls, 13 boys) — name, address and phone are taken from Google/places. Every hostel is marked ", " ہیں (24 گرلز، 13 بوائز) — نام، پتہ اور فون گوگل/پلیسر سے لیے گئے ہیں۔ ہر ہاسٹل پر "], ["\"Google par mojood — malik se tasdeeq baqi\"", "\"Listed on Google — owner verification pending\"", "\"گوگل پر موجود — مالک سے تصدیق باقی\""], [" likha hai: kiraya, facilities, security aur tasveer malik se confirm karo.", " — confirm rent, facilities, security and photos with the owner.", " لکھا ہے: کرایہ، سہولتیں، سیکیورٹی اور تصویر مالک سے کنفرم کرو۔"], ["Student ka ghar, sheher ke dil mein", "A student's home, in the heart of the city", "طالب علم کا گھر، شہر کے دل میں"], ["Bahawalpur ke asal girls aur boys hostel — security, rating ke usool aur seedha malik se rabta, sab ek app mein.", "Real girls and boys hostels in Bahawalpur — security, fair rating rules and direct contact with the owner, all in one app.", "بہاولپور کے اصل گرلز اور بوائز ہاسٹل — سیکیورٹی، ریٹنگ کے اصول اور مالک سے سیدھا رابطہ، سب ایک ایپ میں۔"], ["👆 3D imarat ko ungli se ghumao", "👆 Drag to rotate the 3D building", "👆 3D عمارت کو انگلی سے گھماؤ"], ["Asal hostel", "Real hostels", "اصل ہاسٹل"], ["30 din", "30 days", "30 دن"], ["Rating usool", "Rating rule", "ریٹنگ اصول"], ["Pehle apni profile banao", "First, create your profile", "پہلے اپنی پروفائل بناؤ"], ["Profile ke mutabiq hi hostel nazar aayenge — girls ko sirf girls hostel, boys ko sirf boys hostel.", "You will only see hostels that match your profile — girls see only girls hostels, boys see only boys hostels.", "پروفائل کے مطابق ہی ہاسٹل نظر آئیں گے — لڑکیوں کو صرف گرلز ہاسٹل، لڑکوں کو صرف بوائز ہاسٹل۔"], ["Main hoon", "I am a", "میں ہوں"], ["Naam", "Name", "نام"], ["Maslan: Fatima Noor", "e.g. Fatima Noor", "مثلاً: فاطمہ نور"], ["Maslan: Islamia University Bahawalpur", "e.g. Islamia University Bahawalpur", "مثلاً: اسلامیہ یونیورسٹی بہاولپور"], ["Apni location chuno (jahan parhna / rehna hai)", "Choose your location (where you study / want to live)", "اپنی لوکیشن چنو (جہاں پڑھنا / رہنا ہے)"], ["Qareebi Hostel Dikhao →", "Show Nearby Hostels →", "قریبی ہاسٹل دکھاؤ ←"], ["▶ Test Misal Chalao", "▶ Run Test Example", "▶ ٹیسٹ مثال چلاؤ"], ["🍔 Qareebi Khana — jald aa raha hai!", "🍔 Nearby Food — coming soon!", "🍔 قریبی کھانا — جلد آ رہا ہے!"], ["Hostel ke qareeb sasta aur acha khana (dhaba, hotel, mess) bhi isi app mein milega. Abhi sirf hostel par kaam hai, khana wala hissa baad mein add hoga.", "Affordable, good food near your hostel (dhaba, hotel, mess) will also be in this app. For now we are working only on hostels; the food section will be added later.", "ہاسٹل کے قریب سستا اور اچھا کھانا (ڈھابہ، ہوٹل، میس) بھی اسی ایپ میں ملے گا۔ ابھی صرف ہاسٹل پر کام ہے، کھانے والا حصہ بعد میں شامل ہوگا۔"], ["Test misal: ek click mein Girl profile + Railway Campus Bahawalpur set hokar asal girls hostel ki list aa jayegi (Railway Road walay pehle).", "Test example: one click sets a Girl profile + Railway Campus Bahawalpur and shows the real girls hostels list (Railway Road ones first).", "ٹیسٹ مثال: ایک کلک میں گرل پروفائل + ریلوے کیمپس بہاولپور سیٹ ہو کر اصل گرلز ہاسٹلوں کی فہرست آ جائے گی (ریلوے روڈ والے پہلے)۔"], ["← Profile badlo", "← Change profile", "← پروفائل بدلو"], ["Qareebi Hostel", "Nearby Hostels", "قریبی ہاسٹل"], ["Hostel ka naam ya ilaqa dhoondo…", "Search hostel name or area…", "ہاسٹل کا نام یا علاقہ تلاش کرو…"], ["Jo cheezein chahiyein, select karo", "Select what you need", "جو چیزیں چاہئیں، منتخب کرو"], ["🧹 Saaf karo", "🧹 Clear", "🧹 صاف کرو"], ["Har kiraya", "Any rent", "ہر کرایہ"], ["Rs 8,000 tak", "Up to Rs 8,000", "8,000 روپے تک"], ["Rs 12,000 tak", "Up to Rs 12,000", "12,000 روپے تک"], ["Rs 18,000 tak", "Up to Rs 18,000", "18,000 روپے تک"], ["🍛 Apna Mess (Khana)", "🍛 Own Mess (Food)", "🍛 اپنا میس (کھانا)"], ["Jo select karo ge, sirf wohi hostel aayenge jin mein wo ", "Only hostels that have ", "جو منتخب کرو گے، صرف وہی ہاسٹل آئیں گے جن میں وہ "], ["sab", "all", "تمام"], [" cheezein hon. Transport ka matlab hai hostel ki apni gaari university/college aanay janay ke liye.", " of the selected things will appear. Transport means the hostel's own vehicle for going to university/college.", " چیزیں ہوں۔ ٹرانسپورٹ کا مطلب ہے ہاسٹل کی اپنی گاڑی یونیورسٹی/کالج آنے جانے کے لیے۔"], ["← Wapas list par", "← Back to list", "← واپس فہرست پر"], ["Hostel</button>", "Hostels</button>", "ہاسٹل</button>"], ["Malik", "Owner", "مالک"], ["Hifazat", "Safety", "حفاظت"], ["Home", "Home", "ہوم"], ["🏢 Hostel Malik — Apna Hostel Lagao", "🏢 Hostel Owner — List Your Hostel", "🏢 ہاسٹل مالک — اپنا ہاسٹل لگاؤ"], ["Hostel malik yahan apni listing lagaye, listing foran students ki list mein aa jayegi. Demo mein listing sirf is phone par banti hai.", "Hostel owners can add their listing here; it will appear in the students' list right away. In this demo, the listing is created only on this phone.", "ہاسٹل مالک یہاں اپنی لسٹنگ لگائے، لسٹنگ فوراً طالب علموں کی فہرست میں آ جائے گی۔ ڈیمو میں لسٹنگ صرف اسی فون پر بنتی ہے۔"], ["✅ Verified Hostel badge ka matlab:", "✅ What the Verified Hostel badge means:", "✅ تصدیق شدہ ہاسٹل بیج کا مطلب:"], [" asal version mein pehle hamari team hostel ki jaanch karegi — pata, malik ki pehchan aur security check hoga — ", " in the real version, our team will first check the hostel — address, owner identity and security — ", " اصل ورژن میں پہلے ہماری ٹیم ہاسٹل کی جانچ کرے گی — پتہ، مالک کی پہچان اور سیکیورٹی چیک ہوگا — "], ["phir", "then", "پھر"], [" badge milega. Badge ke baghair listing par \"Ghair-tasdeeq-shuda\" likha aayega. Demo mein nayi listing ko badge nahi milta.", " the badge will be given. Without the badge, a listing will say \"Unverified\". In this demo, new listings do not get the badge.", " بیج ملے گا۔ بیج کے بغیر لسٹنگ پر \"غیر تصدیق شدہ\" لکھا آئے گا۔ ڈیمو میں نئی لسٹنگ کو بیج نہیں ملتا۔"], ["Hostel ka naam", "Hostel name", "ہاسٹل کا نام"], ["Maslan: Al-Noor Girls Hostel", "e.g. Al-Noor Girls Hostel", "مثلاً: النور گرلز ہاسٹل"], ["Ye hostel kis ke liye hai?", "Who is this hostel for?", "یہ ہاسٹل کس کے لیے ہے؟"], ["Ilaqa", "Area", "علاقہ"], ["Kiraya mahina (Rs)", "Monthly rent (Rs)", "ماہانہ کرایہ (روپے)"], ["Maslan: 10000", "e.g. 10000", "مثلاً: 10000"], ["Advance (Rs)", "Advance (Rs)", "ایڈوانس (روپے)"], ["Kamray / seats khaali kitni hain?", "How many rooms / seats are vacant?", "کمرے / سیٹیں کتنی خالی ہیں؟"], ["Maslan: 4 seats khaali, 2 larkiyan / kamra", "e.g. 4 seats vacant, 2 girls / room", "مثلاً: 4 سیٹیں خالی، 2 لڑکیاں / کمرہ"], ["Sahulatein (jo hain un par nishan lagao)", "Facilities (tick the ones available)", "سہولتیں (جو ہیں ان پر نشان لگاؤ)"], ["🍛 Khana", "🍛 Food", "🍛 کھانا"], ["Security (jo hai us par nishan lagao)", "Security (tick what is available)", "سیکیورٹی (جو ہے اس پر نشان لگاؤ)"], ["💂 Guard", "💂 Guard", "💂 گارڈ"], ["Transport: kis university / college tak jati hai? (agar transport hai)", "Transport: which university / college does it go to? (if transport is available)", "ٹرانسپورٹ: کس یونیورسٹی / کالج تک جاتی ہے؟ (اگر ٹرانسپورٹ ہے)"], ["Maslan: Islamia University Abbasia + Baghdad Campus, QAMC", "e.g. Islamia University Abbasia + Baghdad Campus, QAMC", "مثلاً: اسلامیہ یونیورسٹی عباسیہ + بغداد کیمپس، QAMC"], ["Transport ki timing", "Transport timing", "ٹرانسپورٹ کی ٹائمنگ"], ["Maslan: Subah 7:30 jati hai, dopahar 2:30 wapas", "e.g. Leaves 7:30 AM, returns 2:30 PM", "مثلاً: صبح 7:30 جاتی ہے، دوپہر 2:30 واپس"], ["Khane ka menu / timing", "Food menu / timing", "کھانے کا مینو / ٹائمنگ"], ["Maslan: Nashta 7-9, dopahar 1-2, raat 8-9", "e.g. Breakfast 7-9, lunch 1-2, dinner 8-9", "مثلاً: ناشتہ 7-9، دوپہر 1-2، رات 8-9"], ["Gate band honay ka waqt", "Gate closing time", "گیٹ بند ہونے کا وقت"], ["Maslan: Raat 9:30 baje", "e.g. 9:30 PM", "مثلاً: رات 9:30 بجے"], ["Rules (qawaneen)", "Rules", "قواعد"], ["Maslan: Visitor sirf khandan, warden ki ijazat se", "e.g. Visitors family only, with warden's permission", "مثلاً: مہمان صرف خاندان، وارڈن کی اجازت سے"], ["Warden ka naam", "Warden's name", "وارڈن کا نام"], ["Maslan: Baji Shazia", "e.g. Baji Shazia", "مثلاً: باجی شازیہ"], ["Contact number", "Contact number", "رابطہ نمبر"], ["Maslan: 0300 1234567", "e.g. 0300 1234567", "مثلاً: 0300 1234567"], ["Tasveer ka rang chuno (asal photo baad mein lagegi)", "Choose a picture colour (real photo will be added later)", "تصویر کا رنگ چنو (اصل تصویر بعد میں لگے گی)"], ["Neela", "Blue", "نیلا"], ["Hara", "Green", "ہرا"], ["Gulabi", "Pink", "گلابی"], ["Narangi", "Orange", "نارنجی"], ["Listing Lagao ✓", "Publish Listing ✓", "لسٹنگ لگاؤ ✓"], ["▶ Malik Test Misal Chalao", "▶ Run Owner Test Example", "▶ مالک ٹیسٹ مثال چلاؤ"], ["Meri Listing", "My Listings", "میری لسٹنگ"], ["Abhi koi listing nahi lagayi. Upar form bhar kar \"Listing Lagao\" dabao.", "No listing added yet. Fill the form above and tap \"Publish Listing\".", "ابھی کوئی لسٹنگ نہیں لگائی۔ اوپر فارم بھر کر \"لسٹنگ لگاؤ\" دباؤ۔"], ["Abhi koi listing nahi lagayi.", "No listing added yet.", "ابھی کوئی لسٹنگ نہیں لگائی۔"], ["🛡️ Hifazat aur Privacy", "🛡️ Safety and Privacy", "🛡️ حفاظت اور پرائیویسی"], ["Khaas taur par girls ke liye ye app is tarah banayi jayegi ke maloomat mehfooz rahen:", "Especially for girls, this app will be built so that information stays safe:", "خاص طور پر لڑکیوں کے لیے یہ ایپ اس طرح بنائی جائے گی کہ معلومات محفوظ رہیں:"], ["🔒 Number chhupa rahega:", "🔒 Your number stays hidden:", "🔒 نمبر چھپا رہے گا:"], [" student ka apna number hostel walon ko kabhi nazar nahi aayega. Baat app ke andar se hogi.", " a student's own number will never be shown to hostel owners. Communication will happen inside the app.", " طالب علم کا اپنا نمبر ہاسٹل والوں کو کبھی نظر نہیں آئے گا۔ بات ایپ کے اندر سے ہوگی۔"], ["🎓 Sirf verified student:", "🎓 Only verified students:", "🎓 صرف تصدیق شدہ طالب علم:"], [" hostel ka asal contact number sirf us student ko milega jis ki university ID / admission slip verify ho chuki ho.", " a hostel's real contact number will only be given to a student whose university ID / admission slip has been verified.", " ہاسٹل کا اصل رابطہ نمبر صرف اس طالب علم کو ملے گا جس کی یونیورسٹی ID / داخلہ سلپ تصدیق ہو چکی ہو۔"], ["✅ Verified Hostel badge:", "✅ Verified Hostel badge:", "✅ تصدیق شدہ ہاسٹل بیج:"], [" jis hostel par ye badge ho, us ka pata, malik aur security jaanch kar tasdeeq ki gayi hogi. Badge ke baghair wala hostel \"ghair-tasdeeq-shuda\" likha nazar aayega.", " a hostel with this badge will have its address, owner and security checked and verified. A hostel without the badge will be shown as \"unverified\".", " جس ہاسٹل پر یہ بیج ہو، اس کا پتہ، مالک اور سیکیورٹی جانچ کر تصدیق کی گئی ہوگی۔ بیج کے بغیر والا ہاسٹل \"غیر تصدیق شدہ\" لکھا نظر آئے گا۔"], ["🚩 Report system:", "🚩 Report system:", "🚩 رپورٹ سسٹم:"], [" koi hostel ghalat maloomat de, zyada paisay maange ya badtameezi kare to \"Report karo\" dabao — report foran team ke paas jayegi aur hostel ki listing rok di jayegi.", " if a hostel gives wrong information, asks for extra money or behaves badly, tap \"Report\" — the report will go to the team at once and the hostel listing will be stopped.", " کوئی ہاسٹل غلط معلومات دے، زیادہ پیسے مانگے یا بدتمیزی کرے تو \"رپورٹ کرو\" دباؤ — رپورٹ فوراً ٹیم کے پاس جائے گی اور ہاسٹل کی لسٹنگ روک دی جائے گی۔"], ["📍 Location ki hifazat:", "📍 Location privacy:", "📍 لوکیشن کی حفاظت:"], [" tumhari asal location kisi ko nahi dikhayi jayegi, sirf ilaqa (maslan Railway Campus) istemal hoga qareebi hostel dikhane ke liye.", " your real location will not be shown to anyone; only the area (e.g. Railway Campus) will be used to show nearby hostels.", " تمہاری اصل لوکیشن کسی کو نہیں دکھائی جائے گی، صرف علاقہ (مثلاً ریلوے کیمپس) استعمال ہوگا قریبی ہاسٹل دکھانے کے لیے۔"], ["👧 Girls ki alag hifazat:", "👧 Extra protection for girls:", "👧 لڑکیوں کی الگ حفاظت:"], [" girls hostel ki maloomat sirf girl profile ko milegi, aur warden/guard ki maloomat har listing mein saaf likhi hogi.", " girls hostel information will only be given to a girl profile, and warden/guard information will be clearly written in every listing.", " گرلز ہاسٹل کی معلومات صرف گرل پروفائل کو ملے گی، اور وارڈن/گارڈ کی معلومات ہر لسٹنگ میں صاف لکھی ہوگی۔"], ["⭐ Fair rating:", "⭐ Fair rating:", "⭐ منصفانہ ریٹنگ:"], [" asal version mein sirf wohi student rating/comment dega jo asal mein hostel mein raha ho (verified stay). Malik apne hostel ko khud rating nahi de sakega, aur ek student ek hostel ko sirf ek dafa rating dega.", " in the real version, only a student who actually stayed in the hostel (verified stay) will give a rating/comment. An owner cannot rate their own hostel, and one student can rate one hostel only once.", " اصل ورژن میں صرف وہی طالب علم ریٹنگ/کمنٹ دے گا جو اصل میں ہاسٹل میں رہا ہو (تصدیق شدہ قیام)۔ مالک اپنے ہاسٹل کو خود ریٹنگ نہیں دے سکے گا، اور ایک طالب علم ایک ہاسٹل کو صرف ایک دفعہ ریٹنگ دے گا۔"], ["🚩 Fake comment ki rok:", "🚩 Stopping fake comments:", "🚩 جعلی کمنٹ کی روک:"], [" gaali/spam walay alfaaz wala comment foran ruk jayega, dohraaye gaye comments par \"Shak hai\" ka nishan lagega, aur report honay par comment jaanch tak chhup jayega.", " a comment with abusive/spam words will be stopped at once, repeated comments will be marked \"Suspected\", and a reported comment will stay hidden until checked.", " گالی/اسپیم والے الفاظ والا کمنٹ فوراً رک جائے گا، دہرائے گئے کمنٹس پر \"شک ہے\" کا نشان لگے گا، اور رپورٹ ہونے پر کمنٹ جانچ تک چھپ جائے گا۔"], ["💸 Paisay ki hifazat:", "💸 Money safety:", "💸 پیسوں کی حفاظت:"], [" advance dene se pehle hostel khud ja kar dekho. App kabhi tum se paisay nahi maangegi.", " before paying any advance, go and see the hostel yourself. The app will never ask you for money.", " ایڈوانس دینے سے پہلے ہاسٹل خود جا کر دیکھو۔ ایپ کبھی تم سے پیسے نہیں مانگے گی۔"], ["⭐ Rating ke Usool", "⭐ Rating Rules", "⭐ ریٹنگ کے اصول"], ["📧 Asal Gmail zaroori:", "📧 A real Gmail is required:", "📧 اصل جی میل ضروری:"], [" rating/comment sirf wohi de sakega jis ki asal (authentic) Gmail app mein registered aur verified ho. Baghair Gmail verify kiye rating nahi khulegi.", " only someone whose real (authentic) Gmail is registered and verified in the app can give a rating/comment. Without Gmail verification, rating will not open.", " ریٹنگ/کمنٹ صرف وہی دے سکے گا جس کی اصل جی میل ایپ میں رجسٹرڈ اور تصدیق شدہ ہو۔ بغیر جی میل تصدیق کیے ریٹنگ نہیں کھلے گی۔"], ["🏠 30 din ka verified stay:", "🏠 30-day verified stay:", "🏠 30 دن کا تصدیق شدہ قیام:"], [" naya user aate hi kisi hostel ko bad rating nahi de sakega. Rating tab khulegi jab student ne wo hostel join kiya ho aur wahan kam az kam ", " a new user cannot give a bad rating to a hostel right away. Rating opens when the student has joined that hostel and stayed there at least ", " نیا صارف آتے ہی کسی ہاسٹل کو بری ریٹنگ نہیں دے سکے گا۔ ریٹنگ تب کھلے گی جب طالب علم نے وہ ہاسٹل جوائن کیا ہو اور وہاں کم از کم "], ["30 din", "30 days", "30 دن"], [" raha ho, hostel malik/warden ki tasdeeq ke saath.", " , verified by the hostel owner/warden.", " رہا ہو، ہاسٹل مالک/وارڈن کی تصدیق کے ساتھ۔"], ["⚖️ Purane user ka wazan zyada:", "⚖️ Older users carry more weight:", "⚖️ پرانے صارف کا وزن زیادہ:"], [" purana, acha aur active user ki rating ka wazan zyada hoga. Naye user ki rating pehle jaanch mein jayegi aur foran gin-ti mein nahi aayegi.", " an old, good and active user's rating will carry more weight. A new user's rating will first go for checking and will not count immediately.", " پرانے، اچھے اور فعال صارف کی ریٹنگ کا وزن زیادہ ہوگا۔ نئے صارف کی ریٹنگ پہلے جانچ میں جائے گی اور فوراً گنتی میں نہیں آئے گی۔"], ["🏢 Malik ka bharosa:", "🏢 Owner's trust:", "🏢 مالک کا بھروسہ:"], [" malik har comment ka jawab de sakega, ghalat rating par aitraaz (dispute) kar sakega, aur listing baghair wajah nahi hatayi jayegi — pehle wajah batai jayegi aur malik ko jawab ka mauqa milega.", " the owner can reply to every comment, dispute a wrong rating, and a listing will not be removed without a reason — the reason will be told first and the owner will get a chance to reply.", " مالک ہر کمنٹ کا جواب دے سکے گا، غلط ریٹنگ پر اعتراض کر سکے گا، اور لسٹنگ بغیر وجہ نہیں ہٹائی جائے گی — پہلے وجہ بتائی جائے گی اور مالک کو جواب کا موقع ملے گا۔"], ["🆓 Pehli listing bilkul free:", "🆓 First listing completely free:", "🆓 پہلی لسٹنگ بالکل مفت:"], [" taake har hostel malik khud apna hostel, tasveerein aur tafseel app mein daal sake.", " so every hostel owner can add their hostel, photos and details in the app themselves.", " تاکہ ہر ہاسٹل مالک خود اپنا ہاسٹل، تصویریں اور تفصیل ایپ میں ڈال سکے۔"], ["Abhi hostel ke naam, patay aur phone Google/places se liye gaye hain aur malik se tasdeeq baqi hai — kisi hostel ko Verified badge nahi diya gaya. Login, ID verification aur report system asal app mein kaam karega.", "Right now hostel names, addresses and phones are taken from Google/places and owner verification is pending — no hostel has been given a Verified badge. Login, ID verification and the report system will work in the real app.", "ابھی ہاسٹل کے نام، پتے اور فون گوگل/پلیسر سے لیے گئے ہیں اور مالک سے تصدیق باقی ہے — کسی ہاسٹل کو تصدیق شدہ بیج نہیں دیا گیا۔ لاگ ان، ID تصدیق اور رپورٹ سسٹم اصل ایپ میں کام کرے گا۔"], ["Pehle Girl ya Boy chuno.", "First choose Girl or Boy.", "پہلے گرل یا بوائے چنو۔"], ["👧 Qareebi Girls Hostel", "👧 Nearby Girls Hostels", "👧 قریبی گرلز ہاسٹل"], ["👦 Qareebi Boys Hostel", "👦 Nearby Boys Hostels", "👦 قریبی بوائز ہاسٹل"], [" ke hisaab se tartib hai (usi ilaqay walay pehle). ", " — sorted by this location (same-area hostels first). ", " کے حساب سے ترتیب ہے (اسی علاقے والے پہلے)۔ "], ["Search: ", "Search: ", "تلاش: "], [" aur us ke qareebi ilaqay walay hostel dikh rahe hain. ", " and nearby-area hostels are being shown. ", " اور اس کے قریبی علاقے والے ہاسٹل دکھ رہے ہیں۔ "], ["Naam, pata aur phone Google/places se hain; kiraya aur facilities malik se confirm karo.", "Name, address and phone are from Google/places; confirm rent and facilities with the owner.", "نام، پتہ اور فون گوگل/پلیسر سے ہیں؛ کرایہ اور سہولتیں مالک سے کنفرم کرو۔"], [" hostel mila", " hostel found", " ہاسٹل ملا"], [" hostel mile", " hostels found", " ہاسٹل ملے"], ["Is search/filter par koi hostel nahi mila.", "No hostel found for this search/filter.", "اس تلاش/فلٹر پر کوئی ہاسٹل نہیں ملا۔"], ["Tum ne ye select kiya hai: ", "You selected: ", "تم نے یہ منتخب کیا ہے: "], ["Asal 37 hostelon ki facilities (AC, mess, transport waghera) abhi malik se tasdeeq baqi hain, is liye facility filter lagane par wo nazar nahi aate. Jab malik apni listing mein ye cheezein bharega, tab wo hostel is filter mein aayega.", "The facilities (AC, mess, transport etc.) of the 37 real hostels are still pending owner verification, so they do not appear when a facility filter is applied. When an owner fills these in their listing, that hostel will appear in this filter.", "اصل 37 ہاسٹلوں کی سہولتیں (AC، میس، ٹرانسپورٹ وغیرہ) ابھی مالک سے تصدیق باقی ہیں، اس لیے سہولت فلٹر لگانے پر وہ نظر نہیں آتے۔ جب مالک اپنی لسٹنگ میں یہ چیزیں بھرے گا، تب وہ ہاسٹل اس فلٹر میں آئے گا۔"], ["Naam ya ilaqa dobara check karke likho, maslan \"Satellite Town\" ya \"Faisal Colony\".", "Check the name or area and try again, e.g. \"Satellite Town\" or \"Faisal Colony\".", "نام یا علاقہ دوبارہ چیک کر کے لکھو، مثلاً \"Satellite Town\" یا \"Faisal Colony\"۔"], ["🧹 Filter aur search saaf karo", "🧹 Clear filter and search", "🧹 فلٹر اور تلاش صاف کرو"], ["Apna Mess", "Own Mess", "اپنا میس"], [" tak kiraya", " rent limit", " تک کرایہ"], ["Koi khaas sahulat nahi", "No special facility", "کوئی خاص سہولت نہیں"], [" / mahina", " / month", " / مہینہ"], ["Kiraya: Malik se confirm karo", "Rent: Confirm with owner", "کرایہ: مالک سے کنفرم کرو"], [" · Google par mojood — tasdeeq baqi", " · Listed on Google — verification pending", " · گوگل پر موجود — تصدیق باقی"], ["Number mojood nahi", "Number not available", "نمبر موجود نہیں"], ["📷 Tasveer ki jagah — asal tasveer malik dega", "📷 Photo placeholder — owner will provide the real photo", "📷 تصویر کی جگہ — اصل تصویر مالک دے گا"], ["Google par mojood — malik se tasdeeq baqi", "Listed on Google — owner verification pending", "گوگل پر موجود — مالک سے تصدیق باقی"], ["Ghair-tasdeeq-shuda", "Unverified", "غیر تصدیق شدہ"], ["✅ Verified Hostel", "✅ Verified Hostel", "✅ تصدیق شدہ ہاسٹل"], ["Facilities: Malik se confirm karo", "Facilities: Confirm with owner", "سہولتیں: مالک سے کنفرم کرو"], ["☆ Abhi koi rating nahi", "☆ No ratings yet", "☆ ابھی کوئی ریٹنگ نہیں"], ["Nahi hai", "Not available", "نہیں ہے"], ["Hai ✓", "Yes ✓", "ہے ✓"], ["Nahi ✗", "No ✗", "نہیں ✗"], ["Malik se confirm karo", "Confirm with owner", "مالک سے کنفرم کرو"], ["Pata Google par wazeh nahi — malik se confirm karo", "Address not clear on Google — confirm with owner", "پتہ گوگل پر واضح نہیں — مالک سے کنفرم کرو"], ["📞 Call Karo", "📞 Call", "📞 کال کرو"], ["Is hostel ka number Google par mojood nahi — malik se confirm karo.", "This hostel's number is not available on Google — confirm with the owner.", "اس ہاسٹل کا نمبر گوگل پر موجود نہیں — مالک سے کنفرم کرو۔"], ["Is listing ka asal number nahi diya gaya.", "No real number was given for this listing.", "اس لسٹنگ کا اصل نمبر نہیں دیا گیا۔"], ["🛏️ Kamray/seats: ", "🛏️ Rooms/seats: ", "🛏️ کمرے/سیٹیں: "], [" · Advance Rs ", " · Advance Rs ", " · ایڈوانس روپے "], ["Kiraya aur advance: Confirm with owner", "Rent and advance: Confirm with owner", "کرایہ اور ایڈوانس: مالک سے کنفرم کرو"], ["Sahulatein (Facilities)", "Facilities", "سہولتیں"], ["🛡️ Security Checklist", "🛡️ Security Checklist", "🛡️ سیکیورٹی چیک لسٹ"], ["CCTV camera", "CCTV camera", "CCTV کیمرہ"], ["Guard (chowkidar)", "Guard", "گارڈ"], ["Biometric entry (angootha)", "Biometric entry (fingerprint)", "بائیو میٹرک انٹری (انگوٹھا)"], ["Gate band honay ka waqt", "Gate closing time", "گیٹ بند ہونے کا وقت"], ["Visitor (mehman) ka rule", "Visitor rule", "مہمان کا اصول"], ["🚌 Transport (university/college aanay janay)", "🚌 Transport (to/from university/college)", "🚌 ٹرانسپورٹ (یونیورسٹی/کالج آنے جانے)"], ["🍛 Khane ka menu/timing", "🍛 Food menu/timing", "🍛 کھانے کا مینو/ٹائمنگ"], ["🧕 Warden", "🧕 Warden", "🧕 وارڈن"], ["🛏️ Khaali seats", "🛏️ Vacant seats", "🛏️ خالی سیٹیں"], ["📞 Contact number: ", "📞 Contact number: ", "📞 رابطہ نمبر: "], [" (Google/places se liya gaya hai — call karke malik se tasdeeq kar lo)", " (taken from Google/places — call and confirm with the owner)", " (گوگل/پلیسر سے لیا گیا ہے — کال کر کے مالک سے تصدیق کر لو)"], ["🚩 Report Karo", "🚩 Report", "🚩 رپورٹ کرو"], ["Report darj ho gayi (demo). Asal app mein report team ke paas jayegi aur listing rok di jayegi.", "Report recorded (demo). In the real app, the report will go to the team and the listing will be stopped.", "رپورٹ درج ہو گئی (ڈیمو)۔ اصل ایپ میں رپورٹ ٹیم کے پاس جائے گی اور لسٹنگ روک دی جائے گی۔"], ["Advance dene se pehle hostel khud ja kar dekho, kamra aur security apni aankh se check karo.", "Before paying any advance, visit the hostel yourself and check the room and security with your own eyes.", "ایڈوانس دینے سے پہلے ہاسٹل خود جا کر دیکھو، کمرہ اور سیکیورٹی اپنی آنکھ سے چیک کرو۔"], ["⭐ Rating aur Comments", "⭐ Rating and Comments", "⭐ ریٹنگ اور کمنٹس"], [" kul ", " · total ", " کل "], [" ratings", " ratings", " ریٹنگز"], ["☆ Abhi koi rating nahi — pehli rating wohi dega jo yahan 30 din raha ho (verified stay).", "☆ No ratings yet — the first rating will be given by someone who stayed here 30 days (verified stay).", "☆ ابھی کوئی ریٹنگ نہیں — پہلی ریٹنگ وہی دے گا جو یہاں 30 دن رہا ہو (تصدیق شدہ قیام)۔"], ["⚠️ Shak hai — jaanch mein", "⚠️ Suspected — under review", "⚠️ شک ہے — جانچ میں"], ["🏢 Malik ka jawab:", "🏢 Owner's reply:", "🏢 مالک کا جواب:"], ["Malik ka jawab likho (demo)", "Write the owner's reply (demo)", "مالک کا جواب لکھو (ڈیمو)"], ["🏢 Jawab Do", "🏢 Reply", "🏢 جواب دو"], ["Apni rating do (ek student, ek hostel, sirf ek dafa)", "Give your rating (one student, one hostel, only once)", "اپنی ریٹنگ دو (ایک طالب علم، ایک ہاسٹل، صرف ایک دفعہ)"], ["Apna comment likho (sach aur tameez se)", "Write your comment (honestly and politely)", "اپنا کمنٹ لکھو (سچ اور تمیز سے)"], ["Maslan: Khana acha hai, warden madadgar hai", "e.g. Food is good, warden is helpful", "مثلاً: کھانا اچھا ہے، وارڈن مددگار ہے"], ["Comment Lagao", "Post Comment", "کمنٹ لگاؤ"], ["Abhi koi comment nahi.", "No comments yet.", "ابھی کوئی کمنٹ نہیں۔"], ["⚖️ Rating par Aitraaz (Malik ke liye)", "⚖️ Dispute Rating (for Owner)", "⚖️ ریٹنگ پر اعتراض (مالک کے لیے)"], ["⭐ Google par rating do", "⭐ Rate on Google", "⭐ گوگل پر ریٹنگ دو"], ["Demo hai. Asal app mein ye Google ka page kholega jahan tum khud rating doge. App se rating khud-ba-khud Google par nahi jaati.", "This is a demo. In the real app this will open the Google page where you give the rating yourself. A rating does not go from the app to Google automatically.", "یہ ڈیمو ہے۔ اصل ایپ میں یہ گوگل کا صفحہ کھولے گا جہاں تم خود ریٹنگ دو گے۔ ایپ سے ریٹنگ خود بخود گوگل پر نہیں جاتی۔"], ["Ye button Google ka page kholega jahan student khud rating dega — app se rating khud-ba-khud Google par nahi jaati.", "This button will open the Google page where the student gives the rating themselves — a rating does not go from the app to Google automatically.", "یہ بٹن گوگل کا صفحہ کھولے گا جہاں طالب علم خود ریٹنگ دے گا — ایپ سے ریٹنگ خود بخود گوگل پر نہیں جاتی۔"], ["⛔ Rating ruk gayi: pehle apni asal Gmail app mein register aur verify karo. Baghair verified Gmail ke rating nahi khulti.", "⛔ Rating stopped: first register and verify your real Gmail in the app. Rating does not open without a verified Gmail.", "⛔ ریٹنگ رک گئی: پہلے اپنی اصل جی میل ایپ میں رجسٹر اور تصدیق کرو۔ بغیر تصدیق شدہ جی میل کے ریٹنگ نہیں کھلتی۔"], ["⛔ Rating ruk gayi: rating ke liye is hostel mein kam az kam 30 din rehna zaroori hai (verified stay, warden ki tasdeeq ke saath). Naya user aate hi bad rating nahi de sakta.", "⛔ Rating stopped: to rate, you must have stayed in this hostel for at least 30 days (verified stay, confirmed by the warden). A new user cannot give a bad rating right away.", "⛔ ریٹنگ رک گئی: ریٹنگ کے لیے اس ہاسٹل میں کم از کم 30 دن رہنا ضروری ہے (تصدیق شدہ قیام، وارڈن کی تصدیق کے ساتھ)۔ نیا صارف آتے ہی بری ریٹنگ نہیں دے سکتا۔"], ["⛔ Tum is hostel ko pehle hi rating de chuke ho. Fake rating rokne ke liye ek student ek hostel ko sirf ek dafa rating de sakta hai.", "⛔ You have already rated this hostel. To stop fake ratings, one student can rate one hostel only once.", "⛔ تم اس ہاسٹل کو پہلے ہی ریٹنگ دے چکے ہو۔ جعلی ریٹنگ روکنے کے لیے ایک طالب علم ایک ہاسٹل کو صرف ایک دفعہ ریٹنگ دے سکتا ہے۔"], ["🕵️ Tum naye user ho, is liye tumhari ", "🕵️ You are a new user, so your ", "🕵️ تم نئے صارف ہو، اس لیے تمہاری "], [" ⭐ rating pehle jaanch mein gayi hai aur foran gin-ti mein nahi aayegi. Purane, ache aur active user ki rating ka wazan zyada hota hai.", " ⭐ rating has first gone for checking and will not count immediately. An old, good and active user's rating carries more weight.", " ⭐ ریٹنگ پہلے جانچ میں گئی ہے اور فوراً گنتی میں نہیں آئے گی۔ پرانے، اچھے اور فعال صارف کی ریٹنگ کا وزن زیادہ ہوتا ہے۔"], ["✅ Shukriya! Tumhari ", "✅ Thank you! Your ", "✅ شکریہ! تمہاری "], [" ⭐ rating lag gayi.", " ⭐ rating has been added.", " ⭐ ریٹنگ لگ گئی۔"], ["Pehle comment likho.", "Write a comment first.", "پہلے کمنٹ لکھو۔"], ["⛔ Comment ruk gaya: pehle apni asal Gmail verify karo.", "⛔ Comment stopped: first verify your real Gmail.", "⛔ کمنٹ رک گیا: پہلے اپنی اصل جی میل تصدیق کرو۔"], ["⛔ Comment ruk gaya: comment ke liye is hostel mein 30 din ka verified stay zaroori hai.", "⛔ Comment stopped: a 30-day verified stay in this hostel is required to comment.", "⛔ کمنٹ رک گیا: کمنٹ کے لیے اس ہاسٹل میں 30 دن کا تصدیق شدہ قیام ضروری ہے۔"], ["⛔ Comment ruk gaya: is mein gaali/spam wala lafz hai (\"", "⛔ Comment stopped: it contains an abusive/spam word (\"", "⛔ کمنٹ رک گیا: اس میں گالی/اسپیم والا لفظ ہے (\""], ["\"). Tameez se, sach likho — phir comment lagega.", "\"). Write politely and honestly — then the comment will be posted.", "\")۔ تمیز سے، سچ لکھو — پھر کمنٹ لگے گا۔"], ["⛔ Tum is hostel par pehle hi comment kar chuke ho. Fake comments rokne ke liye ek student ka ek hi comment lagta hai.", "⛔ You have already commented on this hostel. To stop fake comments, one student gets only one comment.", "⛔ تم اس ہاسٹل پر پہلے ہی کمنٹ کر چکے ہو۔ جعلی کمنٹس روکنے کے لیے ایک طالب علم کا ایک ہی کمنٹ لگتا ہے۔"], ["⚠️ Comment lag gaya lekin is par \"Shak hai\" ka nishan laga hai kyun ke ye pehle walay comment jaisa hai. Jaanch ke baad nishan hat jayega.", "⚠️ Comment posted, but it is marked \"Suspected\" because it is similar to an earlier comment. The mark will be removed after checking.", "⚠️ کمنٹ لگ گیا لیکن اس پر \"شک ہے\" کا نشان لگا ہے کیونکہ یہ پہلے والے کمنٹ جیسا ہے۔ جانچ کے بعد نشان ہٹ جائے گا۔"], ["✅ Comment lag gaya.", "✅ Comment posted.", "✅ کمنٹ لگ گیا۔"], ["🚩 Report darj ho gayi. Asal app mein report honay par comment jaanch tak chhup jayega.", "🚩 Report recorded. In the real app, a reported comment will stay hidden until checked.", "🚩 رپورٹ درج ہو گئی۔ اصل ایپ میں رپورٹ ہونے پر کمنٹ جانچ تک چھپ جائے گا۔"], ["Aaj", "Today", "آج"], ["Kamra", "Room", "کمرہ"], ["Study Room", "Study Room", "اسٹڈی روم"], ["Bistar", "Bed", "بستر"], ["Khirki", "Window", "کھڑکی"], ["🧊 3D kamra — ungli se ghuma kar dekho", "🧊 3D room — drag to rotate and look around", "🧊 3D کمرہ — انگلی سے گھما کر دیکھو"], ["Ye namuna manzar hai, asal tasveer malik dega.", "This is a sample view; the owner will provide the real photo.", "یہ نمونہ منظر ہے، اصل تصویر مالک دے گا۔"], ["← Pehli", "← Previous", "← پچھلی"], ["Agli →", "Next →", "اگلی ←"], ["Tasveerein app ke andar hi dekho, bahar jaane ki zaroorat nahi.", "View photos inside the app; there is no need to go outside.", "تصویریں ایپ کے اندر ہی دیکھو، باہر جانے کی ضرورت نہیں۔"], ["✅ Gmail verify ho gayi (demo). Ab 30 din stay ki tasdeeq bhi chahiye rating ke liye.", "✅ Gmail verified (demo). A 30-day stay verification is also needed for rating.", "✅ جی میل تصدیق ہو گئی (ڈیمو)۔ اب ریٹنگ کے لیے 30 دن قیام کی تصدیق بھی چاہیے۔"], ["✅ 30 din stay ki tasdeeq ho gayi (demo, warden ki tasdeeq ke saath). Ab rating de sakte ho.", "✅ 30-day stay verified (demo, with warden confirmation). You can rate now.", "✅ 30 دن قیام کی تصدیق ہو گئی (ڈیمو، وارڈن کی تصدیق کے ساتھ)۔ اب ریٹنگ دے سکتے ہو۔"], ["Rating dene se pehle (demo):", "Before giving a rating (demo):", "ریٹنگ دینے سے پہلے (ڈیمو):"], ["✅ Gmail verified", "✅ Gmail verified", "✅ جی میل تصدیق شدہ"], ["❌ Gmail verify nahi", "❌ Gmail not verified", "❌ جی میل تصدیق نہیں"], ["✅ 30 din stay verified", "✅ 30-day stay verified", "✅ 30 دن قیام تصدیق شدہ"], ["❌ 30 din stay verified nahi", "❌ 30-day stay not verified", "❌ 30 دن قیام تصدیق نہیں"], ["⭐ Purana active user (wazan zyada)", "⭐ Old active user (more weight)", "⭐ پرانا فعال صارف (وزن زیادہ)"], ["🆕 Naya user (rating jaanch mein jayegi)", "🆕 New user (rating will be checked)", "🆕 نیا صارف (ریٹنگ جانچ میں جائے گی)"], ["📧 Gmail Verify (demo)", "📧 Verify Gmail (demo)", "📧 جی میل تصدیق (ڈیمو)"], ["🏠 30 Din Stay (demo)", "🏠 30-Day Stay (demo)", "🏠 30 دن قیام (ڈیمو)"], ["Purana / Naya User Badlo (demo)", "Switch Old / New User (demo)", "پرانا / نیا صارف بدلو (ڈیمو)"], ["Pehle jawab likho.", "Write a reply first.", "پہلے جواب لکھو۔"], ["⚖️ Aitraaz (dispute) darj ho gaya (demo). Asal app mein team rating ki jaanch karegi, malik ko jawab ka mauqa milega, aur listing baghair wajah nahi hatayi jayegi.", "⚖️ Dispute recorded (demo). In the real app, the team will check the rating, the owner will get a chance to reply, and the listing will not be removed without a reason.", "⚖️ اعتراض درج ہو گیا (ڈیمو)۔ اصل ایپ میں ٹیم ریٹنگ کی جانچ کرے گی، مالک کو جواب کا موقع ملے گا، اور لسٹنگ بغیر وجہ نہیں ہٹائی جائے گی۔"], ["Naam, Girls/Boys aur kiraya zaroor bharo.", "Please fill name, Girls/Boys and rent.", "نام، گرلز/بوائز اور کرایہ ضرور بھرو۔"], ["Number nahi diya", "Number not given", "نمبر نہیں دیا"], ["✅ Listing badal gayi: ", "✅ Listing updated: ", "✅ لسٹنگ بدل گئی: "], [" — ab students ki list mein nayi maloomat nazar aayegi.", " — the new information will now appear in the students' list.", " — اب طالب علموں کی فہرست میں نئی معلومات نظر آئے گی۔"], ["Tabdeeli Save Karo ✓", "Save Changes ✓", "تبدیلی محفوظ کرو ✓"], ["✅ Listing lag gayi: ", "✅ Listing published: ", "✅ لسٹنگ لگ گئی: "], ["/mahina). Ye foran students ki list mein aa gayi hai. Verified badge jaanch ke baad milega.", "/month). It has appeared in the students' list right away. The Verified badge will be given after checking.", "/مہینہ)۔ یہ فوراً طالب علموں کی فہرست میں آ گئی ہے۔ تصدیق شدہ بیج جانچ کے بعد ملے گا۔"], ["📷 Tumhari listing — asal tasveer malik dega", "📷 Your listing — owner will provide the real photo", "📷 تمہاری لسٹنگ — اصل تصویر مالک دے گا"], ["👁️ Dekho", "👁️ View", "👁️ دیکھو"], ["✏️ Badlo", "✏️ Edit", "✏️ بدلو"], ["4 seats khaali, 2 larkiyan / kamra", "4 seats vacant, 2 girls / room", "4 سیٹیں خالی، 2 لڑکیاں / کمرہ"], ["Subah 7:30 jati hai, dopahar 2:30 wapas", "Leaves 7:30 AM, returns 2:30 PM", "صبح 7:30 جاتی ہے، دوپہر 2:30 واپس"], ["Nashta 7-9, dopahar 1-2, raat 8-9", "Breakfast 7-9, lunch 1-2, dinner 8-9", "ناشتہ 7-9، دوپہر 1-2، رات 8-9"], ["Raat 9:30 baje", "9:30 PM", "رات 9:30 بجے"], ["Visitor sirf khandan, warden ki ijazat se", "Visitors family only, with warden's permission", "مہمان صرف خاندان، وارڈن کی اجازت سے"]];
+function translateText(txt){
+  if(!txt) return txt;
+  var out = txt;
+  var pairs = [];
+  for(var i=0;i<I18N.length;i++){
+    var target = LANG==="ur" ? I18N[i][2] : I18N[i][1];
+    for(var j=0;j<3;j++){ if(I18N[i][j] && I18N[i][j]!==target) pairs.push([I18N[i][j], target]); }
+  }
+  pairs.sort(function(a,b){ return b[0].length-a[0].length; });
+  for(var k=0;k<pairs.length;k++){ if(out.indexOf(pairs[k][0])!==-1) out = out.split(pairs[k][0]).join(pairs[k][1]); }
+  return out;
+}
+var translating = false;
+function translateDom(root){
+  if(translating) return; translating = true;
+  var walker = document.createTreeWalker(root||document.body, NodeFilter.SHOW_TEXT, null, false);
+  var nodes = []; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(n){
+    if(n.parentNode && (n.parentNode.tagName==="SCRIPT"||n.parentNode.tagName==="STYLE")) return;
+    var t = translateText(n.nodeValue); if(t!==n.nodeValue) n.nodeValue = t;
+  });
+  document.querySelectorAll("[placeholder]").forEach(function(el){
+    var t = translateText(el.getAttribute("placeholder")); el.setAttribute("placeholder", t);
+  });
+  translating = false;
+}
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG==="ur" ? "rtl" : "ltr";
+  document.title = "HostelNest — Find Your Student Hostel";
+  translateDom(document.body);
+  var navLabels = LANG==="ur" ? {profile:"ہوم",list:"ہاسٹل",malik:"مالک",hifazat:"حفاظت"}
+                              : {profile:"Home",list:"Hostels",malik:"Owner",hifazat:"Safety"};
+  for(var k in navLabels){
+    var btn = document.getElementById("nav-"+k);
+    if(btn && btn.childNodes.length>1) btn.childNodes[1].nodeValue = navLabels[k];
+  }
+}
+function toggleLang(){
+  LANG = LANG==="ur" ? "en" : "ur";
+  try{ localStorage.setItem("hostelnest-lang", LANG); }catch(e){}
+  applyLang();
+}
+var _alert = window.alert;
+window.alert = function(msg){ _alert(translateText(String(msg))); };
+new MutationObserver(function(muts){
+  if(translating) return;
+  var need = muts.some(function(m){ return m.type==="childList" && m.addedNodes.length; });
+  if(need) translateDom(document.body);
+}).observe(document.body, {childList:true, subtree:true});
+applyLang();
+
+
+
+// ---------- Quick buttons + WhatsApp OTP (demo) ----------
+I18N.push.apply(I18N, [["🔎 Find a Hostel", "🔎 Find a Hostel", "🔎 ہاسٹل تلاش کرو"], ["🏢 List Your Hostel", "🏢 List Your Hostel", "🏢 اپنا ہاسٹل لگاؤ"], ["📱 Verify your number", "📱 Verify your number", "📱 اپنا نمبر تصدیق کرو"], ["The code will come on your WhatsApp. Demo: no real WhatsApp message will be sent — in the real version the code will come on WhatsApp. For testing, the code is shown on this screen.", "The code will come on your WhatsApp. Demo: no real WhatsApp message will be sent — in the real version the code will come on WhatsApp. For testing, the code is shown on this screen.", "کوڈ آپ کے واٹس ایپ پر آئے گا۔ ڈیمو: اصل واٹس ایپ پیغام نہیں جائے گا — اصل ورژن میں کوڈ واٹس ایپ پر آئے گا۔ ٹیسٹ کے لیے کوڈ اسی اسکرین پر دکھایا گیا ہے۔"], ["WhatsApp number", "WhatsApp number", "واٹس ایپ نمبر"], ["💬 Send code on WhatsApp", "💬 Send code on WhatsApp", "💬 واٹس ایپ پر کوڈ بھیجو"], ["Enter the 6-digit code", "Enter the 6-digit code", "6 ہندسوں کا کوڈ لکھو"], ["✓ Verify code", "✓ Verify code", "✓ کوڈ تصدیق کرو"], ["Resend code", "Resend code", "کوڈ دوبارہ بھیجو"], ["No WhatsApp? Get the code by SMS", "No WhatsApp? Get the code by SMS", "واٹس ایپ نہیں ہے؟ SMS سے کوڈ منگواؤ"], ["✅ WhatsApp Verified", "✅ WhatsApp Verified", "✅ واٹس ایپ تصدیق شدہ"], ["✅ Number Verified (SMS)", "✅ Number Verified (SMS)", "✅ نمبر تصدیق شدہ (SMS)"], ["Rules: code expires in 5 minutes · 3 wrong tries and it stops · wait 60 seconds to resend · one number, one account · your number is never shown to other students · only a verified student gets a hostel's real number · for rating, both Gmail and number must be verified.", "Rules: code expires in 5 minutes · 3 wrong tries and it stops · wait 60 seconds to resend · one number, one account · your number is never shown to other students · only a verified student gets a hostel's real number · for rating, both Gmail and number must be verified.", "اصول: کوڈ 5 منٹ میں ختم ہو جاتا ہے · 3 غلط کوششوں پر رک جاتا ہے · دوبارہ بھیجنے کے لیے 60 سیکنڈ انتظار · ایک نمبر، ایک اکاؤنٹ · آپ کا نمبر دوسرے طالب علموں کو کبھی نظر نہیں آئے گا · صرف تصدیق شدہ طالب علم کو ہاسٹل کا اصل نمبر ملے گا · ریٹنگ کے لیے جی میل اور نمبر دونوں تصدیق شدہ ہونے چاہئیں۔"], ["⛔ Wrong number: write a Pakistani mobile number like 03XX-XXXXXXX.", "⛔ Wrong number: write a Pakistani mobile number like 03XX-XXXXXXX.", "⛔ غلط نمبر: پاکستانی موبائل نمبر اس طرح لکھو 03XX-XXXXXXX۔"], ["Demo code (real version: this code will come on your WhatsApp): ", "Demo code (real version: this code will come on your WhatsApp): ", "ڈیمو کوڈ (اصل ورژن میں یہ کوڈ آپ کے واٹس ایپ پر آئے گا): "], ["Demo code (real version: this code will come by SMS): ", "Demo code (real version: this code will come by SMS): ", "ڈیمو کوڈ (اصل ورژن میں یہ کوڈ SMS سے آئے گا): "], ["⏳ Wait ", "⏳ Wait ", "⏳ انتظار کرو "], [" seconds before resending the code.", " seconds before resending the code.", " سیکنڈ، پھر کوڈ دوبارہ بھیجو۔"], ["⛔ Code expired (5 minutes are over). Send a new code.", "⛔ Code expired (5 minutes are over). Send a new code.", "⛔ کوڈ ختم ہو گیا (5 منٹ گزر گئے)۔ نیا کوڈ بھیجو۔"], ["⛔ Wrong code. ", "⛔ Wrong code. ", "⛔ غلط کوڈ۔ "], [" tries left.", " tries left.", " کوششیں باقی ہیں۔"], ["⛔ 3 wrong tries — code stopped. Send a new code after 60 seconds.", "⛔ 3 wrong tries — code stopped. Send a new code after 60 seconds.", "⛔ 3 غلط کوششیں — کوڈ رک گیا۔ 60 سیکنڈ بعد نیا کوڈ بھیجو۔"], ["✅ Number verified! Only verified students get a hostel's real number.", "✅ Number verified! Only verified students get a hostel's real number.", "✅ نمبر تصدیق ہو گیا! صرف تصدیق شدہ طالب علم کو ہاسٹل کا اصل نمبر ملے گا۔"], ["First choose Girl or Boy below, then tap Find a Hostel.", "First choose Girl or Boy below, then tap Find a Hostel.", "پہلے نیچے گرل یا بوائے چنو، پھر ہاسٹل تلاش کرو دباؤ۔"]]);
+I18N.push(["Abhi koi rating nahi","No ratings yet","ابھی کوئی ریٹنگ نہیں"],
+[" — pehli rating wohi dega jo yahan 30 din raha ho (verified stay)."," — the first rating will be given by someone who stayed here 30 days (verified stay)."," — پہلی ریٹنگ وہی دے گا جو یہاں 30 دن رہا ہو (تصدیق شدہ قیام)۔"]);
+I18N.push(["Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone","Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone","اپنا طالب علم ہاسٹل تلاش کرو — بہاولپور میں آپ کی لوکیشن کے قریب گرلز / بوائز ہاسٹل، اصل نام، پتہ اور فون کے ساتھ"]);
+function quickFind(){
+  if(state.gender){ showList(); return; }
+  go('profile');
+  document.getElementById('btn-girl').scrollIntoView({behavior:'smooth',block:'center'});
+}
+var otpState = {code:null, channel:'whatsapp', expires:0, attempts:0, lastSent:0, verified:false, phone:''};
+function otpMsg(html){ document.getElementById('otpMsg').innerHTML = html; translateDom(document.getElementById('otpMsg')); }
+function sendOtp(channel){
+  var raw = document.getElementById('otpPhone').value.replace(/[\s-]/g,'');
+  if(raw.indexOf('+92')===0) raw = '0'+raw.slice(3);
+  if(!/^03[0-9]{9}$/.test(raw)){
+    otpMsg('<div class="note warn">⛔ Wrong number: write a Pakistani mobile number like 03XX-XXXXXXX.</div>'); return;
+  }
+  var now = Date.now();
+  if(otpState.lastSent && now-otpState.lastSent < 60000){
+    otpMsg('<div class="note warn">⏳ Wait '+Math.ceil((60000-(now-otpState.lastSent))/1000)+' seconds before resending the code.</div>'); return;
+  }
+  otpState.channel = channel; otpState.phone = raw;
+  otpState.code = String(Math.floor(100000+Math.random()*900000));
+  otpState.expires = now + 5*60000; otpState.attempts = 0; otpState.lastSent = now;
+  document.getElementById('otpCodeWrap').style.display = 'block';
+  document.getElementById('otpCode').value = '';
+  otpMsg('<div class="note">'+(channel==='whatsapp'
+    ? 'Demo code (real version: this code will come on your WhatsApp): '
+    : 'Demo code (real version: this code will come by SMS): ')+'<b>'+otpState.code+'</b></div>');
+}
+function verifyOtp(){
+  var entered = document.getElementById('otpCode').value.trim();
+  if(!otpState.code || Date.now() > otpState.expires){
+    otpMsg('<div class="note warn">⛔ Code expired (5 minutes are over). Send a new code.</div>'); return;
+  }
+  if(entered !== otpState.code){
+    otpState.attempts++;
+    if(otpState.attempts >= 3){
+      otpState.code = null;
+      otpMsg('<div class="note warn">⛔ 3 wrong tries — code stopped. Send a new code after 60 seconds.</div>');
+    } else {
+      otpMsg('<div class="note warn">⛔ Wrong code. '+(3-otpState.attempts)+' tries left.</div>');
+    }
+    return;
+  }
+  otpState.verified = true; otpState.code = null;
+  var badge = document.getElementById('otpBadge');
+  badge.textContent = otpState.channel==='whatsapp' ? '✅ WhatsApp Verified' : '✅ Number Verified (SMS)';
+  badge.style.display = 'inline-block';
+  translateDom(badge);
+  otpMsg('<div class="note">✅ Number verified! Only verified students get a hostel\'s real number.</div>');
+}
+applyLang();
+
+function runTest(){
+  setGender("girl");
+  document.getElementById("name").value = "Fatima Noor";
+  document.getElementById("uni").value = "Islamia University Bahawalpur";
+  document.getElementById("loc").value = "Railway Campus Bahawalpur";
+  showList();
+}
+</script>
+</body>
+</html>

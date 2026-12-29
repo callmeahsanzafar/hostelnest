@@ -1,0 +1,100 @@
+# HostelNest — Find Your Student Hostel (Bahawalpur)
+
+Bahawalpur (Punjab) ke students ke liye app: student pehle profile banata hai (boy/girl, naam, university/college), apni location lagata hai (maslan Railway Campus Bahawalpur, Islamia University Abbasia Campus, Baghdad-ul-Jadeed Campus, Model Town, Satellite Town, Cantt), aur phir us ilaqay ke hostel nazar aate hain.
+
+## Asal hostel data (29 Dec 2026)
+
+- App mein **20 asal Bahawalpur hostel** dale gaye hain: **12 girls hostel aur 8 boys hostel**.
+- Source: Google/places data (`data/places-raw.json`, kul 22 hostel mile thay). Sirf wohi likha hai jo data mein tha: **hostel ka naam, pata/ilaqa aur phone number**. Call aur WhatsApp button asal number par kaam karte hain.
+- Har asal hostel par nishan hai: **"Google par mojood — malik se tasdeeq baqi"**. Kisi ko Verified badge nahi diya gaya.
+- Kiraya, advance, facilities, security (CCTV/guard/biometric/warden/gate timing), khaali seats, menu, rules aur tasveer data mein nahi thay — in sab ke liye saaf **"Malik se confirm karo"** likha hai, kuch ghada nahi gaya. Tasveer ki jagah placeholder hai, asal tasveer malik dega.
+- Rating shuru mein **"Abhi koi rating nahi"** hai — koi jhooti rating ya comment nahi dala gaya.
+- **2 hostel abhi list se bahar rakhe hain** kyun ke naam se girls/boys wazeh nahi tha: **Jamshaid Hostel** aur **Zahoor Palace Hostel** ("Boys/Girls confirm karo" — malik se tasdeeq ke baad sahi list mein dalenge, andaza nahi lagaya gaya).
+- **Jameel Hostel for Boys** ka phone number data mein mojood nahi tha, is liye us par number ki jagah "Number mojood nahi — malik se confirm karo" likha hai.
+- Sample hostel hata diye gaye hain; sirf "Malik Test Misal" ek sample listing banata hai jo saaf sample naam ke saath aati hai.
+- Tasdeeq baqi hai: har hostel ke malik se phone par kiraya, facilities, security, seats aur tasveer confirm karke phir Verified badge dena.
+
+**Banaya:** Muhammad Ahsan Zafar, Bahawalpur — Bachelor in Artificial Intelligence, Islamia University Bahawalpur.
+
+## Kya karta hai
+
+1. **Profile screen** — boy/girl chuno, naam aur university/college likho, location chuno. Girls ko sirf girls hostel aur boys ko sirf boys hostel nazar aate hain.
+2. **Hostel list** — chuni hui location ke ilaqay walay pehle. Har card par asal naam, pata, phone, "Google par mojood — malik se tasdeeq baqi" ka nishan, aur kiraya/facilities ki jagah "Malik se confirm karo".
+3. **Hostel detail** — tasveer ki jagah (gallery placeholder), pata, phone, Call / WhatsApp button asal number par, security checklist aur facilities mein "Malik se confirm karo", aur "Report karo" button.
+4. **Filter** — kiraya ki hadd (Rs 8,000 / 12,000 / 18,000 tak) aur facility chip: AC, Apna Mess, Transport, WiFi, Generator/UPS, Attached Bath, High Security. Card/List view aur naam/ilaqa search bhi hai (tafseel neeche walay hisse mein).
+5. **Hifazat screen** — girls ki privacy, number chhupana, sirf verified student ko asal number, Verified Hostel badge ka matlab aur report system samjhaya gaya hai.
+6. **Test Misal Chalao** — ek click mein Girl profile + Railway Campus Bahawalpur set hokar asal girls hostel ki list aa jati hai (Railway Road walay pehle).
+
+## Kaise chalaye
+
+`index.html` ko kisi bhi browser mein kholo (phone ya computer). Internet ki zaroorat nahi, koi library/CDN istemal nahi hua. Mobile-first design hai, app ki tarah chalta hai.
+
+## Demo ki hadd (saaf baat)
+
+- Hostel ke naam, patay aur phone asal hain (Google/places se), lekin **malik se tasdeeq baqi hai** — number band ya badla hua ho sakta hai, call karke confirm kar lo.
+- Tasveer ki jagah rang-daar CSS placeholder hai, asal photo nahi — asal tasveer malik dega.
+- Login, ID verification aur report system abhi sirf samjhaya gaya hai, asal mein kaam nahi karta. Rating ke usool demo buttonon se test hote hain.
+- Filter (kiraya/khana/AC/security) asal hostelon par nahi lagega kyun ke ye maloomat abhi confirm nahi — filter lagane par asal hostel nazar nahi aayenge, app ye wajah bata deti hai.
+
+## Asal version mein kya hoga
+
+- Har hostel ke malik se phone par tasdeeq: kiraya, facilities, security, seats — phir Verified badge dena. Jamshaid Hostel aur Zahoor Palace Hostel ka girls/boys confirm karke list mein dalna.
+- Asal tasveerein hostel malik ki ijazat se.
+- Student login aur university ID / admission slip se verification — asal number sirf verified student ko, student ka number hostel walon se chhupa rahega.
+- Hostel malik ka panel: apni listing, kamray khaali/bharay, kiraya update karna.
+- Report system asal mein: report par listing rokna aur jaanch karna.
+- Map par hostel ki asal jagah aur asal distance, reviews sirf verified rehne walon ke.
+
+## Paisay kaise aayenge
+
+- Hostel malik se **listing fee** (mahina ya saal ki) — student ke liye app muft.
+- **Featured listing**: jo hostel upar nazar aana chahe, wo zyada fee de.
+- Verified badge ki jaanch ki fee.
+- Aage chal kar dusre shehron (Multan, Lahore, Rahim Yar Khan) mein yehi model.
+
+## Hostel Malik aur Rating (baad mein add hua)
+
+- **Hostel Malik screen:** malik apna hostel add karta hai — naam, girls/boys, ilaqa, kiraya, advance, khaali kamray/seats, facilities, security checklist, khane ka menu/timing, gate timing, rules, warden ka naam, sample contact aur tasveer ka rang. Listing foran students ki list mein aa jati hai, aur malik "Meri Listing" se apni listing dekh aur badal sakta hai. "Malik Test Misal Chalao" ek click mein sample listing bana deta hai.
+- **Verified Hostel badge:** asal version mein pehle jaanch (pata, malik ki pehchan, security) hogi, phir badge milega. Demo ki nayi listing par "Ghair-tasdeeq-shuda" likha aata hai.
+- **Rating aur comments:** har hostel par 5-star rating, kul ratings ki tadaad, comments par "Verified Resident"/"Visitor" nishan, tareekh aur report button.
+- **Fake comment ki rok (demo mein):** ek student ek hostel par ek hi rating aur ek hi comment de sakta hai; gaali/spam walay alfaaz wala comment wajah ke saath ruk jata hai; dohraaye gaye comment par "Shak hai" ka nishan lagta hai. Asal version mein sirf verified stay wala student rating dega, malik apne hostel ko khud rating nahi de sakega, aur report par comment jaanch tak chhup jayega.
+- **Google par rating do** button Google ka page kholega jahan student khud rating dega — app se rating khud-ba-khud Google par nahi jaati.
+
+## Rating usool, malik ka bharosa, gallery (baad mein add hua)
+
+- Rating/comment sirf wohi de sakega jis ki asal (authentic) Gmail app mein registered aur verified ho.
+- Naya user aate hi bad rating nahi de sakega: rating tab khulegi jab student hostel join karke kam az kam **30 din** raha ho (verified stay, malik/warden ki tasdeeq ke saath).
+- Purane, ache aur active user ki rating ka wazan zyada; naye user ki rating pehle jaanch mein jayegi, foran gin-ti mein nahi aayegi. Demo mein Gmail verify, 30 din stay aur purana/naya user ke demo button hain, aur shart poori na ho to wajah likhi aati hai.
+- **Rating ke Usool** Hifazat screen par Roman Urdu mein samjhaye gaye hain.
+- Malik har comment ka jawab de sakta hai (jawab comment ke neeche dikhta hai), rating par aitraaz/dispute ka button hai, listing baghair wajah nahi hatayi jayegi, aur pehli listing bilkul free hogi taake malik khud hostel, tasveerein aur tafseel dalen.
+- Har hostel ki **gallery** (4 tasveer placeholder) detail screen mein app ke andar hi buttons se dekhi jati hai.
+- **Qareebi Khana — jald aa raha hai** ka hissa rakha hai; abhi sirf hostel par kaam hai.
+
+## UI/UX redesign aur 3D (29 Dec 2026)
+
+Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare tasveer walay card, Girls/Boys badge, ilaqa aur rating ek nazar mein, facilities ke chhote nishan, aur seedha contact — ye pattern student ke liye sab se tez hai. Sirf ye aam pattern seekha gaya; kisi ka design, naam, rang ya content copy nahi kiya. Apna design rakha: gehra teal/sabz + garam sunehra palette, Roman Urdu, aur bharose par zor (tasdeeq baqi badge, rating usool, hifazat screen) jo competitors par is saaf shakal mein nahi hai.
+
+- **3D imarat (Home):** CSS 3D transforms se bani hostel building, khud ahista ghumti hai aur ungli/mouse drag se bhi ghumti hai.
+- **3D card:** har hostel card par chhota 3D kamra (deewar, bistar, khirki), hostel ke pehle harf wala badge, aur card par ungli/mouse ghumane se tilt/depth. Call/WhatsApp button card par hi.
+- **3D kamra preview (detail):** gallery mein drag se ghumne wala 3D kamra (bistar, khirki, desk, lamp), saaf likha hai ye namuna manzar hai, asal tasveer malik dega. Neeche chipka hua Call/WhatsApp bar.
+- **App jaisa frame:** neeche floating bottom navigation (Home, Hostel, Malik, Hifazat) 3D ubhray active button ke saath, search box (naam/ilaqa), filter chips, dark mode button, halki animation, sab offline aur baghair CDN ke.
+- Data aur usool wohi hain: 20 asal hostel, "Google par mojood — malik se tasdeeq baqi", kiraya/facilities/security par "Malik se confirm karo", rating Gmail + 30 din verified stay ke baghair nahi khulti.
+
+## List view, ilaqa search, facility filter aur Transport (29 Dec 2026)
+
+- **Card / List view:** hostel screen par "▦ Card" aur "☰ List" button hain. List view mein ek line mein hostel ka naam, ilaqa, rating aur Call button nazar aata hai; upar "12 hostel mile" jaisi gin-ti bhi dikhti hai. Dono view mein hostel dabane se detail khulti hai.
+- **Naam aur ilaqa search:** naam likhne se wohi hostel aata hai (maslan "Welcome"). Ilaqa likhne se us ilaqay ke hostel pehle aur qareebi ilaqay walay us ke baad aate hain — Satellite Town, Faisal Colony, Railway Road/Campus, Model Town, Cantt, Gulberg Colony, Goheer Town, University Chowk, One Unit Chowk, Muhammadia Colony, Darbar Road, Bus Stand, Wapda Ground. Mashhoor mukhtalif spelling bhi chalte hain (maslan "satelite town", "gohir town", "railway rd", "cantonment"). Ilaqay ki pehchan hostel ke naam/area/patay se hoti hai; qareebi wali tartib sirf list ki tartib ke liye hai, asal distance map walay version mein aayegi.
+- **Facility select filter:** AC, Apna Mess (khana), Transport, WiFi, Generator/UPS, Attached Bath, High Security aur kiraya ki hadd ke chip hain. Jo cheezein select karo, sirf wohi hostel aayenge jin mein wo sab hon. "🧹 Saaf karo" button filter aur search dono saaf kar deta hai.
+- **Sachai:** asal 20 hostelon ki facilities abhi malik se tasdeeq baqi hain, is liye facility filter lagane par list khaali hogi aur app wajah saaf batati hai (select ki gayi cheezein bhi likh kar) aur filter saaf karne ka button deti hai. Malik ki apni lagayi listing par filter asal mein kaam karta hai.
+- **Transport:** hostel detail mein "🚌 Transport (university/college aanay janay)" ki line hai — asal hostel par "Malik se confirm karo", malik ki listing par hai/nahi, kis university/college tak aur timing. Malik panel mein Transport ka chip aur route/timing ke khaanay hain taake malik khud bhare. "Malik Test Misal" wali sample listing mein AC + Apna Mess + Transport hai, is liye teeno filter lagane par wo akeli nazar aati hai.
+- **QC (29 Dec 2026):** asal Chromium is dafa nahi chal saka (browser download ki approval time par nahi mili aur system Chromium policy ki wajah se start nahi hota), is liye QC Node DOM harness mein asal button-handler clicks se hua: Test Misal 12 girls card, List view 12 linein pehli Al Ghazi (Call tel:+923017707553), naam search "Welcome" 1 card, ilaqa search "satelite town" pehla Bint ul Nisa phir Premium (qareebi), AC+Mess+Transport filter asal par khaali wajah ke saath, saaf karne par 12 wapas, malik listing ke baad 13 aur teeno filter par sirf Sample Al-Noor, detail mein transport route/timing, asal hostel detail mein "Malik se confirm karo", console errors 0 — PASS. Screenshots (08-list-view, 09-area-search, 10-filter-empty, 11-filter-match) rendered snapshots hain, asal phone/Chromium par visual check baqi hai.
+
+## HostelNest naam, English/Urdu, 3D sway, WhatsApp OTP aur dusra batch (29 Dec 2026)
+
+- App ka naam **HostelNest** hai, tagline **"Find Your Student Hostel"**. Bahawalpur sheher ke tor par rehta hai.
+- **Main zuban English hai** — app English mein khulti hai (Home, Hostels, Owner, Safety). Upar **"اردو / English"** button se poora interface Urdu script + right-to-left ho jata hai; chuni hui zuban localStorage mein yaad rehti hai. Hostel ke asal naam aur number dono zubanon mein wohi rehte hain.
+- **3D hostel ab palat-ta nahi:** pehle poora ghumta tha aur ulta ho jata tha. Ab sirf saamne ki taraf halka jhoolta hai (rotateY takreeban -24° se +24°, rotateX halka sa), drag karne par bhi hadd rotateY -25°..+25° aur rotateX -18°..-4° hai — ulta kabhi nahi hota. Baqi design waisa hi hai; home hero mein **Find a Hostel** aur **List Your Hostel** ke tez button add hain.
+- **WhatsApp OTP verification (demo):** profile mein "Verify your number" — WhatsApp number likho, "Send code on WhatsApp" dabao, 6 hindsay ka code dalo, sahi ho to **WhatsApp Verified** badge. Neeche dusri priority: "No WhatsApp? Get the code by SMS". Demo mein asal WhatsApp/SMS nahi jata — screen par saaf likha hai aur test code wahi dikhaya jata hai. Usool: code 5 minute, 3 ghalat koshish par ruk jata hai, dobara bhejne ke liye 60 second, ek number ek account, number dusre studenton ko nazar nahi aayega, sirf verified student ko hostel ka asal number milega, rating ke liye Gmail + number dono verified.
+- **Dusra batch — kul 37 asal hostel (24 girls, 13 boys):** `data/places-batch2.json` se 17 aur hostel add hue (12 girls: Almadina, Khadija Hall, Iram, Rabia Hall, Zainab Hall, D. Zee, University Girls, City Girls, Luxury Girls do alag jagah Rafi Qamar Road aur Noor ul Haq Colony, Ideal Girls, Executive Girls; 5 boys: Hero Boys, Unique Hostels for Boys, Hanif Boys Branch 3, Umar Hall, Uni Hostel). Sirf naam/ilaqa/phone liye gaye; kiraya/facilities/security "Confirm with owner", badge "Listed on Google — owner verification pending", rating khaali, tasveer placeholder.
+- **Dohraaye gaye number — malik se confirm karne walay hain:** Rabia Hall ka number data mein Al Hijab Girls Hostel jaisa hai, aur Unique Hostels for Boys ka number Bilal Manzil Boys Hostel jaisa hai. Data jaisa tha waisa rakha hai; ye number malik se confirm karne walay hain. Umar Hall aur Almadina Girls Hostel ka number data mein nahi tha, wahan "Number mojood nahi — malik se confirm karo" likha hai.
+- Home ke stats asal gin-ti dikhate hain: 37 hostel, 24 + 13 girls/boys.
