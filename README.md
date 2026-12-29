@@ -273,3 +273,12 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Purani auto-save hui "girl" pasand (jis ke saath explicit-selection marker nahi) ab qabool nahi hoti aur saaf kar di jati hai, warna jin users ne kabhi select hi nahi kiya tha un ko pink theme aata rehta. Aise user ko ek dafa khud Girl/Boy select karna hoga, phir pasand yaad rahegi.
 - English aur Urdu dono mein neutral alfaz hain ("Girls & Boys Hostels, one app" / "گرلز اور بوائز ہاسٹل، ایک ہی ایپ میں").
 - QC (asal Chromium, mobile 390x844, saaf localStorage): splash aur home greenish/teal, koi theme class nahi, koi switch preselect nahi, home rows 74; Girl click par pink theme + 41 rows; Boy click par neela theme + 33 rows; reload par boy theme/splash yaad raha; legacy auto-saved girl neutral par wapas aayi aur saaf ho gayi; console/page errors 0. Screenshots: `test-screenshots/51-neutral-splash-greenish.png`, `52-neutral-greenish-home.png`, `53-girl-selected-pink.png`, `54-boy-selected-blue.png`. QC tafseel `test-screenshots/qc-results.json` ke `neutralThemeStart` hisse mein hai.
+
+## Solahwa batch — kul 75 asal hostel (42 girls, 33 boys) (30 Dec 2026)
+
+- 1 naya hostel add hua: **Ammarah Girls Hostel** (Bahawalpur, girls, id 75). Duplicate check pehle kiya gaya — ye naam/number pehle se app mein nahi tha.
+- Rabta naam: **Uncle Rashid** (detail mein "Rabta: Uncle Rashid" dikhta hai). Number screen par nazar nahi aata, sirf Call/WhatsApp button hain.
+- Exact location pin **29.391365, 71.654300** data mein `lat`/`lng` ke tor par save hai aur Directions mein yahi coordinates destination bante hain. Coordinates se ilaqa pakka confirm nahi hua, is liye area/address sirf **Bahawalpur** likha hai — koi ilaqa guess nahi kiya.
+- Usool wohi: rent/facilities/security/seats/menu/rules "Malik se confirm karo", badge "Malik se tasdeeq baqi" (source `owner` — Google/ad wala badge nahi), rating khaali ("No ratings yet"), tasveer placeholder.
+- Gin-ti har jagah update: kul 75, girls 42, boys 33 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
+- QC: asal headless Chromium, mobile 390x844, asal click — search "Ammarah" par hostel mila, row click par detail khula (naam, Uncle Rashid, badge, confirm wali baatein, rating khaali, number screen par nahi, Call/WhatsApp href theek), manual Directions (Satellite Town) par map ka destination exact coordinates `29.391365,71.6543` bana; console/page errors 0. Screenshot: `test-screenshots/55-ammarah-detail.png`.
