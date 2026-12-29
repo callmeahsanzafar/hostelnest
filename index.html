@@ -9,6 +9,14 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="Muhammad Ahsan Zafar">
 <link rel="canonical" href="https://callmeahsanzafar.github.io/hostelnest/">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#075e54">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="HostelNest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HostelNest">
 <meta property="og:title" content="HostelNest — Girls & Boys Student Hostels in Bahawalpur">
@@ -143,7 +151,7 @@
   .warn{background:linear-gradient(145deg,#fff7dc,#ffedb5);border-color:#efd27a} body.dark .warn{background:#2c2510;border-color:#66551f}
   /* 3D room gallery */
   .roomwrap{background:linear-gradient(160deg,#073f39,#0b7a68 65%,#d99a26 150%);border-radius:26px;padding:14px;color:#fff;box-shadow:var(--shadow);overflow:hidden}
-  .roomscene{height:252px;perspective:760px;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
+  .roomscene{height:330px;perspective:760px;display:grid;place-items:center;touch-action:pan-y;cursor:grab}
   .roomscene:active{cursor:grabbing}
   .room3d{position:relative;width:210px;height:168px;transform-style:preserve-3d;transform:rotateX(-13deg) rotateY(-24deg);transition:transform .12s linear}
   .rp{position:absolute;border-radius:7px}
@@ -208,6 +216,15 @@
   .seo h2{font-size:17px;margin-bottom:8px}
   .seo p{font-size:13px;line-height:1.65;color:var(--muted);margin-bottom:8px}
   .seo b{color:var(--ink)}
+  .galleryhead{font-size:19px;font-weight:900;margin:2px 0 10px}
+  .gallerythumbs{display:flex;gap:8px;margin-top:10px}
+  .gallerythumbs button{flex:1;padding:11px 4px;font-size:12.5px;font-weight:850;border-radius:13px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+  .gallerythumbs button.sel{background:linear-gradient(145deg,var(--teal2),var(--teal));color:#fff;border-color:var(--teal)}
+  .googlephotos{display:block;text-align:center;text-decoration:none;margin-top:10px;padding:15px 8px;font-size:15.5px;font-weight:900;border-radius:16px;color:#332300;background:linear-gradient(145deg,var(--gold2),var(--gold));box-shadow:0 5px 0 #9a6a12,0 12px 20px rgba(0,0,0,.16)}
+  .photoupload{border:2px dashed var(--teal);border-radius:18px;padding:16px;text-align:center;background:var(--surface2);margin-top:8px}
+  .photoupload .big{font-size:34px;line-height:1.2}
+  .photoupload p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+  .installbtn{width:100%;padding:16px;font-size:16.5px;font-weight:900;border:none;border-radius:18px;background:linear-gradient(145deg,var(--gold2),var(--gold));color:#332300;cursor:pointer;margin-top:14px;box-shadow:0 7px 0 #9a6a12,0 14px 24px rgba(0,0,0,.20)}
 </style>
 </head>
 <body>
@@ -237,7 +254,7 @@
           </div>
         </div><div class="ground3d"></div>
       </div>
-      <div class="stats"><div class="stat"><b>44</b><span>Asal hostel</span></div><div class="stat"><b>28 + 16</b><span>Girls + Boys</span></div><div class="stat"><b>30 din</b><span>Rating usool</span></div></div>
+      <div class="stats"><div class="stat"><b>44</b><span>Asal hostel</span></div><div class="stat"><b>28 + 16</b><span>Girls + Boys</span></div><div class="stat"><b>Confirm</b><span>Rating usool</span></div></div>
       <h2>Pehle apni profile banao</h2>
       <p class="hint">Profile ke mutabiq hi hostel nazar aayenge — girls ko sirf girls hostel, boys ko sirf boys hostel.</p>
       <label>Main hoon</label>
@@ -247,8 +264,6 @@
       </div>
       <label for="name">Naam</label>
       <input type="text" id="name" placeholder="Maslan: Fatima Noor">
-      <label for="uni">University / College</label>
-      <input type="text" id="uni" placeholder="Maslan: Islamia University Bahawalpur">
       <label for="loc">Apni location chuno (jahan parhna / rehna hai)</label>
       <select id="loc">
         <option>Railway Campus Bahawalpur</option>
@@ -263,8 +278,13 @@
         <option>Goheer Town</option>
       </select>
       
+      <button class="bigbtn" onclick="showList()">Qareebi Hostel Dikhao →</button>
+      <p class="hint" style="margin-top:10px">Bas itna hi hai — naam, boy/girl aur location chuno, button dabao, hostel ki list aa jayegi. Koi lamba form nahi.</p>
+      <button class="installbtn" id="installBtn" onclick="installApp()">📲 App install karo</button>
+      <p class="hint" style="margin-top:8px">App phone par install kar lo, phir ye aam app ki tarah khulegi. Google par search karne se bhi yehi app milegi.</p>
       <div class="otpbox" id="otpBox">
         <h3>📱 Verify your number</h3>
+        <p class="hint" style="margin-bottom:4px"><b>Ye alag qadam hai</b> — number verification registration ko nahi rokta. Hostel pehle dekho, number baad mein bhi verify kar sakte ho. Rating ke liye number verify zaroori hoga.</p>
         <p class="hint" style="margin-bottom:4px">The code will come on your WhatsApp. Demo: no real WhatsApp message will be sent — in the real version the code will come on WhatsApp. For testing, the code is shown on this screen.</p>
         <label for="otpPhone">WhatsApp number</label>
         <input type="text" id="otpPhone" inputmode="tel" placeholder="03XX-XXXXXXX">
@@ -280,7 +300,6 @@
         <span class="verifiedbadge" id="otpBadge">✅ WhatsApp Verified</span>
         <p class="hint" style="margin:12px 0 0">Rules: code expires in 5 minutes · 3 wrong tries and it stops · wait 60 seconds to resend · one number, one account · your number is never shown to other students · only a verified student gets a hostel's real number · for rating, both Gmail and number must be verified.</p>
       </div>
-      <button class="bigbtn" onclick="showList()">Qareebi Hostel Dikhao →</button>
       <button class="testbtn" id="testBtn" onclick="runTest()">▶ Test Misal Chalao</button>
       <div class="note" style="margin-top:16px">🍔 <b>Qareebi Khana — jald aa raha hai!</b><br>Hostel ke qareeb sasta aur acha khana (dhaba, hotel, mess) bhi isi app mein milega. Abhi sirf hostel par kaam hai, khana wala hissa baad mein add hoga.</div>
       <p class="hint" style="margin-top:10px">Test misal: ek click mein Girl profile + Railway Campus Bahawalpur set hokar asal girls hostel ki list aa jayegi (Railway Road walay pehle).</p>
@@ -348,6 +367,7 @@
     <section id="scr-malik" class="screen">
       <h2>🏢 Hostel Malik — Apna Hostel Lagao</h2>
       <p class="hint">Hostel malik yahan apni listing lagaye, listing foran students ki list mein aa jayegi. Demo mein listing sirf is phone par banti hai.</p>
+      <div class="note">🔎 <b>Malik ke liye:</b> apne hostel ka naam upar wali list mein search karke apni listing dekho. Jo cheez purani ya ghalat ho — kiraya, facilities, tasveerein, number — wo yahin isi hisse mein update karo, taake student ko sahi maloomat milein. Student jab yahan se WhatsApp ya call karega to use pata hoga ke wo HostelNest app se aaya hai, aur tumhein bhi pata chalega ke user is app se aaya hai.</div>
       <div class="note">✅ <b>Verified Hostel badge ka matlab:</b> asal version mein pehle hamari team hostel ki jaanch karegi — pata, malik ki pehchan aur security check hoga — <b>phir</b> badge milega. Badge ke baghair listing par "Ghair-tasdeeq-shuda" likha aayega. Demo mein nayi listing ko badge nahi milta.</div>
       <label for="o-name">Hostel ka naam</label>
       <input type="text" id="o-name" placeholder="Maslan: Al-Noor Girls Hostel">
@@ -409,6 +429,9 @@
       <input type="text" id="o-warden" placeholder="Maslan: Baji Shazia">
       <label for="o-contact">Contact number</label>
       <input type="text" id="o-contact" placeholder="Maslan: 0300 1234567">
+      <label>📷 Hostel ki tasveerein yahan lagao</label>
+      <div class="photoupload"><div class="big">📷</div><b>Yahan apne hostel ki tasveerein lagao</b>
+      <p>Kamra, bistar, washroom, kitchen aur bahar ka manzar — student ye tasveerein app ke andar hi dekhega, use Google par jaane ki zaroorat nahi paregi. Asal version mein yahan se photo upload hogi. Demo mein abhi neeche se rang chuno, asal tasveer baad mein lagegi.</p></div>
       <label>Tasveer ka rang chuno (asal photo baad mein lagegi)</label>
       <div class="choice" id="o-photo">
         <button data-hue="210" onclick="setOwnerHue(this)" style="background:#dcecfb">Neela</button>
@@ -434,14 +457,14 @@
         <li>🚩 <b style="float:none">Report system:</b> koi hostel ghalat maloomat de, zyada paisay maange ya badtameezi kare to "Report karo" dabao — report foran team ke paas jayegi aur hostel ki listing rok di jayegi.</li>
         <li>📍 <b style="float:none">Location ki hifazat:</b> tumhari asal location kisi ko nahi dikhayi jayegi, sirf ilaqa (maslan Railway Campus) istemal hoga qareebi hostel dikhane ke liye.</li>
         <li>👧 <b style="float:none">Girls ki alag hifazat:</b> girls hostel ki maloomat sirf girl profile ko milegi, aur warden/guard ki maloomat har listing mein saaf likhi hogi.</li>
-        <li>⭐ <b style="float:none">Fair rating:</b> asal version mein sirf wohi student rating/comment dega jo asal mein hostel mein raha ho (verified stay). Malik apne hostel ko khud rating nahi de sakega, aur ek student ek hostel ko sirf ek dafa rating dega.</li>
+        <li>⭐ <b style="float:none">Fair rating:</b> asal version mein sirf wohi student rating/comment dega jis ne wo hostel select karke le liya ho aur malik/warden ne tasdeeq kar di ho ke student ne hostel le liya hai. Malik apne hostel ko khud rating nahi de sakega, aur ek student ek hostel ko sirf ek dafa rating dega.</li>
         <li>🚩 <b style="float:none">Fake comment ki rok:</b> gaali/spam walay alfaaz wala comment foran ruk jayega, dohraaye gaye comments par "Shak hai" ka nishan lagega, aur report honay par comment jaanch tak chhup jayega.</li>
         <li>💸 <b style="float:none">Paisay ki hifazat:</b> advance dene se pehle hostel khud ja kar dekho. App kabhi tum se paisay nahi maangegi.</li>
       </ul>
       <h2 style="margin-top:20px">⭐ Rating ke Usool</h2>
       <ul class="check">
         <li>📧 <b style="float:none">Asal Gmail zaroori:</b> rating/comment sirf wohi de sakega jis ki asal (authentic) Gmail app mein registered aur verified ho. Baghair Gmail verify kiye rating nahi khulegi.</li>
-        <li>🏠 <b style="float:none">30 din ka verified stay:</b> naya user aate hi kisi hostel ko bad rating nahi de sakega. Rating tab khulegi jab student ne wo hostel join kiya ho aur wahan kam az kam <b>30 din</b> raha ho, hostel malik/warden ki tasdeeq ke saath.</li>
+        <li>🏠 <b style="float:none">Hostel le liya — confirm:</b> naya user aate hi kisi hostel ko bad rating nahi de sakega. Rating tab khulegi jab student ne wo hostel select karke le liya ho aur confirm ho jaye ke student ne hostel le liya hai, hostel malik/warden ki tasdeeq ke saath. Baghair confirm rating band rahegi.</li>
         <li>⚖️ <b style="float:none">Purane user ka wazan zyada:</b> purana, acha aur active user ki rating ka wazan zyada hoga. Naye user ki rating pehle jaanch mein jayegi aur foran gin-ti mein nahi aayegi.</li>
         <li>🏢 <b style="float:none">Malik ka bharosa:</b> malik har comment ka jawab de sakega, ghalat rating par aitraaz (dispute) kar sakega, aur listing baghair wajah nahi hatayi jayegi — pehle wajah batai jayegi aur malik ko jawab ka mauqa milega.</li>
         <li>🆓 <b style="float:none">Pehli listing bilkul free:</b> taake har hostel malik khud apna hostel, tasveerein aur tafseel app mein daal sake.</li>
@@ -452,7 +475,7 @@
       <h2>Student Hostels in Bahawalpur — Girls Hostel aur Boys Hostel</h2>
       <p><b>HostelNest</b> Bahawalpur, Punjab ke students ke liye hostel dhundne ki app hai. Agar aap <b>Bahawalpur mein hostel dhund rahe hain</b> — larkiyon ke liye <b>girls hostel</b> ya larkon ke liye <b>boys hostel</b> — to yahan <b>44 student hostel</b> (28 girls hostel, 16 boys hostel) naam, ilaqay aur phone number ke saath milein ge, taake aap seedha hostel malik se rabta kar saken.</p>
       <p>Hostel in ilaqon mein hain: <b>Islamia University Bahawalpur</b> (Abbasia Campus aur Baghdad-ul-Jadeed Campus) ke qareeb, <b>Railway Campus / Railway Road</b>, <b>Satellite Town</b>, <b>Faisal Colony</b>, <b>Goheer Town</b>, <b>Riaz Colony</b>, <b>Noor Ul Haq Colony</b>, <b>Model Town</b>, <b>Muslim Town</b>, <b>Shadab Colony</b>, <b>University Chowk</b>, <b>One Unit Chowk</b> aur <b>Bahawalpur Cantt</b>. QAMC aur colleges ke qareeb ke hostel bhi list mein shamil hain.</p>
-      <p>Har hostel par saaf likha hai ke maloomat Google/places se li gayi hain aur malik se tasdeeq baqi hai — kiraya, facilities (AC, apna mess/khana, transport, WiFi, generator) aur security call karke malik se confirm karein. Rating sirf wohi student de sakta hai jo asal mein hostel mein 30 din raha ho, taake fake rating na aaye.</p>
+      <p>Har hostel par saaf likha hai ke maloomat Google/places se li gayi hain aur malik se tasdeeq baqi hai — kiraya, facilities (AC, apna mess/khana, transport, WiFi, generator) aur security call karke malik se confirm karein. Rating sirf wohi student de sakta hai jis ne hostel select karke le liya ho aur malik/warden ne is ki tasdeeq kar di ho, taake fake rating na aaye.</p>
       <p>Find a girls hostel or boys hostel in Bahawalpur near Islamia University, Railway Campus or Satellite Town — search by hostel name or area, filter by facilities, and call the owner directly.</p>
     </section>
   </main>
@@ -2427,11 +2450,11 @@ function cardHtml(h,i){
       (h.real ? '<span class="badge google">Google par mojood — malik se tasdeeq baqi</span>'
               : '<span class="badge '+(h.security==="High"?"high":"medium")+'">🛡️ '+h.security+' Security</span> ' +
                 (h.verified ? '<span class="badge verified">✅ Verified</span>' : '<span class="badge medium">Ghair-tasdeeq-shuda</span>')) +
-    '<div class="meta">📍 '+(h.address||h.area)+'<br>📞 '+h.contact+'</div>' +
+    '<div class="meta">📍 '+(h.address||h.area)+'<br>📞 Rabta: Call ya WhatsApp button se (number chhupa hai)</div>' +
     '<div class="price">'+(h.rent ? 'Rs '+h.rent.toLocaleString()+' / mahina' : 'Kiraya: Malik se confirm karo')+'</div>' +
     '<div class="meta">'+ratingLine(h)+'</div>' +
     '<div class="fac">'+(h.real ? '<span>Facilities: Malik se confirm karo</span>' : facChips(h))+'</div>' +
-    (e164 ? '<div class="cardactions"><a class="call" href="tel:'+e164+'" onclick="event.stopPropagation()">📞 Call</a><a class="wa" href="https://wa.me/'+e164.replace("+","")+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 WhatsApp</a></div>' : '') +
+    (e164 ? '<div class="cardactions"><a class="call" href="tel:'+e164+'" onclick="event.stopPropagation()">📞 Call</a><a class="wa" href="'+waLink(h)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">💬 WhatsApp</a></div>' : '') +
     '</div></div>';
 }
 function ratingLine(h){
@@ -2509,12 +2532,18 @@ function phoneE164(h){
   }
   return e164;
 }
+function waLink(h){
+  var e164 = phoneE164(h);
+  if(!e164) return "";
+  var msg = "Assalamualaikum, main HostelNest app se aaya hoon. Mujhe aap ke hostel "+h.name+" ke baare mein maloomat chahiyein.";
+  return "https://wa.me/"+e164.replace("+","")+"?text="+encodeURIComponent(msg);
+}
 function contactActions(h){
   var e164 = phoneE164(h);
   if(e164){
     return '<div class="stickybar"><div class="actions">' +
       '<a class="call" id="callBtn" href="tel:'+e164+'">📞 Call Karo</a>' +
-      '<a class="wa" id="waBtn" href="https://wa.me/'+e164.replace("+","")+'" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>';
+      '<a class="wa" id="waBtn" href="'+waLink(h)+'" target="_blank" rel="noopener">💬 WhatsApp</a></div>' + '<p class="hint" style="margin:9px 2px 0">📞 Call par malik ko batao ke tum HostelNest app se aaye ho, taake malik ko pata chale ke user is app se aaya hai. WhatsApp par ye baat pehle se likhi hui jayegi. Number is liye chhupa hai taake rabta app ke zariye hi ho.</p></div>';
   }
   return '<div class="note warn">📞 '+(h.real ? 'Is hostel ka number Google par mojood nahi — malik se confirm karo.' : 'Is listing ka asal number nahi diya gaya.')+'</div>';
 }
@@ -2541,7 +2570,7 @@ function showDetail(id){
     '</ul>' +
     '<ul class="check"><li>🚌 Transport (university/college aanay janay) <b>'+transportLine(h)+'</b></li>' +
     '<li>🍛 Khane ka menu/timing <b>'+(h.menu||'Malik se confirm karo')+'</b></li><li>📜 Rules <b>'+(h.rules||'Malik se confirm karo')+'</b></li><li>🧕 Warden <b>'+(h.wardenName||'Malik se confirm karo')+'</b></li><li>🛏️ Khaali seats <b>'+(h.seats||'Malik se confirm karo')+'</b></li></ul>' +
-    '<div class="note">📞 Contact number: <b>'+h.contact+'</b>'+(h.real ? ' (Google/places se liya gaya hai — call karke malik se tasdeeq kar lo)' : '')+'</div>' +
+    '<div class="note">📞 Rabta sirf neeche walay Call / WhatsApp button se karo — number screen par nahi dikhaya jata, taake rabta HostelNest app ke zariye hi ho aur malik ko pata chale ke user yahan se aaya hai.</div>' +
     contactActions(h) +
     '<div class="actions"><button class="report" onclick="alert(\'Report darj ho gayi (demo). Asal app mein report team ke paas jayegi aur listing rok di jayegi.\')">🚩 Report Karo</button></div>' +
     ratingSection(h) +
@@ -2552,13 +2581,14 @@ function showDetail(id){
 
 // ---------- Rating aur comments ----------
 var myRatings = {};
-var demoUser = {gmailVerified:false, stayVerified:false, oldActive:false};
+var demoUser = {gmailVerified:false, oldActive:false};
+var confirmedHostels = {}; // hostelId -> true (student ne hostel le liya, malik/warden tasdeeq)
 var galleryIdx = {}; // hostelId -> true (ek student, ek hostel, ek rating)
 var BAD_WORDS = ["gaali","gali","bewaqoof","fraud hai","loot","chor hai","spam","free paisay","click karo","whatsapp par paisay"];
 function avgRating(h){ return h.ratingCount ? h.ratingSum/h.ratingCount : 0; }
 function ratingSummaryHtml(h){
   return h.ratingCount ? stars(avgRating(h))+' <b>'+avgRating(h).toFixed(1)+' / 5</b> · kul '+h.ratingCount+' ratings'
-                       : '☆ <b>Abhi koi rating nahi</b> — pehli rating wohi dega jo yahan 30 din raha ho (verified stay).';
+                       : '☆ <b>Abhi koi rating nahi</b> — pehli rating wohi dega jis ne ye hostel select karke le liya ho aur malik/warden ne tasdeeq kar di ho.';
 }
 function stars(r){ var full=Math.round(r), out=""; for(var i=1;i<=5;i++) out += (i<=full?"⭐":"☆"); return out; }
 function ratingSection(h){
@@ -2573,7 +2603,7 @@ function ratingSection(h){
   }).join("");
   return '<h2 style="margin-top:20px">⭐ Rating aur Comments</h2>' +
     '<div class="note" id="ratingSummary">'+ratingSummaryHtml(h)+'</div>' +
-    '<div class="note" id="verifyBox">'+verifyBoxHtml()+'</div>' +
+    '<div class="note" id="verifyBox">'+verifyBoxHtml(h.id)+'</div>' +
     '<label>Apni rating do (ek student, ek hostel, sirf ek dafa)</label>' +
     '<div class="choice" id="starBtns">' +
       [1,2,3,4,5].map(function(n){ return '<button onclick="giveRating('+h.id+','+n+')">'+n+' ⭐</button>'; }).join("") +
@@ -2594,8 +2624,12 @@ function giveRating(id, n){
     msg.innerHTML = '<div class="note warn">⛔ Rating ruk gayi: pehle apni asal Gmail app mein register aur verify karo. Baghair verified Gmail ke rating nahi khulti.</div>';
     return;
   }
-  if(!demoUser.stayVerified){
-    msg.innerHTML = '<div class="note warn">⛔ Rating ruk gayi: rating ke liye is hostel mein kam az kam 30 din rehna zaroori hai (verified stay, warden ki tasdeeq ke saath). Naya user aate hi bad rating nahi de sakta.</div>';
+  if(!(typeof otpState!=="undefined" && otpState.verified)){
+    msg.innerHTML = '<div class="note warn">⛔ Rating ruk gayi: pehle apna number verify karo (profile mein WhatsApp OTP se). Rating ke liye Gmail aur number dono verify honay chahiyein.</div>';
+    return;
+  }
+  if(!confirmedHostels[id]){
+    msg.innerHTML = '<div class="note warn">⛔ Rating ruk gayi: pehle ye hostel select karke le lo, phir "Hostel le liya — confirm karo" wala qadam poora karo (malik/warden ki tasdeeq ke saath). Baghair confirm rating nahi khulti, taake naya user aate hi bad rating na de sake.</div>';
     return;
   }
   if(myRatings[id]){
@@ -2621,8 +2655,12 @@ function addComment(id){
     msg.innerHTML = '<div class="note warn">⛔ Comment ruk gaya: pehle apni asal Gmail verify karo.</div>';
     return;
   }
-  if(!demoUser.stayVerified){
-    msg.innerHTML = '<div class="note warn">⛔ Comment ruk gaya: comment ke liye is hostel mein 30 din ka verified stay zaroori hai.</div>';
+  if(!(typeof otpState!=="undefined" && otpState.verified)){
+    msg.innerHTML = '<div class="note warn">⛔ Comment ruk gaya: pehle apna number verify karo (profile mein WhatsApp OTP se). Comment ke liye Gmail aur number dono verify honay chahiyein.</div>';
+    return;
+  }
+  if(!confirmedHostels[id]){
+    msg.innerHTML = '<div class="note warn">⛔ Comment ruk gaya: pehle ye hostel select karke le lo aur "Hostel le liya — confirm karo" wala qadam poora karo (malik/warden ki tasdeeq ke saath).</div>';
     return;
   }
   var low = text.toLowerCase();
@@ -2655,43 +2693,54 @@ function reportComment(id, idx){
 function galleryHtml(h){
   var idx = galleryIdx[h.id]||0;
   var labels=["Kamra","Study Room","Bistar","Khirki"];
-  return '<div class="roomwrap"><div class="roomscene" id="roomScene" aria-label="3D kamra preview">' +
+  return '<h2 class="galleryhead">📷 Tasveerein — '+h.name+'</h2>' +
+    '<div class="roomwrap"><div class="roomscene" id="roomScene" aria-label="3D kamra preview">' +
     '<div class="room3d" id="room3d"><div class="rp rear"></div><div class="rp left"></div><div class="rp right"></div><div class="rp floor"></div><div class="rp window"></div><div class="rp poster"></div><div class="rp bed"></div><div class="rp desk"></div><div class="rp lamp"></div></div></div>' +
     '<div class="gallerymeta"><span>🧊 3D kamra — ungli se ghuma kar dekho<br>Ye namuna manzar hai, asal tasveer malik dega.</span><span class="pill" id="galleryCount">'+(idx+1)+'/4 · '+labels[idx]+'</span></div></div>' +
+    '<div class="gallerythumbs">' + labels.map(function(lb,i){
+      return '<button class="'+(i===idx?'sel':'')+'" onclick="setGallery('+h.id+','+i+')">📷 '+lb+'</button>';
+    }).join("") + '</div>' +
     '<div class="actions"><button class="call" onclick="moveGallery('+h.id+',-1)">← Pehli</button>' +
     '<button class="wa" onclick="moveGallery('+h.id+',1)">Agli →</button></div>' +
+    '<div class="note"><b>📷 Asal tasveerein yahin lagen gi:</b> jab malik apni listing mein kamray, washroom aur kitchen ki tasveerein dega, wo isi gallery mein app ke andar hi nazar aayengi — student ko bahar jaane ki zaroorat nahi paregi. Google par lagi tasveerein malik ki hain, is liye hum unhein copy nahi karte.</div>' +
     '<p class="hint" style="margin-top:6px">Tasveerein app ke andar hi dekho, bahar jaane ki zaroorat nahi.</p>';
 }
 function moveGallery(id,dir){
   galleryIdx[id]=(((galleryIdx[id]||0)+dir)%4+4)%4;
   showDetail(id);
 }
+function setGallery(id,idx){
+  galleryIdx[id]=idx;
+  showDetail(id);
+}
 function verifyGmailDemo(){
   demoUser.gmailVerified=true;
-  document.getElementById("ratingMsg").innerHTML='<div class="note">✅ Gmail verify ho gayi (demo). Ab 30 din stay ki tasdeeq bhi chahiye rating ke liye.</div>';
-  refreshVerifyBox();
+  document.getElementById("ratingMsg").innerHTML='<div class="note">✅ Gmail verify ho gayi (demo). Ab number verify aur hostel confirm bhi chahiye rating ke liye.</div>';
 }
-function verifyStayDemo(){
-  demoUser.stayVerified=true;
-  document.getElementById("ratingMsg").innerHTML='<div class="note">✅ 30 din stay ki tasdeeq ho gayi (demo, warden ki tasdeeq ke saath). Ab rating de sakte ho.</div>';
-  refreshVerifyBox();
+function confirmHostelDemo(id){
+  confirmedHostels[id]=true;
+  document.getElementById("ratingMsg").innerHTML='<div class="note">✅ Hostel le liya — confirm ho gaya (demo, malik/warden ki tasdeeq ke saath). Ab is hostel ko rating/comment de sakte ho.</div>';
+  refreshVerifyBox(id);
 }
-function toggleOldUser(){
+function toggleOldUser(id){
   demoUser.oldActive=!demoUser.oldActive;
-  refreshVerifyBox();
+  refreshVerifyBox(id);
 }
-function refreshVerifyBox(){
+function refreshVerifyBox(id){
   var box=document.getElementById("verifyBox");
-  if(box) box.innerHTML=verifyBoxHtml();
+  if(box) box.innerHTML=verifyBoxHtml(id);
 }
-function verifyBoxHtml(){
+function verifyBoxHtml(id){
+  var numOk = (typeof otpState!=="undefined" && otpState.verified);
   return '<b>Rating dene se pehle (demo):</b><br>' +
     (demoUser.gmailVerified?'✅ Gmail verified':'❌ Gmail verify nahi')+' · '+
-    (demoUser.stayVerified?'✅ 30 din stay verified':'❌ 30 din stay verified nahi')+' · '+
+    (numOk?'✅ Number verified':'❌ Number verify nahi (profile mein WhatsApp OTP)')+' · '+
+    (confirmedHostels[id]?'✅ Hostel le liya — confirm hai':'❌ Hostel confirm nahi')+' · '+
     (demoUser.oldActive?'⭐ Purana active user (wazan zyada)':'🆕 Naya user (rating jaanch mein jayegi)') +
     '<div class="actions"><button class="call" onclick="verifyGmailDemo()">📧 Gmail Verify (demo)</button>' +
-    '<button class="wa" onclick="verifyStayDemo()">🏠 30 Din Stay (demo)</button></div>' +
-    '<div class="actions"><button class="report" style="color:#0b5cad;border-color:#bcd6f5 !important" onclick="toggleOldUser()">Purana / Naya User Badlo (demo)</button></div>';
+    '<button class="wa" onclick="confirmHostelDemo('+id+')">🏠 Hostel le liya — confirm karo (demo)</button></div>' +
+    '<div class="actions"><button class="report" style="color:#0b5cad;border-color:#bcd6f5 !important" onclick="toggleOldUser('+id+')">Purana / Naya User Badlo (demo)</button></div>' +
+    '<p class="hint" style="margin-top:8px">Usool: rating tab khulegi jab Gmail aur number verify hon, aur student ne ye hostel select karke le liya ho aur malik/warden ne tasdeeq kar di ho.</p>';
 }
 function ownerReply(id,idx){
   var input=document.getElementById("reply-"+id+"-"+idx);
@@ -2912,12 +2961,13 @@ applyLang();
 
 // ---------- Quick buttons + WhatsApp OTP (demo) ----------
 I18N.push.apply(I18N, [["🔎 Find a Hostel", "🔎 Find a Hostel", "🔎 ہاسٹل تلاش کرو"], ["🏢 List Your Hostel", "🏢 List Your Hostel", "🏢 اپنا ہاسٹل لگاؤ"], ["📱 Verify your number", "📱 Verify your number", "📱 اپنا نمبر تصدیق کرو"], ["The code will come on your WhatsApp. Demo: no real WhatsApp message will be sent — in the real version the code will come on WhatsApp. For testing, the code is shown on this screen.", "The code will come on your WhatsApp. Demo: no real WhatsApp message will be sent — in the real version the code will come on WhatsApp. For testing, the code is shown on this screen.", "کوڈ آپ کے واٹس ایپ پر آئے گا۔ ڈیمو: اصل واٹس ایپ پیغام نہیں جائے گا — اصل ورژن میں کوڈ واٹس ایپ پر آئے گا۔ ٹیسٹ کے لیے کوڈ اسی اسکرین پر دکھایا گیا ہے۔"], ["WhatsApp number", "WhatsApp number", "واٹس ایپ نمبر"], ["💬 Send code on WhatsApp", "💬 Send code on WhatsApp", "💬 واٹس ایپ پر کوڈ بھیجو"], ["Enter the 6-digit code", "Enter the 6-digit code", "6 ہندسوں کا کوڈ لکھو"], ["✓ Verify code", "✓ Verify code", "✓ کوڈ تصدیق کرو"], ["Resend code", "Resend code", "کوڈ دوبارہ بھیجو"], ["No WhatsApp? Get the code by SMS", "No WhatsApp? Get the code by SMS", "واٹس ایپ نہیں ہے؟ SMS سے کوڈ منگواؤ"], ["✅ WhatsApp Verified", "✅ WhatsApp Verified", "✅ واٹس ایپ تصدیق شدہ"], ["✅ Number Verified (SMS)", "✅ Number Verified (SMS)", "✅ نمبر تصدیق شدہ (SMS)"], ["Rules: code expires in 5 minutes · 3 wrong tries and it stops · wait 60 seconds to resend · one number, one account · your number is never shown to other students · only a verified student gets a hostel's real number · for rating, both Gmail and number must be verified.", "Rules: code expires in 5 minutes · 3 wrong tries and it stops · wait 60 seconds to resend · one number, one account · your number is never shown to other students · only a verified student gets a hostel's real number · for rating, both Gmail and number must be verified.", "اصول: کوڈ 5 منٹ میں ختم ہو جاتا ہے · 3 غلط کوششوں پر رک جاتا ہے · دوبارہ بھیجنے کے لیے 60 سیکنڈ انتظار · ایک نمبر، ایک اکاؤنٹ · آپ کا نمبر دوسرے طالب علموں کو کبھی نظر نہیں آئے گا · صرف تصدیق شدہ طالب علم کو ہاسٹل کا اصل نمبر ملے گا · ریٹنگ کے لیے جی میل اور نمبر دونوں تصدیق شدہ ہونے چاہئیں۔"], ["⛔ Wrong number: write a Pakistani mobile number like 03XX-XXXXXXX.", "⛔ Wrong number: write a Pakistani mobile number like 03XX-XXXXXXX.", "⛔ غلط نمبر: پاکستانی موبائل نمبر اس طرح لکھو 03XX-XXXXXXX۔"], ["Demo code (real version: this code will come on your WhatsApp): ", "Demo code (real version: this code will come on your WhatsApp): ", "ڈیمو کوڈ (اصل ورژن میں یہ کوڈ آپ کے واٹس ایپ پر آئے گا): "], ["Demo code (real version: this code will come by SMS): ", "Demo code (real version: this code will come by SMS): ", "ڈیمو کوڈ (اصل ورژن میں یہ کوڈ SMS سے آئے گا): "], ["⏳ Wait ", "⏳ Wait ", "⏳ انتظار کرو "], [" seconds before resending the code.", " seconds before resending the code.", " سیکنڈ، پھر کوڈ دوبارہ بھیجو۔"], ["⛔ Code expired (5 minutes are over). Send a new code.", "⛔ Code expired (5 minutes are over). Send a new code.", "⛔ کوڈ ختم ہو گیا (5 منٹ گزر گئے)۔ نیا کوڈ بھیجو۔"], ["⛔ Wrong code. ", "⛔ Wrong code. ", "⛔ غلط کوڈ۔ "], [" tries left.", " tries left.", " کوششیں باقی ہیں۔"], ["⛔ 3 wrong tries — code stopped. Send a new code after 60 seconds.", "⛔ 3 wrong tries — code stopped. Send a new code after 60 seconds.", "⛔ 3 غلط کوششیں — کوڈ رک گیا۔ 60 سیکنڈ بعد نیا کوڈ بھیجو۔"], ["✅ Number verified! Only verified students get a hostel's real number.", "✅ Number verified! Only verified students get a hostel's real number.", "✅ نمبر تصدیق ہو گیا! صرف تصدیق شدہ طالب علم کو ہاسٹل کا اصل نمبر ملے گا۔"], ["First choose Girl or Boy below, then tap Find a Hostel.", "First choose Girl or Boy below, then tap Find a Hostel.", "پہلے نیچے گرل یا بوائے چنو، پھر ہاسٹل تلاش کرو دباؤ۔"]]);
-I18N.push(["Abhi koi rating nahi","No ratings yet","ابھی کوئی ریٹنگ نہیں"],
-[" — pehli rating wohi dega jo yahan 30 din raha ho (verified stay)."," — the first rating will be given by someone who stayed here 30 days (verified stay)."," — پہلی ریٹنگ وہی دے گا جو یہاں 30 دن رہا ہو (تصدیق شدہ قیام)۔"]);
+I18N.push(["Abhi koi rating nahi","No ratings yet","ابھی کوئی ریٹنگ نہیں"]);
 I18N.push(["Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone","Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone","اپنا طالب علم ہاسٹل تلاش کرو — بہاولپور میں آپ کی لوکیشن کے قریب گرلز / بوائز ہاسٹل، اصل نام، پتہ اور فون کے ساتھ"]);
 I18N.push(["👧 Girls Hostels","👧 Girls Hostels","👧 گرلز ہاسٹل"],
 ["👦 Boys Hostels","👦 Boys Hostels","👦 بوائز ہاسٹل"],
 ["🧪 Testing switch: in the real version, a girl profile will only see girls hostels and a boy profile will only see boys hostels. This switch is only for testing.","🧪 Testing switch: in the real version, a girl profile will only see girls hostels and a boy profile will only see boys hostels. This switch is only for testing.","🧪 ٹیسٹنگ سوئچ: اصل ورژن میں گرل پروفائل کو صرف گرلز ہاسٹل اور بوائے پروفائل کو صرف بوائز ہاسٹل نظر آئیں گے۔ یہ سوئچ صرف ٹیسٹنگ کے لیے ہے۔"]);
+I18N.push.apply(I18N, [["Hostel confirm", "Hostel confirmed", "ہاسٹل کنفرم"], ["📷 Tasveerein — ", "📷 Photos — ", "📷 تصویریں — "], ["📷 Asal tasveerein yahin lagen gi:", "📷 Real photos will appear right here:", "📷 اصل تصویریں یہیں لگیں گی:"], [" jab malik apni listing mein kamray, washroom aur kitchen ki tasveerein dega, wo isi gallery mein app ke andar hi nazar aayengi — student ko bahar jaane ki zaroorat nahi paregi. Google par lagi tasveerein malik ki hain, is liye hum unhein copy nahi karte.", " when the owner adds photos of the room, washroom and kitchen in their listing, they will appear in this gallery inside the app — the student will not need to go outside. Photos on Google belong to the owner, so we do not copy them.", " جب مالک اپنی لسٹنگ میں کمرے، واش روم اور کچن کی تصویریں دے گا تو وہ اسی گیلری میں ایپ کے اندر ہی نظر آئیں گی — طالب علم کو باہر جانے کی ضرورت نہیں پڑے گی۔ گوگل پر لگی تصویریں مالک کی ہیں، اس لیے ہم انہیں کاپی نہیں کرتے۔"], ["📞 Call par malik ko batao ke tum HostelNest app se aaye ho, taake malik ko pata chale ke user is app se aaya hai. WhatsApp par ye baat pehle se likhi hui jayegi. Number is liye chhupa hai taake rabta app ke zariye hi ho.", "📞 On the call, tell the owner you came from the HostelNest app, so the owner knows the user came from this app. On WhatsApp this will already be written in the message. The number is hidden so contact happens through the app.", "📞 کال پر مالک کو بتاؤ کہ تم HostelNest ایپ سے آئے ہو، تاکہ مالک کو پتہ چلے کہ صارف اس ایپ سے آیا ہے۔ واٹس ایپ پر یہ بات پہلے سے لکھی ہوئی جائے گی۔ نمبر اس لیے چھپا ہے تاکہ رابطہ ایپ کے ذریعے ہی ہو۔"], ["📞 Rabta: Call ya WhatsApp button se (number chhupa hai)", "📞 Contact: via Call or WhatsApp button (number hidden)", "📞 رابطہ: کال یا واٹس ایپ بٹن سے (نمبر چھپا ہے)"], ["📞 Rabta sirf neeche walay Call / WhatsApp button se karo — number screen par nahi dikhaya jata, taake rabta HostelNest app ke zariye hi ho aur malik ko pata chale ke user yahan se aaya hai.", "📞 Contact only through the Call / WhatsApp buttons below — the number is not shown on screen, so contact happens through the HostelNest app and the owner knows the user came from here.", "📞 رابطہ صرف نیچے والے کال / واٹس ایپ بٹن سے کرو — نمبر اسکرین پر نہیں دکھایا جاتا، تاکہ رابطہ HostelNest ایپ کے ذریعے ہی ہو اور مالک کو پتہ چلے کہ صارف یہاں سے آیا ہے۔"], ["🔎 Malik ke liye:", "🔎 For owners:", "🔎 مالک کے لیے:"], [" apne hostel ka naam upar wali list mein search karke apni listing dekho. Jo cheez purani ya ghalat ho — kiraya, facilities, tasveerein, number — wo yahin isi hisse mein update karo, taake student ko sahi maloomat milein. Student jab yahan se WhatsApp ya call karega to use pata hoga ke wo HostelNest app se aaya hai, aur tumhein bhi pata chalega ke user is app se aaya hai.", " search your hostel name in the list above and see your listing. Whatever is old or wrong — rent, facilities, photos, number — update it right here in this section, so students get correct information. When a student WhatsApps or calls from here, they will know they came from the HostelNest app, and you will also know the user came from this app.", " اپنے ہاسٹل کا نام اوپر والی فہرست میں تلاش کر کے اپنی لسٹنگ دیکھو۔ جو چیز پرانی یا غلط ہو — کرایہ، سہولتیں، تصویریں، نمبر — وہ یہیں اسی حصے میں اپڈیٹ کرو، تاکہ طالب علم کو صحیح معلومات ملیں۔ طالب علم جب یہاں سے واٹس ایپ یا کال کرے گا تو اسے پتہ ہوگا کہ وہ HostelNest ایپ سے آیا ہے، اور تمہیں بھی پتہ چلے گا کہ صارف اس ایپ سے آیا ہے۔"], ["📷 Hostel ki tasveerein yahan lagao", "📷 Add your hostel photos here", "📷 ہاسٹل کی تصویریں یہاں لگاؤ"], ["Yahan apne hostel ki tasveerein lagao", "Add your hostel's photos here", "یہاں اپنے ہاسٹل کی تصویریں لگاؤ"], ["Kamra, bistar, washroom, kitchen aur bahar ka manzar — student ye tasveerein app ke andar hi dekhega, use Google par jaane ki zaroorat nahi paregi. Asal version mein yahan se photo upload hogi. Demo mein abhi neeche se rang chuno, asal tasveer baad mein lagegi.", "Room, bed, washroom, kitchen and the outside view — the student will see these photos inside the app and will not need to go to Google. In the real version, photos will upload from here. In this demo, choose a colour below for now; the real photo will be added later.", "کمرہ، بستر، واش روم، کچن اور باہر کا منظر — طالب علم یہ تصویریں ایپ کے اندر ہی دیکھے گا، اسے گوگل پر جانے کی ضرورت نہیں پڑے گی۔ اصل ورژن میں یہاں سے تصویر اپلوڈ ہوگی۔ ڈیمو میں ابھی نیچے سے رنگ چنو، اصل تصویر بعد میں لگے گی۔"], ["🏠 Hostel le liya — confirm:", "🏠 Hostel taken — confirmed:", "🏠 ہاسٹل لے لیا — کنفرم:"], [" naya user aate hi kisi hostel ko bad rating nahi de sakega. Rating tab khulegi jab student ne wo hostel select karke le liya ho aur confirm ho jaye ke student ne hostel le liya hai, hostel malik/warden ki tasdeeq ke saath. Baghair confirm rating band rahegi.", " a new user cannot give a bad rating to a hostel right away. Rating opens when the student has selected and taken that hostel and it is confirmed that the student has taken the hostel, verified by the hostel owner/warden. Without confirmation, rating stays closed.", " نیا صارف آتے ہی کسی ہاسٹل کو بری ریٹنگ نہیں دے سکے گا۔ ریٹنگ تب کھلے گی جب طالب علم نے وہ ہاسٹل منتخب کر کے لے لیا ہو اور کنفرم ہو جائے کہ طالب علم نے ہاسٹل لے لیا ہے، ہاسٹل مالک/وارڈن کی تصدیق کے ساتھ۔ بغیر کنفرم ریٹنگ بند رہے گی۔"], [" asal version mein sirf wohi student rating/comment dega jis ne wo hostel select karke le liya ho aur malik/warden ne tasdeeq kar di ho ke student ne hostel le liya hai.", " in the real version, only a student who has selected and taken that hostel, with the owner/warden confirming the student has taken it, will give a rating/comment.", " اصل ورژن میں صرف وہی طالب علم ریٹنگ/کمنٹ دے گا جس نے وہ ہاسٹل منتخب کر کے لے لیا ہو اور مالک/وارڈن نے تصدیق کر دی ہو کہ طالب علم نے ہاسٹل لے لیا ہے۔"], [" — pehli rating wohi dega jis ne ye hostel select karke le liya ho aur malik/warden ne tasdeeq kar di ho.", " — the first rating will be given by someone who selected and took this hostel, confirmed by the owner/warden.", " — پہلی ریٹنگ وہی دے گا جس نے یہ ہاسٹل منتخب کر کے لے لیا ہو اور مالک/وارڈن نے تصدیق کر دی ہو۔"], ["⛔ Rating ruk gayi: pehle apna number verify karo (profile mein WhatsApp OTP se). Rating ke liye Gmail aur number dono verify honay chahiyein.", "⛔ Rating stopped: first verify your number (with WhatsApp OTP in your profile). For rating, both Gmail and number must be verified.", "⛔ ریٹنگ رک گئی: پہلے اپنا نمبر تصدیق کرو (پروفائل میں واٹس ایپ OTP سے)۔ ریٹنگ کے لیے جی میل اور نمبر دونوں تصدیق ہونے چاہئیں۔"], ["⛔ Rating ruk gayi: pehle ye hostel select karke le lo, phir \"Hostel le liya — confirm karo\" wala qadam poora karo (malik/warden ki tasdeeq ke saath). Baghair confirm rating nahi khulti, taake naya user aate hi bad rating na de sake.", "⛔ Rating stopped: first select and take this hostel, then complete the \"Hostel taken — confirm\" step (with owner/warden confirmation). Without confirmation rating does not open, so a new user cannot give a bad rating right away.", "⛔ ریٹنگ رک گئی: پہلے یہ ہاسٹل منتخب کر کے لے لو، پھر \"ہاسٹل لے لیا — کنفرم کرو\" والا قدم پورا کرو (مالک/وارڈن کی تصدیق کے ساتھ)۔ بغیر کنفرم ریٹنگ نہیں کھلتی، تاکہ نیا صارف آتے ہی بری ریٹنگ نہ دے سکے۔"], ["⛔ Comment ruk gaya: pehle apna number verify karo (profile mein WhatsApp OTP se). Comment ke liye Gmail aur number dono verify honay chahiyein.", "⛔ Comment stopped: first verify your number (with WhatsApp OTP in your profile). For commenting, both Gmail and number must be verified.", "⛔ کمنٹ رک گیا: پہلے اپنا نمبر تصدیق کرو (پروفائل میں واٹس ایپ OTP سے)۔ کمنٹ کے لیے جی میل اور نمبر دونوں تصدیق ہونے چاہئیں۔"], ["⛔ Comment ruk gaya: pehle ye hostel select karke le lo aur \"Hostel le liya — confirm karo\" wala qadam poora karo (malik/warden ki tasdeeq ke saath).", "⛔ Comment stopped: first select and take this hostel and complete the \"Hostel taken — confirm\" step (with owner/warden confirmation).", "⛔ کمنٹ رک گیا: پہلے یہ ہاسٹل منتخب کر کے لے لو اور \"ہاسٹل لے لیا — کنفرم کرو\" والا قدم پورا کرو (مالک/وارڈن کی تصدیق کے ساتھ)۔"], ["✅ Gmail verify ho gayi (demo). Ab number verify aur hostel confirm bhi chahiye rating ke liye.", "✅ Gmail verified (demo). Number verification and hostel confirmation are also needed for rating.", "✅ جی میل تصدیق ہو گئی (ڈیمو)۔ اب ریٹنگ کے لیے نمبر تصدیق اور ہاسٹل کنفرم بھی چاہیے۔"], ["✅ Hostel le liya — confirm ho gaya (demo, malik/warden ki tasdeeq ke saath). Ab is hostel ko rating/comment de sakte ho.", "✅ Hostel taken — confirmed (demo, with owner/warden confirmation). You can now rate/comment on this hostel.", "✅ ہاسٹل لے لیا — کنفرم ہو گیا (ڈیمو، مالک/وارڈن کی تصدیق کے ساتھ)۔ اب اس ہاسٹل کو ریٹنگ/کمنٹ دے سکتے ہو۔"], ["✅ Number verified", "✅ Number verified", "✅ نمبر تصدیق شدہ"], ["❌ Number verify nahi (profile mein WhatsApp OTP)", "❌ Number not verified (WhatsApp OTP in profile)", "❌ نمبر تصدیق نہیں (پروفائل میں واٹس ایپ OTP)"], ["✅ Hostel le liya — confirm hai", "✅ Hostel taken — confirmed", "✅ ہاسٹل لے لیا — کنفرم ہے"], ["❌ Hostel confirm nahi", "❌ Hostel not confirmed", "❌ ہاسٹل کنفرم نہیں"], ["🏠 Hostel le liya — confirm karo (demo)", "🏠 Hostel taken — confirm (demo)", "🏠 ہاسٹل لے لیا — کنفرم کرو (ڈیمو)"], ["Usool: rating tab khulegi jab Gmail aur number verify hon, aur student ne ye hostel select karke le liya ho aur malik/warden ne tasdeeq kar di ho.", "Rule: rating opens when Gmail and number are verified, and the student has selected and taken this hostel with owner/warden confirmation.", "اصول: ریٹنگ تب کھلے گی جب جی میل اور نمبر تصدیق ہوں، اور طالب علم نے یہ ہاسٹل منتخب کر کے لے لیا ہو اور مالک/وارڈن نے تصدیق کر دی ہو۔"]]);
+I18N.push.apply(I18N, [["📲 App install karo", "📲 Install the app", "📲 ایپ انسٹال کرو"], ["✅ App install ho gayi", "✅ App installed", "✅ ایپ انسٹال ہو گئی"], ["Bas itna hi hai — naam, boy/girl aur location chuno, button dabao, hostel ki list aa jayegi. Koi lamba form nahi.", "That is all — choose your name, boy/girl and location, tap the button, and the hostel list will appear. No long form.", "بس اتنا ہی ہے — نام، بوائے/گرل اور لوکیشن چنو، بٹن دباؤ، ہاسٹل کی فہرست آ جائے گی۔ کوئی لمبا فارم نہیں۔"], ["App phone par install kar lo, phir ye aam app ki tarah khulegi. Google par search karne se bhi yehi app milegi.", "Install the app on your phone and it will open like a regular app. You can also find this same app by searching on Google.", "ایپ فون پر انسٹال کر لو، پھر یہ عام ایپ کی طرح کھلے گی۔ گوگل پر تلاش کرنے سے بھی یہی ایپ ملے گی۔"], ["Ye alag qadam hai", "This is a separate step", "یہ الگ قدم ہے"], [" — number verification registration ko nahi rokta. Hostel pehle dekho, number baad mein bhi verify kar sakte ho. Rating ke liye number verify zaroori hoga.", " — number verification does not block registration. See hostels first; you can verify your number later too. Number verification will be needed for rating.", " — نمبر تصدیق رجسٹریشن کو نہیں روکتی۔ ہاسٹل پہلے دیکھو، نمبر بعد میں بھی تصدیق کر سکتے ہو۔ ریٹنگ کے لیے نمبر تصدیق ضروری ہوگی۔"], ["App install karne ke liye Chrome ke menu (⋮) mein ja kar 'Install app' ya 'Add to Home screen' dabao. Phir HostelNest phone par aam app ki tarah khulegi.", "To install the app, open Chrome's menu (⋮) and tap 'Install app' or 'Add to Home screen'. Then HostelNest will open on your phone like a regular app.", "ایپ انسٹال کرنے کے لیے Chrome کے مینو (⋮) میں جا کر 'Install app' یا 'Add to Home screen' دباؤ۔ پھر HostelNest فون پر عام ایپ کی طرح کھلے گی۔"]]);
 function quickFind(){
   if(state.gender){ showList(); return; }
   go('profile');
@@ -2968,10 +3018,35 @@ function verifyOtp(){
 }
 applyLang();
 
+// ---------- PWA: install button + service worker ----------
+var deferredInstall = null;
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault();
+  deferredInstall = e;
+  var b = document.getElementById("installBtn");
+  if(b) b.style.display = "block";
+});
+window.addEventListener("appinstalled", function(){
+  deferredInstall = null;
+  var b = document.getElementById("installBtn");
+  if(b) b.textContent = "✅ App install ho gayi";
+});
+function installApp(){
+  if(deferredInstall){
+    deferredInstall.prompt();
+    deferredInstall.userChoice.then(function(){ deferredInstall = null; });
+  } else {
+    alert("App install karne ke liye Chrome ke menu (⋮) mein ja kar 'Install app' ya 'Add to Home screen' dabao. Phir HostelNest phone par aam app ki tarah khulegi.");
+  }
+}
+if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  });
+}
 function runTest(){
   setGender("girl");
   document.getElementById("name").value = "Fatima Noor";
-  document.getElementById("uni").value = "Islamia University Bahawalpur";
   document.getElementById("loc").value = "Railway Campus Bahawalpur";
   showList();
 }
