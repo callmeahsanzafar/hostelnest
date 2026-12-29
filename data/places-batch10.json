@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Hanif Boys Hostel",
+    "gender": "boy",
+    "area": "Goheer Town",
+    "address": "Goheer Town, Bahawalpur",
+    "phone": "+92622201901",
+    "status": "Active",
+    "source": "places search + web cross-check 29 Dec 2026"
+  },
+  {
+    "name": "Hasilpur Boys Hostel",
+    "gender": "boy",
+    "area": "Commercial Area",
+    "address": "Awan Plaza House 33-C Commercial Area, Bahawalpur",
+    "phone": "+923000718788",
+    "status": "Active",
+    "source": "places search + web cross-check 29 Dec 2026"
+  },
+  {
+    "name": "Passban Boys Hostel",
+    "gender": "boy",
+    "area": "Hasilpur Road",
+    "address": "Hasilpur Rd, Bahawalpur",
+    "phone": "+923116957887",
+    "status": "Active",
+    "source": "places search + web cross-check 29 Dec 2026"
+  }
+]

@@ -174,3 +174,9 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Hourly check mein 1 naya hostel naam/ilaqa/phone cross-check karke add hua (`data/places-batch9.json`): Rashid Minhas Boys Hostel GCT BWP (Satellite Town). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
 - Baqi ummeedwar add nahi hue: Munawar Boys, Abbas Manzil, Shan Boys, Bahawal Boys (phone confirm nahi), Al Noor Girls aur Elite (shayad band), VIP Boys (sirf ek directory), khan hostal (Khan Executive wala hi number — dohra).
 - QC: gin-ti 59 (33 girls, 26 boys), naya naam data mein mojood, JS syntax theek.
+
+## Daswa batch — kul 62 asal hostel (33 girls, 29 boys) (29 Dec 2026)
+
+- Hourly check mein 3 naye hostel naam/ilaqa/phone places par cross-check karke add hue (`data/places-batch10.json`): Hanif Boys Hostel (Goheer Town), Hasilpur Boys Hostel (Commercial Area), Passban Boys Hostel (Hasilpur Road). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
+- Baqi ummeedwar add nahi hue: Atta Elahi Girls, Imperial Girls, Munawar Boys, Galaxy Boys, Elite Boys (phone confirm nahi), Shahida Girls aur Al Noor Girls (shayad band), VIP Boys (ilaqa/phone mukhtalif sources mein alag).
+- QC: gin-ti 62 (33 girls, 29 boys), naye naam data mein mojood, JS syntax theek.
