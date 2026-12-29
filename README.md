@@ -106,3 +106,10 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Profile mein bhi boy/girl badalna asaan hai: badalte hi list aur switch dono foran badal jate hain (switch profile ke saath sync rehta hai).
 - Search aur facility filter switch ke saath kaam karte hain — maslan boys hisse mein "Ajwa" search par 1 hostel, AC filter par khaali list wajah ke saath, saaf karne par 13 wapas.
 - **QC (29 Dec 2026):** asal Chromium, mobile 390×844, asal clicks — Test Misal se girls list 24 card (switch par Girls ubhra, gin-ti 24/13), Boys switch dabane par 13 boys card aur profile bhi Boy select, boys mein "Ajwa" search 1, saaf karne par 13, AC filter 0, wapas Girls switch par 24, profile mein Boy badalne par list 13, Urdu mein note/labels Urdu script + RTL, wapas English theek, console errors 0 — **PASS**. Screenshots: `test-screenshots/19-gender-switch-boys.png`, `20-gender-switch-girls.png`; tafseel `qc-results.json` ke `genderSwitch` hisse mein hai.
+
+## Teesra batch — kul 44 asal hostel (28 girls, 16 boys) (29 Dec 2026)
+
+- **Teesra batch ChatGPT ki list aur dusre zariyon se aaya, phir Google par cross-check hua:** naam ChatGPT ki list/dusre zariyon se mile, aur har hostel ka naam, pata aur phone Google/places (`data/places-batch3.json`) se confirm karke hi add kiya gaya. Jo Google par confirm na ho, wo add nahi hota.
+- 7 naye hostel add hue — **girls (4):** Eman Girls Hostel (Shadab Colony), Divine Group of Girls Hostel (Riaz Colony), The Girls Dorm (Muslim Town), The Palace Girls Hostel (Riaz Colony/Faisal Colony, Wapda Ground ke qareeb); **boys (3):** Hamza Boys Hostel (Satellite Town), Awan Boys Hostel (Goheer Town), Sultan Boys Hostel (Multan Road, Islampura).
+- Usool wohi hai: sirf naam/ilaqa/phone, kiraya/facilities/security "Confirm with owner", badge "Listed on Google — owner verification pending", rating khaali ("No ratings yet"), tasveer placeholder. Kuch ghada nahi gaya.
+- Home ke stats aur Girls/Boys switch ki gin-ti asal hai: **44 hostel, 28 + 16 girls/boys**.
