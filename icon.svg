@@ -1,1 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#075e54"/><path d="M96 224 L256 96 L416 224 L384 224 L384 416 L128 416 L128 224 Z" fill="#ffffff"/><path d="M80 232 L256 88 L432 232 L400 232 L256 120 L112 232 Z" fill="#d4a017"/><rect x="224" y="320" width="64" height="96" fill="#075e54"/><rect x="160" y="256" width="40" height="40" fill="#d4a017"/><rect x="312" y="256" width="40" height="40" fill="#d4a017"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="HostelNest logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b7a68"/>
+      <stop offset="1" stop-color="#043f38"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f2c14e"/>
+      <stop offset="1" stop-color="#d99a26"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- nest-like golden roof -->
+  <path d="M62 238 L256 82 L450 238 L398 238 L256 126 L114 238 Z" fill="url(#roof)"/>
+  <path d="M96 258 Q256 196 416 258 L416 286 Q256 228 96 286 Z" fill="#f2c14e" opacity=".92"/>
+  <!-- hostel building -->
+  <path d="M132 252 L380 252 L380 430 L132 430 Z" fill="#ffffff"/>
+  <!-- windows -->
+  <rect x="166" y="286" width="48" height="54" rx="10" fill="#d99a26"/>
+  <rect x="298" y="286" width="48" height="54" rx="10" fill="#d99a26"/>
+  <!-- arched door -->
+  <path d="M222 430 L222 340 Q222 306 256 306 Q290 306 290 340 L290 430 Z" fill="#075e54"/>
+  <circle cx="276" cy="372" r="7" fill="#f2c14e"/>
+</svg>

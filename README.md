@@ -248,3 +248,19 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Girls/Boys switch (home aur list, dono) dabane se theme foran badal jata hai. Pasand aur naam localStorage (`hostelnest-gender`, `hostelnest-name`) mein yaad rehte hain — dobara khulne/reload par wahi theme aur naam aata hai.
 - English + Urdu (RTL) dono mein personal alfaz badalte hain. Dark mode dono theme ke saath kaam karta hai (girl dark = gehra rose, boy dark = gehra neela), koi takrao nahi. Sirf CSS variables/classes badle hain, koi bhaari cheez nahi lagi, raftaar barqarar.
 - QC (asal Chromium, mobile 390×844, asal click): girl theme + 41 rows, boy switch par boy theme + 33 rows, naam ke saath salaam, reload par boy theme + naam yaad, dark boy/girl theek, Urdu RTL girl alfaz theek, console errors 0. Screenshots: `test-screenshots/43-girl-theme.png`, `44-boy-theme.png`, `45-boy-dark.png`, `46-girl-urdu.png`.
+
+## Logo / favicon (30 Dec 2026)
+
+- Pyara sa logo banaya: teal gol-konon walay dabbe mein sunehri ghonsla-numa chhat, safed hostel imarat, sunehri khirkiyan aur teal mehraab-dar darwaza. Chhoti size (Chrome tab) mein bhi saaf dikhta hai.
+- `icon.svg` behtar kiya gaya; `index.html` mein favicon links lage hain: pehle `icon.svg`, phir `icon-192.png` / `icon-512.png` fallback, aur `apple-touch-icon`. Tab ka naam: "HostelNest — Girls & Boys Student Hostels in Bahawalpur".
+- App ke header mein bhi wahi logo "HostelNest" naam ke saath dikhta hai (40px, gol konay).
+- Phone home screen ke liye `manifest.json` icons: `icon.svg` (any), `icon-192.png` (192x192), `icon-512.png` (512x512, any maskable). Dono PNG naye logo se dobara banaye gaye hain.
+- QC: asal Chromium (mobile 390x844) mein header logo + naam screenshot, title aur favicon link check, console errors 0. Screenshots: `test-screenshots/47-logo-header.png`, `48-logo-icon.png`.
+- Note: `icon-192.png` / `icon-512.png` binary files hain; text-only snapshot push se nahi jayengi. `icon.svg` + `manifest.json` + `index.html` push honay se tab/header/home-screen logo chalega; PNG fallback ke liye alag tareeqa chahiye hoga.
+
+## Splash logo animation (30 Dec 2026)
+
+- App/web khulte hi beech mein HostelNest logo aur naam halki animation ke saath aata hai: logo ubharta hai, sunehri chhat upar se banti hai, imarat aur naam aate hain, neeche chhoti sunehri loading patti chalti hai. Kul taqreeban 1 second (950ms par fade shuru), phir app khul jati hai. Screen dabane se foran band ho jata hai.
+- Pehli dafa aane walay ko asal overall theme dikhta hai: greenish/teal pas-e-manzar aur sunehra logo/naam. Girl/boy theme tab badalta hai jab user select kare; agar pasand pehle se yaad hai (`hostelnest-gender`) to splash usi theme mein khulta hai (girl = gulabi, boy = neela).
+- Sirf CSS animation aur chhota inline script hai, koi bhaari cheez nahi, raftaar par asar nahi. Laptop aur mobile dono par beech mein theek dikhta hai. Reduced-motion walay user ke liye animation taqreeban band ho jati hai.
+- QC: asal headless Chromium, mobile 390x844 aur desktop 1280x800, animation ke darmiyan screenshots, splash 1 second ke andar gayab (dump-dom mein 1.6s par splash maujood nahi), console errors 0. Screenshots: `test-screenshots/49-splash-teal-mobile.png`, `50-splash-teal-desktop.png`.

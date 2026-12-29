@@ -15,8 +15,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="HostelNest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HostelNest">
 <meta property="og:title" content="HostelNest — Girls & Boys Student Hostels in Bahawalpur">
@@ -56,10 +58,12 @@
   header{position:relative;overflow:hidden;background:linear-gradient(145deg,#063f39,#0b7a68 62%,#0a5c50);color:#fff;padding:20px 18px 18px;border-radius:0 0 28px 28px;box-shadow:0 16px 30px rgba(6,63,57,.35)}
   header:after{content:"";position:absolute;right:-55px;top:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(243,201,105,.75),rgba(243,201,105,0) 68%)}
   .headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;position:relative;z-index:1}
-  header h1{font-size:25px;line-height:1.15;letter-spacing:-.4px}
+  header h1{font-size:22px;line-height:1.15;letter-spacing:-.4px}
   header h1 .gold{color:var(--gold2)}
+  .brandrow{display:flex;align-items:center;gap:9px}
+  .brandlogo{width:40px;height:40px;flex:0 0 auto;border-radius:14px;box-shadow:0 8px 18px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5)}
   header p{font-size:13.5px;opacity:.94;margin-top:5px;line-height:1.45;max-width:330px}
-  #themeBtn,#langBtn{flex:0 0 auto;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:10px 13px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.5)}
+  #themeBtn,#langBtn{flex:0 0 auto;font-size:12px;white-space:nowrap;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 9px;font-weight:800;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.5)}
   .samplebar{margin:14px 16px 0;background:linear-gradient(135deg,#fff7dc,#ffedb5);color:#6d5200;font-size:12.5px;line-height:1.55;padding:11px 13px;border:1px solid #efd27a;border-radius:16px;box-shadow:var(--soft)}
   body.dark .samplebar{background:#2c2510;color:#f3d98b;border-color:#66551f}
   main{padding:18px 16px 8px}
@@ -333,13 +337,40 @@
   body.dark.girl-theme .personal-note{background:linear-gradient(145deg,#381b2a,#2c2510)}
   body.dark.boy-theme .personal-note{background:linear-gradient(145deg,#162e49,#102a2d)}
 
+  /* Splash: logo animation on open (~1s, tap to skip) */
+  #splash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;cursor:pointer;background:linear-gradient(160deg,#043f38,#075e54 58%,#0b7a68);transition:opacity .22s ease}
+  #splash.boy{background:linear-gradient(160deg,#0a274c,#123a6d 58%,#0f6f78)}
+  #splash.girl{background:linear-gradient(160deg,#6e1d3f,#9d2c5a 58%,#c44b7c)}
+  #splash.hide{opacity:0;pointer-events:none}
+  #splash .slogo{width:min(38vw,168px);height:auto;filter:drop-shadow(0 22px 34px rgba(0,0,0,.38));animation:splashPop .5s cubic-bezier(.2,1.4,.4,1) both}
+  #splash .sroof{transform-origin:256px 170px;animation:splashRoof .45s .05s cubic-bezier(.2,1.3,.4,1) both}
+  #splash .sbuild{animation:splashFade .35s .18s ease}
+  #splash .sname{color:#fff;font-size:clamp(30px,8vw,44px);font-weight:900;letter-spacing:-.5px;animation:splashName .35s .25s cubic-bezier(.2,1.2,.4,1)}
+  #splash .sname span{color:#f3c969}
+  #splash .stag{color:rgba(255,255,255,.88);font-size:14px;font-weight:700;margin-top:-10px;animation:splashFade .3s .35s ease}
+  #splash .sbar{width:120px;height:5px;border-radius:99px;background:rgba(255,255,255,.28);overflow:hidden}
+  #splash .sbar i{display:block;height:100%;width:0;border-radius:99px;background:#f3c969;animation:splashBar .75s .05s ease-out both}
+  @keyframes splashPop{from{opacity:0;transform:scale(.55) translateY(26px)}to{opacity:1;transform:scale(1) translateY(0)}}
+  @keyframes splashRoof{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes splashFade{from{opacity:0}to{opacity:1}}
+  @keyframes splashName{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+  @keyframes splashBar{from{width:0}to{width:100%}}
+  @media (prefers-reduced-motion:reduce){#splash .slogo,#splash .sroof,#splash .sbuild,#splash .sname,#splash .stag,#splash .sbar i{animation-duration:.01s;animation-delay:0s}}
+
 </style>
 </head>
 <body>
+<div id="splash" role="presentation" aria-hidden="true">
+  <svg class="slogo" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="sbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b7a68"/><stop offset="1" stop-color="#043f38"/></linearGradient><linearGradient id="sroofg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2c14e"/><stop offset="1" stop-color="#d99a26"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#sbg)"/><g class="sroof"><path d="M62 238 L256 82 L450 238 L398 238 L256 126 L114 238 Z" fill="url(#sroofg)"/><path d="M96 258 Q256 196 416 258 L416 286 Q256 228 96 286 Z" fill="#f2c14e" opacity=".92"/></g><g class="sbuild"><path d="M132 252 L380 252 L380 430 L132 430 Z" fill="#ffffff"/><rect x="166" y="286" width="48" height="54" rx="10" fill="#d99a26"/><rect x="298" y="286" width="48" height="54" rx="10" fill="#d99a26"/><path d="M222 430 L222 340 Q222 306 256 306 Q290 306 290 340 L290 430 Z" fill="#075e54"/><circle cx="276" cy="372" r="7" fill="#f2c14e"/></g></svg>
+  <div class="sname">Hostel<span>Nest</span></div>
+  <div class="stag">Find Your Student Hostel</div>
+  <div class="sbar"><i></i></div>
+</div>
+<script>(function(){var sp=document.getElementById("splash");try{var g=localStorage.getItem("hostelnest-gender");if(g==="boy"||g==="girl")sp.classList.add(g);}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},240);}sp.addEventListener("pointerdown",hide);setTimeout(hide,950);})();</script>
 <div class="phone">
   <header>
     <div class="headrow"><div>
-      <h1>Hostel<span class="gold">Nest</span></h1>
+      <div class="brandrow"><img class="brandlogo" src="icon.svg" alt="HostelNest logo" width="40" height="40"><h1>Hostel<span class="gold">Nest</span></h1></div>
       <p id="headerSub">Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone</p>
     </div><div style="display:flex;gap:8px;flex:0 0 auto;position:relative;z-index:1"><button id="langBtn" onclick="toggleLang()" aria-label="Language">اردو / English</button><button id="themeBtn" onclick="toggleTheme()" aria-label="Dark mode">🌙 Dark</button></div></div>
   </header>
