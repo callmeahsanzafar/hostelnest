@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Student Safe Zone Bahawalpur Boys Hostel",
+    "gender": "boy",
+    "area": "Gulberg Colony",
+    "address": "Back Side Hafiz Medical Store, Begdad Camps Road, Mela Gali, Gulberg Colony, Bahawalpur",
+    "phone": "+923017734143",
+    "status": "Active",
+    "source": "places search cross-check 29 Dec 2026"
+  },
+  {
+    "name": "Amber Boys Hostel",
+    "gender": "boy",
+    "area": "Fareed Gate",
+    "address": "Fareed Gate, Shahi Bazaar, Bahawalpur",
+    "phone": "+923007801404",
+    "status": "Active",
+    "source": "places search cross-check 29 Dec 2026"
+  },
+  {
+    "name": "Almuhafiz Girls Hostel",
+    "gender": "girl",
+    "area": "DC Chowk",
+    "address": "DC Chowk, Bahawalpur",
+    "phone": "+923307171047",
+    "status": "Active",
+    "source": "places search cross-check 29 Dec 2026"
+  }
+]

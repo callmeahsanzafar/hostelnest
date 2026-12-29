@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Student Safe Zone Girls Hostel",
+    "gender": "girl",
+    "area": "Muslim Town",
+    "address": "Rafi Qamar Road Street 4, Muslim Town, Bahawalpur",
+    "phone": "+923034147156",
+    "status": "Active",
+    "source": "places search cross-check 29 Dec 2026"
+  },
+  {
+    "name": "Khan Executive Boys Hostel",
+    "gender": "boy",
+    "area": "Band Road",
+    "address": "House No. B, Mohallah Chah Fateh Khan, Band Rd, Bahawalpur",
+    "phone": "+923008210005",
+    "status": "Active",
+    "source": "places search cross-check 29 Dec 2026"
+  },
+  {
+    "name": "Rehmat Boys Hostel",
+    "gender": "boy",
+    "area": "Goheer Town",
+    "address": "45 Darbar Rd, near Sadiq Girls High School, Goheer Town, Bahawalpur",
+    "phone": "+923088117576",
+    "status": "Active",
+    "source": "places search cross-check 29 Dec 2026"
+  }
+]

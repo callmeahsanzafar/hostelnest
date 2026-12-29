@@ -2,7 +2,7 @@
 
 **Live app: https://callmeahsanzafar.github.io/hostelnest/**
 
-Bahawalpur mein girls hostel ya boys hostel dhundna hai? HostelNest mein **44 student hostel** (28 girls hostel, 16 boys hostel) naam, ilaqay aur phone number ke saath hain — Islamia University Bahawalpur, Railway Campus, Satellite Town, Faisal Colony, Goheer Town, Riaz Colony, Model Town aur Cantt ke qareeb. Seedha malik se rabta karo.
+Bahawalpur mein girls hostel ya boys hostel dhundna hai? HostelNest mein **50 student hostel** (30 girls hostel, 20 boys hostel) naam, ilaqay aur phone number ke saath hain — Islamia University Bahawalpur, Railway Campus, Satellite Town, Faisal Colony, Goheer Town, Riaz Colony, Model Town aur Cantt ke qareeb. Seedha malik se rabta karo.
 
 Find a student hostel in Bahawalpur, Punjab, Pakistan — search by hostel name or area, filter by facilities (AC, mess, transport, WiFi), and call the owner directly.
 
@@ -130,3 +130,24 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - **Registration bilkul asaan:** ek hi screen par naam, boy/girl aur location chuno, ek button ("Qareebi Hostel Dikhao") dabao aur hostel ki list aa jati hai — kul 4 qadam, koi lamba form nahi (university/college wala khaana hata diya). WhatsApp number verification alag qadam hai, button ke neeche, aur registration ko nahi rokta; rating ke liye number verify zaroori hoga.
 - **QC (29 Dec 2026):** asal Chromium, mobile 390×844, asal clicks, local HTTP server par — registration 4 qadam mein list (28 girls card, OTP baghair), phir OTP verify badge, detail gallery heading, Google button mojood nahi, list/detail dono mein number nazar nahi aaya, WhatsApp link mein pehle se likha message sahi (hostel naam samait), call note mein "HostelNest app", gallery button par 3/4, Gmail verify ke baad baghair confirm rating wajah ke saath band, confirm ke baad rating lag gayi (5.0/5, kul 1), malik note aur tasveer wali jagah mojood, manifest link/theme/icon 192+512 (HTTP 200), install button nazar aaya, service worker register ho gaya, Urdu mein naya usool aur 30 din wali baat nahi, console errors 0 — **PASS**. Screenshots: `test-screenshots/26-gallery-detail.png`, `27-rating-confirm.png`, `28-owner-photo.png`, `29-install-register.png`.
 - **Push mein ye files jayen gi:** `index.html`, `README.md`, `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` (robots.txt aur sitemap.xml pehle se live hain). Icon PNG binary files hain — push ke tareeqay mein in ka khayal rakhna hoga.
+
+## Directions / Rasta (29 Dec 2026)
+
+- Har hostel ki detail par **"🧭 Directions / Rasta Dekho"** hissa hai: student jahan khada hai wahan se hostel tak ka rasta app ke andar hi Google map mein dikhta hai, bahar jaane ki zaroorat nahi.
+- **"📍 Directions from my location"** dabane par browser location ki permission maangta hai; mil jaye to usi jagah se rasta banta hai. Permission na mile to student apni jagah/ilaqa khud likh sakta hai (maslan Railway Campus, Satellite Town, One Unit Chowk) aur wahan se rasta banta hai.
+- Teen mode hain: **🚶 Walking (Paidal)**, **🏍️ Bike** (Google cycle/motorcycle wala rasta jahan available ho) aur **🚗 Car (Gaari)**. Mode badalne se map ka rasta badal jata hai.
+- Map Google Maps embed hai, API key nahi chahiye. Hostel ke exact coordinates hamare paas nahi, is liye jhooti pin nahi lagayi gayi — hostel ka **naam + pata/ilaqa + Bahawalpur** query istemal hoti hai, pin hostel ke qareeb hoga, exact darwaza malik se confirm karo (ye baat app mein saaf likhi hai).
+- Labels English (default) aur Urdu toggle dono mein hain. Number chhupana, gallery, rating usool aur WhatsApp message barqarar hain.
+- QC (29 Dec 2026): asal Chromium, mobile 390×844, asal clicks — Test Misal se 28 girls card, pehle hostel (Al Ghazi Girls Hostel) ki detail par Directions hissa, manual start "Railway Campus" se map src sahi (saddr/daddr/dirflg=d), Walking par dirflg=w, Bike par dirflg=b, geolocation (test location) se saddr coordinates, khaali manual par wajah wala message, Urdu toggle par heading/mode Urdu script + RTL, WhatsApp link aur number chhupa hona barqarar, console/page errors 0. Map ki asal tasveer is test mahol mein load nahi ho saki (sandbox browser ko bahar ka internet nahi milta), lekin embed URL curl se check hua: teeno mode par HTTP 200 aur sahi travel mode (walking/bicycling/driving). Asal phone par live link se map load hona Ahsan ke phone test mein confirm hoga.
+
+
+## Chautha batch — kul 47 asal hostel (29 girls, 18 boys) (29 Dec 2026)
+
+- Hourly check mein 3 naye hostel naam/ilaqa/phone cross-check karke add hue (`data/places-batch4.json`): Student Safe Zone Girls Hostel (Muslim Town), Khan Executive Boys Hostel (Band Road), Rehmat Boys Hostel (Goheer Town / Darbar Road). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
+- Atta Elahi Girls, Imperial Girls aur Munawar Boys ke naam mile lekin phone confirm na hua, is liye add nahi kiye.
+
+## Paanchwa batch — kul 50 asal hostel (30 girls, 20 boys) (29 Dec 2026)
+
+- Hourly check mein 3 naye hostel naam/ilaqa/phone cross-check karke add hue (`data/places-batch5.json`): Student Safe Zone Bahawalpur Boys Hostel (Gulberg Colony), Amber Boys Hostel (Fareed Gate), Almuhafiz Girls Hostel (DC Chowk). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
+- Ravish Boys (ilaqa mukhtalif sources mein alag), Munawar Boys aur Imperial Girls (phone confirm nahi), VIP Boys (sirf ek directory), Elite Hostel (shayad band) — add nahi kiye.
+- QC: gin-ti 50 (30 girls, 20 boys), naye naam search mein mile, JS syntax theek.
