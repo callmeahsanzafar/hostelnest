@@ -366,7 +366,7 @@
   <div class="stag">Find Your Student Hostel</div>
   <div class="sbar"><i></i></div>
 </div>
-<script>(function(){var sp=document.getElementById("splash");try{var g=localStorage.getItem("hostelnest-gender");if(g==="boy"||g==="girl")sp.classList.add(g);}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},240);}sp.addEventListener("pointerdown",hide);setTimeout(hide,950);})();</script>
+<script>(function(){var sp=document.getElementById("splash");try{var g=localStorage.getItem("hostelnest-gender");var chosen=localStorage.getItem("hostelnest-gender-selected")==="1";if(chosen&&(g==="boy"||g==="girl"))sp.classList.add(g);}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},240);}sp.addEventListener("pointerdown",hide);setTimeout(hide,950);})();</script>
 <div class="phone">
   <header>
     <div class="headrow"><div>
@@ -407,7 +407,7 @@
       <h2 style="margin-top:22px" id="homeListHead">🏢 Saare Hostel — List</h2>
       <p class="hint" id="homeListHint">Number ke saath har hostel ka naam aur location. Click karo, tafseel khul jayegi.</p>
       <div class="genderswitch" role="group" aria-label="Girls Hostels / Boys Hostels">
-        <button id="home-switch-girl" onclick="setListGender('girl')" aria-pressed="true">👧 Girls Hostels <span class="gcount" id="home-count-girl">(34)</span></button>
+        <button id="home-switch-girl" onclick="setListGender('girl')" aria-pressed="false">👧 Girls Hostels <span class="gcount" id="home-count-girl">(34)</span></button>
         <button id="home-switch-boy" onclick="setListGender('boy')" aria-pressed="false">👦 Boys Hostels <span class="gcount" id="home-count-boy">(31)</span></button>
       </div>
       <div id="homeList"></div>
@@ -3514,7 +3514,7 @@ var HOSTELS = [
 ];
 
 var FAC_LABELS = {wifi:"📶 WiFi",food:"🍛 Apna Mess",ac:"❄️ AC",transport:"🚌 Transport",ups:"🔋 Generator/UPS",laundry:"👕 Laundry",study:"📚 Study Room",bath:"🚿 Attached Bath"};
-var _savedGender="girl"; try{ var _sg=localStorage.getItem("hostelnest-gender"); if(_sg==="girl"||_sg==="boy") _savedGender=_sg; }catch(e){}
+var _savedGender=null; try{ var _sg=localStorage.getItem("hostelnest-gender"); var _chosen=localStorage.getItem("hostelnest-gender-selected")==="1"; if(_chosen&&(_sg==="girl"||_sg==="boy")) _savedGender=_sg; else { localStorage.removeItem("hostelnest-gender"); localStorage.removeItem("hostelnest-gender-selected"); } }catch(e){}
 var state = {gender:_savedGender, maxPrice:0, food:false, ac:false, transport:false, wifi:false, ups:false, bath:false, sec:false, query:"", view:"list"};
 
 var _loadTimer=null;
@@ -3538,6 +3538,7 @@ function go(scr){
 
 function personalText(){
   var girl = state.gender==="girl";
+  var boy = state.gender==="boy";
   var ur = (typeof LANG!=="undefined" && LANG==="ur");
   var nameEl=document.getElementById("name");
   var name=nameEl ? nameEl.value.trim() : "";
@@ -3546,25 +3547,31 @@ function personalText(){
     return {
       greeting: first ? ("السلام علیکم، "+first+" 👋") : "السلام علیکم 👋",
       header: girl ? "گرلز ہاسٹل تلاش کرو — بہاولپور میں محفوظ رہائش، وارڈن اور سیکیورٹی کی معلومات کے ساتھ"
-                   : "بوائز ہاسٹل تلاش کرو — بہاولپور میں اپنے کالج/یونیورسٹی کے قریب رہائش",
-      heroTitle: girl ? "آپ کے لیے محفوظ گرلز ہاسٹل" : "آپ کے لیے بہترین بوائز ہاسٹل",
+                   : boy ? "بوائز ہاسٹل تلاش کرو — بہاولپور میں اپنے کالج/یونیورسٹی کے قریب رہائش"
+                   : "اپنا طالب علم ہاسٹل تلاش کرو — بہاولپور میں آپ کی لوکیشن کے قریب گرلز / بوائز ہاسٹل، اصل نام، پتہ اور فون کے ساتھ",
+      heroTitle: girl ? "آپ کے لیے محفوظ گرلز ہاسٹل" : boy ? "آپ کے لیے بہترین بوائز ہاسٹل" : "گرلز اور بوائز ہاسٹل، ایک ہی ایپ میں",
       heroSub: girl ? "بہاولپور کے اصل گرلز ہاسٹل — سیکیورٹی، وارڈن، گیٹ کے اوقات اور مالک سے سیدھا رابطہ، سب آپ کو ذہن میں رکھ کر بنایا گیا ہے۔"
-                    : "بہاولپور کے اصل بوائز ہاسٹل — کرایہ، سہولتیں، راستہ اور مالک سے سیدھا رابطہ، سب آپ کو ذہن میں رکھ کر بنایا گیا ہے۔",
+                    : boy ? "بہاولپور کے اصل بوائز ہاسٹل — کرایہ، سہولتیں، راستہ اور مالک سے سیدھا رابطہ، سب آپ کو ذہن میں رکھ کر بنایا گیا ہے۔"
+                    : "بہاولپور کے اصل گرلز اور بوائز ہاسٹل — نیچے گرلز یا بوائز منتخب کرو، پھر ایپ آپ کے حساب سے ہو جائے گی۔",
       note: girl ? "🛡️ <b>یہ ایپ آپ کے لیے بنائی گئی ہے۔</b> گرلز ہاسٹلوں میں سیکیورٹی، وارڈن اور گیٹ کے اوقات سب سے پہلے دیکھو۔ آپ کا نمبر کسی کو نظر نہیں آئے گا۔"
-                 : "🏠 <b>یہ ایپ آپ کے لیے بنائی گئی ہے۔</b> بوائز ہاسٹلوں میں کرایہ، میس، ٹرانسپورٹ اور کالج سے فاصلہ دیکھ کر آسانی سے فیصلہ کرو۔",
-      homeHead: girl ? "👧 گرلز ہاسٹل — فہرست" : "👦 بوائز ہاسٹل — فہرست"
+                 : boy ? "🏠 <b>یہ ایپ آپ کے لیے بنائی گئی ہے۔</b> بوائز ہاسٹلوں میں کرایہ، میس، ٹرانسپورٹ اور کالج سے فاصلہ دیکھ کر آسانی سے فیصلہ کرو۔"
+                 : "👧👦 <b>آپ گرلز ہاسٹل تلاش کر رہے ہیں یا بوائز؟</b> نیچے اپنا انتخاب کرو — اس کے بعد ایپ کا رنگ اور فہرست آپ کے حساب سے ہو جائے گی۔",
+      homeHead: girl ? "👧 گرلز ہاسٹل — فہرست" : boy ? "👦 بوائز ہاسٹل — فہرست" : "🏢 سارے ہاسٹل — فہرست"
     };
   }
   return {
     greeting: first ? ("Assalamualaikum, "+first+" 👋") : "Assalamualaikum 👋",
     header: girl ? "Find Your Girls Hostel — safe stays in Bahawalpur, with warden and security details first"
-                 : "Find Your Boys Hostel — stays near your college/university in Bahawalpur",
-    heroTitle: girl ? "Safe Girls Hostels, made for you" : "Boys Hostels, made for you",
+                 : boy ? "Find Your Boys Hostel — stays near your college/university in Bahawalpur"
+                 : "Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone",
+    heroTitle: girl ? "Safe Girls Hostels, made for you" : boy ? "Boys Hostels, made for you" : "Girls & Boys Hostels, one app",
     heroSub: girl ? "Real girls hostels in Bahawalpur — security, warden, gate timings and direct contact with the owner, all designed keeping you in mind."
-                  : "Real boys hostels in Bahawalpur — rent, facilities, directions and direct contact with the owner, all designed keeping you in mind.",
+                  : boy ? "Real boys hostels in Bahawalpur — rent, facilities, directions and direct contact with the owner, all designed keeping you in mind."
+                  : "Real girls and boys hostels in Bahawalpur — choose Girls or Boys below and the app will match you.",
     note: girl ? "🛡️ <b>This app was made for you.</b> In girls hostels, check security, the warden and gate timings first. Your number is never shown to anyone."
-               : "🏠 <b>This app was made for you.</b> Compare boys hostels by rent, mess, transport and distance from your college, and decide easily.",
-    homeHead: girl ? "👧 Girls Hostels — List" : "👦 Boys Hostels — List"
+               : boy ? "🏠 <b>This app was made for you.</b> Compare boys hostels by rent, mess, transport and distance from your college, and decide easily."
+               : "👧👦 <b>Looking for a girls hostel or a boys hostel?</b> Choose below — the app theme and list will then match your choice.",
+    homeHead: girl ? "👧 Girls Hostels — List" : boy ? "👦 Boys Hostels — List" : "🏢 All Hostels — List"
   };
 }
 function updatePersonalText(){
@@ -3579,27 +3586,33 @@ function updatePersonalText(){
 function applyGenderTheme(g){
   document.body.classList.toggle("girl-theme", g==="girl");
   document.body.classList.toggle("boy-theme", g==="boy");
-  try{ localStorage.setItem("hostelnest-gender", g); }catch(e){}
   var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta) meta.setAttribute("content", g==="girl" ? "#9d2c5a" : "#123a6d");
+  if(meta) meta.setAttribute("content", g==="girl" ? "#9d2c5a" : g==="boy" ? "#123a6d" : "#075e54");
   updatePersonalText();
+}
+function syncGenderButtons(g){
+  ["girl","boy"].forEach(function(x){
+    var profileBtn=document.getElementById("btn-"+x);
+    if(profileBtn) profileBtn.classList.toggle("sel", g===x);
+    ["switch-","home-switch-"].forEach(function(pre){
+      var b=document.getElementById(pre+x);
+      if(b){ b.classList.toggle("sel", g===x); b.setAttribute("aria-pressed", g===x ? "true" : "false"); }
+    });
+  });
 }
 function onNameInput(v){
   try{ localStorage.setItem("hostelnest-name", v.trim()); }catch(e){}
   updatePersonalText();
 }
 function setGender(g){
+  if(g!=="girl" && g!=="boy") return;
   state.gender = g;
+  try{
+    localStorage.setItem("hostelnest-gender", g);
+    localStorage.setItem("hostelnest-gender-selected", "1");
+  }catch(e){}
   applyGenderTheme(g);
-  document.getElementById("btn-girl").classList.toggle("sel", g==="girl");
-  document.getElementById("btn-boy").classList.toggle("sel", g==="boy");
-  // List ke upar wala Girls/Boys switch bhi profile ke saath sync rahe.
-  ["girl","boy"].forEach(function(x){
-    ["switch-","home-switch-"].forEach(function(pre){
-      var b = document.getElementById(pre+x);
-      if(b){ b.classList.toggle("sel", g===x); b.setAttribute("aria-pressed", g===x ? "true" : "false"); }
-    });
-  });
+  syncGenderButtons(g);
   renderHomeList();
   renderList();
 }
@@ -3617,7 +3630,6 @@ function facChips(h){
   return out || "<span>Koi khaas sahulat nahi</span>";
 }
 function showList(){
-  if(!state.gender) state.gender = "girl";
   renderList();
   go("list");
 }
@@ -3643,7 +3655,7 @@ function contactGate(ev){
 function renderHomeList(){
   var box = document.getElementById("homeList");
   if(!box) return;
-  var list = HOSTELS.filter(function(h){ return h.gender===state.gender; })
+  var list = HOSTELS.filter(function(h){ return !state.gender || h.gender===state.gender; })
     .slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
   var cg=document.getElementById("home-count-girl"), cb=document.getElementById("home-count-boy");
   if(cg) cg.textContent="("+HOSTELS.filter(function(h){return h.gender==="girl";}).length+")";
@@ -3653,7 +3665,7 @@ function renderHomeList(){
       '<div class="homenum">'+(i+1)+'</div>' +
       '<div class="info"><h3>'+h.name+'</h3>' +
       '<div class="sub">📍 '+(h.address||(h.area+", Bahawalpur"))+'</div>' +
-      '<div class="sub"><span class="ratingpill">'+ratingLine(h)+'</span></div></div>' +
+      '<div class="sub">'+(h.gender==="girl" ? "👧 Girls Hostel" : "👦 Boys Hostel")+' · <span class="ratingpill">'+ratingLine(h)+'</span></div></div>' +
       '<div class="homechev">›</div></div>';
   }).join("");
 }
@@ -3821,14 +3833,14 @@ function renderList(){
   var loc = document.getElementById("loc").value;
   var name = document.getElementById("name").value.trim();
   document.getElementById("listTitle").textContent =
-    (state.gender==="girl" ? "👧 Qareebi Girls Hostel" : "👦 Qareebi Boys Hostel");
+    (state.gender==="girl" ? "👧 Qareebi Girls Hostel" : state.gender==="boy" ? "👦 Qareebi Boys Hostel" : "🏢 Qareebi Hostel — Girls aur Boys");
   var q = state.query.trim();
   var qArea = queryArea(q);
   document.getElementById("listHint").textContent =
     (name ? name+" — " : "") + loc + " ke hisaab se tartib hai (usi ilaqay walay pehle). " +
     (qArea ? "Search: "+AREA_INFO[qArea].label+" aur us ke qareebi ilaqay walay hostel dikh rahe hain. " : "") +
     "Naam, pata aur phone Google/places se hain; kiraya aur facilities malik se confirm karo.";
-  var scored = HOSTELS.filter(function(h){ return h.gender===state.gender; })
+  var scored = HOSTELS.filter(function(h){ return !state.gender || h.gender===state.gender; })
     .map(function(h){ return {h:h, s:searchScore(h,q,qArea), a:areaScore(h,loc)}; })
     .filter(function(x){ return x.s!==-1 && matchesFilters(x.h); })
     .sort(function(a,b){
@@ -4583,7 +4595,15 @@ function closeTutorial(){
 
 // ---------- Init: browse-first home ----------
 try{ var _sn=localStorage.getItem("hostelnest-name"); if(_sn) document.getElementById("name").value=_sn; }catch(e){}
-setGender(state.gender);
+if(state.gender){
+  applyGenderTheme(state.gender);
+  syncGenderButtons(state.gender);
+} else {
+  applyGenderTheme(null);
+  syncGenderButtons(null);
+}
+renderHomeList();
+renderList();
 applyLang();
 updatePersonalText();
 try{
