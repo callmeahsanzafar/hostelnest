@@ -222,3 +222,12 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Sirf naam/ilaqa/phone dala gaya; kiraya, facilities, security "Confirm with owner / Malik se confirm karo", rating khaali, tasveer placeholder.
 - Gin-ti har jagah update: kul 72, girls 39, boys 33 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma). Upar walay note mein source Google/places ke saath Facebook/Instagram ads bhi likh diya hai.
 - QC: gin-ti 72 (39 girls, 33 boys), id 69–72 unique, chaaron naam data mein ek ek dafa, JS syntax theek; asal headless Chromium (390×844, maqami HTTP) mein page khula, nayi gin-ti aur naam nazar aaye, console errors 0 (sirf PWA install banner ki info line). Screenshot: `test-screenshots/40-batch-ad-hostels-home.png`.
+
+## Chaudahwa batch — kul 73 asal hostel (40 girls, 33 boys) (30 Dec 2026)
+
+- Facebook ad se 1 naya hostel add hua: Zainab Girls Hostel (Street No. 6, Model Town A, girls). Duplicate check pehle kiya gaya — Zainab Hall alag hostel hai, ye naam/number pehle se app mein nahi tha.
+- Source ad hai, badge: "Maloomat Facebook/Instagram ad se li — malik se tasdeeq baqi", data mein `"source": "ad"`.
+- Sirf naam/ilaqa/phone dala gaya; kiraya, facilities, security "Confirm with owner / Malik se confirm karo", rating khaali, tasveer placeholder.
+- Model Town aur Railway Campus/Railway Road search mein ye hostel milta hai (dono ilaqay qareebi fehrist mein jod diye gaye hain).
+- Gin-ti har jagah update: kul 73, girls 40, boys 33 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
+- QC: gin-ti 73 (40 girls, 33 boys), id 73 unique, naam data mein ek dafa, JS syntax theek; asal headless Chromium (390×844) mein page khula, "73 asal Bahawalpur hostel" aur Zainab Girls Hostel render hue, koi JS console error nahi. Screenshot: `test-screenshots/41-batch-zainab-home.png`.
