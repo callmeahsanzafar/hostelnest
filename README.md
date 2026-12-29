@@ -282,3 +282,12 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Usool wohi: rent/facilities/security/seats/menu/rules "Malik se confirm karo", badge "Malik se tasdeeq baqi" (source `owner` — Google/ad wala badge nahi), rating khaali ("No ratings yet"), tasveer placeholder.
 - Gin-ti har jagah update: kul 75, girls 42, boys 33 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
 - QC: asal headless Chromium, mobile 390x844, asal click — search "Ammarah" par hostel mila, row click par detail khula (naam, Uncle Rashid, badge, confirm wali baatein, rating khaali, number screen par nahi, Call/WhatsApp href theek), manual Directions (Satellite Town) par map ka destination exact coordinates `29.391365,71.6543` bana; console/page errors 0. Screenshot: `test-screenshots/55-ammarah-detail.png`.
+
+## Satrahwa batch — kul 77 asal hostel (44 girls, 33 boys) (30 Dec 2026)
+
+- Google Maps screenshots se mile 2 naye hostel add hue, duplicate check pehle kiya gaya — dono naam/number pehle se app mein nahi thay. Welcome, Al Ghazi, Zainab, Imperial, Iram, Maryum, Decent aur QAMC pehle se thay, un ke duplicate nahi banaye. Huma Stay Safe possibly temporarily closed hai, add nahi kiya.
+- **Noor Mehal Girls Hostel** (id 76, girls) — Noor Mahal Road, adjacent to Agile and Ladies Lounge, Bahawalpur — 0309 5155338.
+- **Ruksana Girls Hostel** (id 77, girls) — Bahawalpur — 0300 6808081.
+- Usool wohi: sirf naam/area/number; rent/facilities/security/seats/menu/rules "Malik se confirm karo"; badge "Google par mojood — malik se tasdeeq baqi"; rating khaali ("No ratings yet") — Google rating ko app ki rating nahi banaya; tasveer placeholder; number screen par nazar nahi aata, sirf Call/WhatsApp button hain.
+- Gin-ti har jagah update: kul 77, girls 44, boys 33 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
+- QC: asal headless Chromium, mobile 390×844, asal search + click — dono hostel search mein mile, detail khula (naam, Google badge, confirm wali baatein, rating khaali, number screen par nahi, Call/WhatsApp href theek), gin-ti 77 (44 girls, 33 boys) render hui; console/page errors 0. Screenshot: `test-screenshots/56-noor-mehal-detail.png`.
