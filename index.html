@@ -163,6 +163,12 @@
   .linkbtn{background:none;border:none;color:var(--teal);font-weight:800;font-size:14px;cursor:pointer;padding:10px 4px;text-decoration:underline}
   body.dark .linkbtn{color:#8ee0cf}
   .verifiedbadge{display:none;background:#dcf5e9;color:#067647;font-weight:900;border-radius:999px;padding:7px 14px;font-size:14px;margin-top:10px}
+  /* Girls/Boys testing switch */
+  .genderswitch{display:flex;gap:6px;background:var(--surface2);border:1.5px solid var(--line);border-radius:20px;padding:6px;margin:4px 0 10px;box-shadow:inset 0 2px 6px rgba(7,60,52,.10)}
+  .genderswitch button{flex:1;padding:15px 6px;font-size:15.5px;font-weight:900;border:2px solid transparent;border-radius:15px;background:transparent;color:var(--muted);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+  .genderswitch button .gcount{font-size:13px;font-weight:800;opacity:.85}
+  .genderswitch button.sel{background:linear-gradient(145deg,var(--teal2),var(--teal));color:#fff;border-color:var(--teal);transform:translateY(-3px);box-shadow:0 7px 0 #043f38,0 14px 24px rgba(7,94,84,.34),inset 0 1px 0 rgba(255,255,255,.55)}
+  .switchnote{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0 2px 14px}
 </style>
 </head>
 <body>
@@ -245,6 +251,11 @@
     <section id="scr-list" class="screen">
       <button class="back" onclick="go('profile')">← Profile badlo</button>
       <h2 id="listTitle">Qareebi Hostel</h2>
+      <div class="genderswitch" role="group" aria-label="Girls Hostels / Boys Hostels">
+        <button id="switch-girl" onclick="setListGender('girl')" aria-pressed="false">👧 Girls Hostels <span class="gcount" id="count-girl">(24)</span></button>
+        <button id="switch-boy" onclick="setListGender('boy')" aria-pressed="false">👦 Boys Hostels <span class="gcount" id="count-boy">(13)</span></button>
+      </div>
+      <p class="switchnote">🧪 Testing switch: in the real version, a girl profile will only see girls hostels and a boy profile will only see boys hostels. This switch is only for testing.</p>
       <p class="hint" id="listHint"></p>
       <div class="searchbox"><span>🔎</span><input type="text" id="searchBox" list="areaList" placeholder="Hostel ka naam ya ilaqa dhoondo…" oninput="setSearch(this.value)"></div>
       <datalist id="areaList">
@@ -1926,6 +1937,18 @@ function setGender(g){
   state.gender = g;
   document.getElementById("btn-girl").classList.toggle("sel", g==="girl");
   document.getElementById("btn-boy").classList.toggle("sel", g==="boy");
+  // List ke upar wala Girls/Boys switch bhi profile ke saath sync rahe.
+  ["girl","boy"].forEach(function(x){
+    var b = document.getElementById("switch-"+x);
+    if(b){ b.classList.toggle("sel", g===x); b.setAttribute("aria-pressed", g===x ? "true" : "false"); }
+  });
+  // Profile mein boy/girl badalte hi list foran badal jaye.
+  renderList();
+}
+function setListGender(g){
+  // Testing switch: profile dobara banaye baghair dusra hissa dekho.
+  // Asal version mein girl profile ko sirf girls aur boy ko sirf boys hostel dikhenge.
+  setGender(g);
 }
 function photoStyle(h){
   return "background:linear-gradient(135deg,hsl("+(150+(h.hue%55))+",72%,34%),hsl("+(32+(h.hue%28))+",72%,34%))";
@@ -2090,6 +2113,10 @@ function transportLine(h){
   return 'Hai ✓' + (parts.length ? ' — '+parts.join(' · ') : '');
 }
 function renderList(){
+  // Switch par dono ki asal gin-ti (malik ki nayi listing samait).
+  var cg = document.getElementById("count-girl"), cb = document.getElementById("count-boy");
+  if(cg) cg.textContent = "("+HOSTELS.filter(function(h){ return h.gender==="girl"; }).length+")";
+  if(cb) cb.textContent = "("+HOSTELS.filter(function(h){ return h.gender==="boy"; }).length+")";
   var loc = document.getElementById("loc").value;
   var name = document.getElementById("name").value.trim();
   document.getElementById("listTitle").textContent =
@@ -2554,6 +2581,9 @@ I18N.push.apply(I18N, [["🔎 Find a Hostel", "🔎 Find a Hostel", "🔎 ہاس
 I18N.push(["Abhi koi rating nahi","No ratings yet","ابھی کوئی ریٹنگ نہیں"],
 [" — pehli rating wohi dega jo yahan 30 din raha ho (verified stay)."," — the first rating will be given by someone who stayed here 30 days (verified stay)."," — پہلی ریٹنگ وہی دے گا جو یہاں 30 دن رہا ہو (تصدیق شدہ قیام)۔"]);
 I18N.push(["Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone","Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone","اپنا طالب علم ہاسٹل تلاش کرو — بہاولپور میں آپ کی لوکیشن کے قریب گرلز / بوائز ہاسٹل، اصل نام، پتہ اور فون کے ساتھ"]);
+I18N.push(["👧 Girls Hostels","👧 Girls Hostels","👧 گرلز ہاسٹل"],
+["👦 Boys Hostels","👦 Boys Hostels","👦 بوائز ہاسٹل"],
+["🧪 Testing switch: in the real version, a girl profile will only see girls hostels and a boy profile will only see boys hostels. This switch is only for testing.","🧪 Testing switch: in the real version, a girl profile will only see girls hostels and a boy profile will only see boys hostels. This switch is only for testing.","🧪 ٹیسٹنگ سوئچ: اصل ورژن میں گرل پروفائل کو صرف گرلز ہاسٹل اور بوائے پروفائل کو صرف بوائز ہاسٹل نظر آئیں گے۔ یہ سوئچ صرف ٹیسٹنگ کے لیے ہے۔"]);
 function quickFind(){
   if(state.gender){ showList(); return; }
   go('profile');
