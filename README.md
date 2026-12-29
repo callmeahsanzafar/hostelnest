@@ -156,3 +156,9 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 
 - Hourly check mein 5 naye hostel naam/ilaqa/phone cross-check karke add hue (`data/places-batch6.json`): Rehman Girls Hostel (University Chowk), Jada e Rehman Girls Hostel Bahawalpur (Noor Ul Haq Colony), Girls Hostel QAMC (Cantt), Star Boys Hostel 2 (Gulshan Colony), Star 1 Boys Hostel (Bahawalpur). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
 - Shahida Girls aur Al Noor Girls (shayad band), Elite Boys, Atta Elahi Girls aur Imperial Girls (phone/ilaqa confirm nahi), VIP Boys (sirf ek directory) — add nahi kiye.
+
+## Saatwa batch — kul 57 asal hostel (33 girls, 24 boys) (29 Dec 2026)
+
+- Hourly check mein 2 naye hostel naam/ilaqa/phone cross-check karke add hue (`data/places-batch7.json`): City Executive Hostel (Saddar Pulli, boys), Sohail Boys Hostel (Goheer Town). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
+- Ravish Boys (ilaqa sources mein mukhtalif), Munawar Boys, Imperial Girls aur Woman Hostel (phone confirm nahi), Elite Hostel/EXECUTIVE Boys/Al Noor Girls (shayad band), VIP Boys (sirf ek directory) — add nahi kiye.
+- QC: gin-ti 57 (33 girls, 24 boys), naye naam search mein mile, JS syntax theek.

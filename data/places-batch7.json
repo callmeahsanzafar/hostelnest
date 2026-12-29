@@ -1,0 +1,20 @@
+[
+  {
+    "name": "City Executive Hostel",
+    "gender": "boy",
+    "area": "Saddar Pulli",
+    "address": "Saddar pulli, Bahawalpur",
+    "phone": "+923006823020",
+    "status": "Active",
+    "source": "places search + places details cross-check 29 Dec 2026"
+  },
+  {
+    "name": "Sohail Boys Hostel",
+    "gender": "boy",
+    "area": "Goheer Town",
+    "address": "Goheer Town Main Rd, Bahawalpur",
+    "phone": "+923032059305",
+    "status": "Active",
+    "source": "places search + places details cross-check 29 Dec 2026"
+  }
+]
