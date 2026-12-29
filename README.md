@@ -1,4 +1,10 @@
-# HostelNest — Find Your Student Hostel (Bahawalpur)
+# HostelNest — Girls & Boys Student Hostels in Bahawalpur
+
+**Live app: https://callmeahsanzafar.github.io/hostelnest/**
+
+Bahawalpur mein girls hostel ya boys hostel dhundna hai? HostelNest mein **44 student hostel** (28 girls hostel, 16 boys hostel) naam, ilaqay aur phone number ke saath hain — Islamia University Bahawalpur, Railway Campus, Satellite Town, Faisal Colony, Goheer Town, Riaz Colony, Model Town aur Cantt ke qareeb. Seedha malik se rabta karo.
+
+Find a student hostel in Bahawalpur, Punjab, Pakistan — search by hostel name or area, filter by facilities (AC, mess, transport, WiFi), and call the owner directly.
 
 Bahawalpur (Punjab) ke students ke liye app: student pehle profile banata hai (boy/girl, naam, university/college), apni location lagata hai (maslan Railway Campus Bahawalpur, Islamia University Abbasia Campus, Baghdad-ul-Jadeed Campus, Model Town, Satellite Town, Cantt), aur phir us ilaqay ke hostel nazar aate hain.
 
