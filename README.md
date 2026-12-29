@@ -2,7 +2,7 @@
 
 **Live app: https://callmeahsanzafar.github.io/hostelnest/**
 
-Bahawalpur mein girls hostel ya boys hostel dhundna hai? HostelNest mein **55 student hostel** (33 girls hostel, 22 boys hostel) naam, ilaqay aur phone number ke saath hain — Islamia University Bahawalpur, Railway Campus, Satellite Town, Faisal Colony, Goheer Town, Riaz Colony, Model Town aur Cantt ke qareeb. Seedha malik se rabta karo.
+Bahawalpur mein girls hostel ya boys hostel dhundna hai? HostelNest mein **65 student hostel** (34 girls hostel, 31 boys hostel) naam, ilaqay aur phone number ke saath hain — Islamia University Bahawalpur, Railway Campus, Satellite Town, Faisal Colony, Goheer Town, Riaz Colony, Model Town aur Cantt ke qareeb. Seedha malik se rabta karo.
 
 Find a student hostel in Bahawalpur, Punjab, Pakistan — search by hostel name or area, filter by facilities (AC, mess, transport, WiFi), and call the owner directly.
 
@@ -180,3 +180,10 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Hourly check mein 3 naye hostel naam/ilaqa/phone places par cross-check karke add hue (`data/places-batch10.json`): Hanif Boys Hostel (Goheer Town), Hasilpur Boys Hostel (Commercial Area), Passban Boys Hostel (Hasilpur Road). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
 - Baqi ummeedwar add nahi hue: Atta Elahi Girls, Imperial Girls, Munawar Boys, Galaxy Boys, Elite Boys (phone confirm nahi), Shahida Girls aur Al Noor Girls (shayad band), VIP Boys (ilaqa/phone mukhtalif sources mein alag).
 - QC: gin-ti 62 (33 girls, 29 boys), naye naam data mein mojood, JS syntax theek.
+
+## Gyarahwa batch — kul 65 asal hostel (34 girls, 31 boys) (29 Dec 2026)
+
+- Naye 3 hostel places/web cross-check ke baad add hue: Boys Hostel... Goheer Town (Goheer Town, boys), Fatima Al Zahra Hall (Islamia University Baghdad-ul-Jadeed Campus, girls — IUB ki official girls hostels list se bhi confirm), Mazhar Hostel (Satellite Town, boys).
+- Sirf naam/ilaqa/phone dala gaya; kiraya, facilities, security "Malik se confirm karo", rating khaali, tasveer placeholder.
+- Jo naam phone/gender wazeh na hone ya band hone ki wajah se nahi liye gaye: Bahawal Boys Hostel (phone nahi), Al Noor Girls Hostel (shayad band), EXECUTIVE boys hostel (shayad band), Saima/Shagufta girls hostel (phone nahi), Galaxy Boys Hostel (phone confirm nahi), VIP Boys Hostel (sirf directory, places par confirm nahi).
+- QC: gin-ti 65 (34 girls, 31 boys), naye naam data mein mojood, JS syntax theek.

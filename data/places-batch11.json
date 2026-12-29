@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Boys Hostel... Goheer Town",
+    "gender": "boy",
+    "area": "Goheer Town",
+    "address": "Street Number 4, Goheer Town, Bahawalpur",
+    "phone": "+923047479909",
+    "status": "Active",
+    "source": "places details 583556581201171 + web cross-check 29 Dec 2026"
+  },
+  {
+    "name": "Fatima Al Zahra Hall",
+    "gender": "girl",
+    "area": "Islamia University Bahawalpur",
+    "address": "Baghdad-ul-Jadeed Campus, Islamia University Bahawalpur, Bahawalpur",
+    "phone": "+923251231037",
+    "status": "Active",
+    "source": "places details 309042014730146 + IUB official girls hostels list cross-check 29 Dec 2026"
+  },
+  {
+    "name": "Mazhar Hostel",
+    "gender": "boy",
+    "area": "Satellite Town",
+    "address": "Satellite Town, Bahawalpur",
+    "phone": "+923049984953",
+    "status": "Active",
+    "source": "places search 1334529980878140 + web cross-check (boys, Satellite Town) 29 Dec 2026"
+  }
+]
