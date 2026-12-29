@@ -214,3 +214,11 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Sirf naam/ilaqa/phone dala gaya; kiraya, facilities, security "Confirm with owner / Malik se confirm karo", badge "Listed on Google — owner verification pending", rating khaali, tasveer placeholder.
 - Gin-ti har jagah update: kul 68, girls 36, boys 32 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
 - QC: data mein teeno naam search se mile, gin-ti 68 (36 girls, 32 boys), id unique, JS syntax theek; asal headless Chromium (390×844) mein page khula, nayi gin-ti aur naam nazar aaye, koi JS error nahi. Screenshot: `test-screenshots/39-batch-imperial-home.png`.
+
+## Terahwa batch — kul 72 asal hostel (39 girls, 33 boys) (29 Dec 2026 raat)
+
+- Facebook/Instagram ads se 4 naye hostel add hue: Sir Sadiq Girls Hostel (Near National Bank, University Chowk, girls), Apna Girls Hostel (Near University Chowk, girls), Marhaba Boys Hostel (Bankers Colony, Near Faisal Colony, Jail Road, boys), Roshan Luxury Girls Hostel (Riaz Colony Street No. 1, girls). Pehle check kiya gaya ke ye chaaron pehle se app mein nahi thay (duplicate nahi).
+- Source ad hai, is liye in chaaron ka badge alag hai: "Maloomat Facebook/Instagram ad se li — malik se tasdeeq baqi" (English: "Details taken from a Facebook/Instagram ad — owner verification pending", Urdu tarjuma bhi hai). Data mein `"source": "ad"` likha hai.
+- Sirf naam/ilaqa/phone dala gaya; kiraya, facilities, security "Confirm with owner / Malik se confirm karo", rating khaali, tasveer placeholder.
+- Gin-ti har jagah update: kul 72, girls 39, boys 33 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma). Upar walay note mein source Google/places ke saath Facebook/Instagram ads bhi likh diya hai.
+- QC: gin-ti 72 (39 girls, 33 boys), id 69–72 unique, chaaron naam data mein ek ek dafa, JS syntax theek; asal headless Chromium (390×844, maqami HTTP) mein page khula, nayi gin-ti aur naam nazar aaye, console errors 0 (sirf PWA install banner ki info line). Screenshot: `test-screenshots/40-batch-ad-hostels-home.png`.
