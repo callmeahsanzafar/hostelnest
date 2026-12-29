@@ -162,3 +162,9 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Hourly check mein 2 naye hostel naam/ilaqa/phone cross-check karke add hue (`data/places-batch7.json`): City Executive Hostel (Saddar Pulli, boys), Sohail Boys Hostel (Goheer Town). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
 - Ravish Boys (ilaqa sources mein mukhtalif), Munawar Boys, Imperial Girls aur Woman Hostel (phone confirm nahi), Elite Hostel/EXECUTIVE Boys/Al Noor Girls (shayad band), VIP Boys (sirf ek directory) — add nahi kiye.
 - QC: gin-ti 57 (33 girls, 24 boys), naye naam search mein mile, JS syntax theek.
+
+## Aathwa batch — kul 58 asal hostel (33 girls, 25 boys) (29 Dec 2026)
+
+- Hourly check mein 1 naya hostel naam/ilaqa/phone places par cross-check karke add hua (`data/places-batch8.json`): Ravish Boys Hostel (52-C Commercial, boys). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
+- Baqi ummeedwar add nahi hue: phone confirm nahi (Atta Elahi, Munawar, Abbas Manzil), band/shayad band (Executive Boys, Elite), ya dusre sheher ke nikle (Imperial, 110 Girls, Hamdard, Chohan).
+- QC: gin-ti 58 (33 girls, 25 boys), naya naam data mein mojood, JS syntax theek.
