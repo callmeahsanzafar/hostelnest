@@ -93,7 +93,7 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 
 - **3D imarat (Home):** CSS 3D transforms se bani hostel building, khud ahista ghumti hai aur ungli/mouse drag se bhi ghumti hai.
 - **3D card:** har hostel card par chhota 3D kamra (deewar, bistar, khirki), hostel ke pehle harf wala badge, aur card par ungli/mouse ghumane se tilt/depth. Call/WhatsApp button card par hi.
-- **3D kamra preview (detail):** gallery mein drag se ghumne wala 3D kamra (bistar, khirki, desk, lamp), saaf likha hai ye namuna manzar hai, asal tasveer malik dega. Neeche chipka hua Call/WhatsApp bar.
+- **3D kamra preview (detail):** gallery mein drag se ghumne wala 3D kamra (bistar, khirki, desk, lamp), saaf likha hai ye namuna manzar hai, asal tasveer malik dega. Call/WhatsApp button detail mein apni jagah par hain, chipke hue nahi (30 Dec 2026 se).
 - **App jaisa frame:** neeche floating bottom navigation (Home, Hostel, Malik, Hifazat) 3D ubhray active button ke saath, search box (naam/ilaqa), filter chips, dark mode button, halki animation, sab offline aur baghair CDN ke.
 - Data aur usool wohi hain: 20 asal hostel, "Google par mojood — malik se tasdeeq baqi", kiraya/facilities/security par "Malik se confirm karo", rating Gmail + number verify aur hostel confirm ke baghair nahi khulti.
 
@@ -327,3 +327,9 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Usool wohi: sirf naam/area/number; rent/facilities/security/seats/menu/rules "Malik se confirm karo"; badge "Maloomat Facebook/Instagram ad se li — malik se tasdeeq baqi" (source `ad`); rating khaali ("No ratings yet"); tasveer placeholder; number screen par nazar nahi aata, sirf Call/WhatsApp button hain.
 - Gin-ti har jagah update: kul 79, girls 44, boys 35 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
 - QC: asal headless Chromium, mobile 390x844 — home par gin-ti 79 render hui, dono hostel list/detail mein mile (ad badge, confirm wali baatein, rating khaali, number screen par nahi); console/page errors 0. Screenshot: `test-screenshots/64-khan-wagi-detail.png`.
+
+## Call/WhatsApp button chipke hue nahi (30 Dec 2026)
+
+- Detail page par Call/WhatsApp bar pehle sticky tha — scroll karne par tasveer ke upar chipka rehta tha. Ahsan ke kehne par sticky hata diya: ab button apni asal jagah par hi rehte hain, user scroll karke neeche aaye to hi dikhte hain, aage scroll par upar chale jate hain.
+- WhatsApp prefilled message waisa hi hai: "Assalamualaikum, main HostelNest app se aaya hoon. Mujhe aap ke hostel [naam] ke baare mein maloomat chahiyein." — taake malik ko pata chale user HostelNest app se aaya hai. Call ke saath note bhi waisa hi hai.
+- QC: asal headless Chromium, mobile 390×844, "Aresh" search karke detail khola — contact bar ki position `static`, detail ke upar (scroll 0) bar screen se neeche (top ~2597px), scroll karke bar tak aane par apni jagah dikha, aage scroll par upar nikal gaya (chipka nahi); WhatsApp href mein prefilled message hostel ke naam ke saath theek; console/page errors 0. Screenshots: `test-screenshots/65-detail-contactbar-top.png`, `65-detail-contactbar.png`.
