@@ -2,7 +2,7 @@
 
 **Live app: https://callmeahsanzafar.github.io/hostelnest/**
 
-Bahawalpur mein girls hostel ya boys hostel dhundna hai? HostelNest mein **50 student hostel** (30 girls hostel, 20 boys hostel) naam, ilaqay aur phone number ke saath hain — Islamia University Bahawalpur, Railway Campus, Satellite Town, Faisal Colony, Goheer Town, Riaz Colony, Model Town aur Cantt ke qareeb. Seedha malik se rabta karo.
+Bahawalpur mein girls hostel ya boys hostel dhundna hai? HostelNest mein **55 student hostel** (33 girls hostel, 22 boys hostel) naam, ilaqay aur phone number ke saath hain — Islamia University Bahawalpur, Railway Campus, Satellite Town, Faisal Colony, Goheer Town, Riaz Colony, Model Town aur Cantt ke qareeb. Seedha malik se rabta karo.
 
 Find a student hostel in Bahawalpur, Punjab, Pakistan — search by hostel name or area, filter by facilities (AC, mess, transport, WiFi), and call the owner directly.
 
@@ -151,3 +151,8 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Hourly check mein 3 naye hostel naam/ilaqa/phone cross-check karke add hue (`data/places-batch5.json`): Student Safe Zone Bahawalpur Boys Hostel (Gulberg Colony), Amber Boys Hostel (Fareed Gate), Almuhafiz Girls Hostel (DC Chowk). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
 - Ravish Boys (ilaqa mukhtalif sources mein alag), Munawar Boys aur Imperial Girls (phone confirm nahi), VIP Boys (sirf ek directory), Elite Hostel (shayad band) — add nahi kiye.
 - QC: gin-ti 50 (30 girls, 20 boys), naye naam search mein mile, JS syntax theek.
+
+## Chhata batch — kul 55 asal hostel (33 girls, 22 boys) (29 Dec 2026)
+
+- Hourly check mein 5 naye hostel naam/ilaqa/phone cross-check karke add hue (`data/places-batch6.json`): Rehman Girls Hostel (University Chowk), Jada e Rehman Girls Hostel Bahawalpur (Noor Ul Haq Colony), Girls Hostel QAMC (Cantt), Star Boys Hostel 2 (Gulshan Colony), Star 1 Boys Hostel (Bahawalpur). Kiraya/facilities/security malik se confirm, rating khaali, tasveer placeholder.
+- Shahida Girls aur Al Noor Girls (shayad band), Elite Boys, Atta Elahi Girls aur Imperial Girls (phone/ilaqa confirm nahi), VIP Boys (sirf ek directory) — add nahi kiye.
