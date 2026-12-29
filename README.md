@@ -8,6 +8,17 @@ Find a student hostel in Bahawalpur, Punjab, Pakistan — search by hostel name 
 
 Bahawalpur (Punjab) ke students ke liye app: student pehle profile banata hai (boy/girl, naam, university/college), apni location lagata hai (maslan Railway Campus Bahawalpur, Islamia University Abbasia Campus, Baghdad-ul-Jadeed Campus, Model Town, Satellite Town, Cantt), aur phir us ilaqay ke hostel nazar aate hain.
 
+## Aam apps jaisa asaan istemal (29 Dec 2026)
+
+- Neeche 5-tab navigation: **Home, Hostels, Register, Owner, Safety** — har ek ke saath nishan aur naam, select hua tab ubhra dikhta hai. Hostel detail par bhi Hostels tab select rehta hai.
+- Upar **sticky search bar** har screen par nazar aata hai; kahin se bhi naam/ilaqa likho, seedha hostel list khul jati hai. Search saaf karne ka ✕ button bhi hai.
+- Hostel list aam app jaisi hai: number/avatar, naam, location, rating wali pill aur › nishan; dabane se detail, detail par saaf **← Back** button.
+- Buttons baray hain (kam az kam 48px), dabane par foran rang badalta hai, aur screen badalne/search par upar chhota loading ishara aata hai.
+- Girls/Boys switch, filter chips aur Card/List toggle baray aur saaf hain.
+- Pehli screen par 3 qadam saaf likhe hain: hostel dhoondo, tafseel/rasta dekho, malik se rabta karo.
+- Kisi mashhoor app ka design, naam, rang ya cheez copy nahi ki — sirf aam pehchanay hue tareeqay istemal hue hain. Raftaar barqarar hai, koi bhaari library nahi lagi.
+- QC: asal Chromium mobile (390x844), saare 5 navigation button, sticky search, search/clear, Girls/Boys, Card/List, filter, detail se Back, Urdu RTL — console errors 0. Screenshots: `test-screenshots/35-home-familiar.png` se `38-urdu-nav.png`.
+
 ## Asal hostel data (29 Dec 2026)
 
 - App mein **20 asal Bahawalpur hostel** dale gaye hain: **12 girls hostel aur 8 boys hostel**.

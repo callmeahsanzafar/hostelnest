@@ -249,6 +249,35 @@
   .tutnext{border:none;background:linear-gradient(145deg,var(--teal2),var(--teal));color:#fff;box-shadow:0 5px 0 #043f38}
   .tutclose{border:2px solid var(--line);background:var(--surface);color:var(--muted)}
   .tuthighlight{outline:4px solid var(--gold);outline-offset:3px;border-radius:20px}
+
+  /* Familiar app patterns: sticky search, 5-tab bottom bar, big tap targets */
+  .appsearch{position:sticky;top:0;z-index:60;background:var(--surface2);padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+  .appsearch .searchbox{margin:0}
+  .appsearch input{min-height:52px;font-size:16px;background:var(--surface)}
+  .searchclear{z-index:5;position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:none;border-radius:50%;background:var(--surface2);color:var(--muted);font-size:18px;font-weight:900;cursor:pointer;display:none}
+  [dir="rtl"] .searchclear{right:auto;left:8px}
+  .searchclear:active{transform:translateY(-50%) scale(.94)}
+  #loadingBar{position:fixed;top:0;left:50%;transform:translateX(-50%);width:min(480px,100%);height:4px;z-index:300;overflow:hidden;opacity:0;pointer-events:none}
+  #loadingBar.on{opacity:1}
+  #loadingBar:before{content:"";display:block;height:100%;width:42%;background:var(--gold);border-radius:99px;animation:loadslide .7s ease-in-out infinite alternate}
+  @keyframes loadslide{from{transform:translateX(-20%)}to{transform:translateX(160%)}}
+  button,.listrow,.card,.chip{min-height:48px}
+  button:active,.listrow:active,.card:active{filter:brightness(.92)}
+  .listrow:active{background:var(--surface2)}
+  .chip{min-height:44px;padding:11px 16px}
+  .viewtoggle button{min-height:44px;padding:10px 18px}
+  .genderswitch button{min-height:56px}
+  nav{gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  nav button{min-height:58px;padding:8px 1px;font-size:11.5px;border-radius:16px}
+  nav button span{font-size:21px;margin-bottom:3px}
+  nav button:active{filter:brightness(.9)}
+  .listrow{min-height:78px}
+  .ratingpill{display:inline-block;background:#fff4d6;color:#7a5600;border:1px solid #efd27a;border-radius:999px;padding:2px 8px;font-weight:850;font-size:12px;white-space:nowrap}
+  body.dark .ratingpill{background:#2c2510;color:#f3d98b;border-color:#66551f}
+  .back{position:sticky;top:76px;z-index:30;min-height:48px;padding:12px 18px;font-size:15.5px}
+  .quicksteps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+  .quicksteps div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 8px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.45;box-shadow:var(--soft)}
+  .quicksteps b{display:block;font-size:20px;margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -259,6 +288,10 @@
       <p>Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone</p>
     </div><div style="display:flex;gap:8px;flex:0 0 auto;position:relative;z-index:1"><button id="langBtn" onclick="toggleLang()" aria-label="Language">اردو / English</button><button id="themeBtn" onclick="toggleTheme()" aria-label="Dark mode">🌙 Dark</button></div></div>
   </header>
+  <div id="loadingBar" aria-hidden="true"></div>
+  <div class="appsearch">
+    <div class="searchbox"><span>🔎</span><input type="text" id="globalSearch" placeholder="Hostel ka naam ya ilaqa dhoondo…" aria-label="Search hostels" oninput="globalSearchInput(this.value)"><button class="searchclear" id="searchClear" aria-label="Clear search" onclick="clearGlobalSearch()">✕</button></div>
+  </div>
   <div class="samplebar">ℹ️ Is app mein <b>65 asal Bahawalpur hostel</b> hain (34 girls, 31 boys) — naam, pata aur phone Google/places se liye gaye hain. Har hostel par <b>"Google par mojood — malik se tasdeeq baqi"</b> likha hai: kiraya, facilities, security aur tasveer malik se confirm karo.</div>
 
   <main>
@@ -279,6 +312,7 @@
         </div><div class="ground3d"></div>
       </div>
       <div class="stats"><div class="stat"><b>65</b><span>Asal hostel</span></div><div class="stat"><b>34 + 31</b><span>Girls + Boys</span></div><div class="stat"><b>Confirm</b><span>Rating usool</span></div></div>
+      <div class="quicksteps"><div><b>🔎</b>Hostel dhoondo</div><div><b>🏢</b>Tafseel aur rasta dekho</div><div><b>📞</b>Malik se rabta karo</div></div>
       <div class="note">👀 <b>Pehle app dekho, register baad mein.</b> Neeche saare hostelon ki list hai — naam aur location ke saath. Kisi hostel par click karke us ki tafseel aur rasta dekho, baghair register kiye. Jab malik se Call/WhatsApp par rabta karna ho ya rating deni ho, tab register karo.</div>
       <button class="bigbtn" id="registerBtn" onclick="goRegister()">✍️ Register / Login Karo</button>
       <button class="bigbtn ghost" id="tutorialBtn" onclick="startTutorial(true)">🎓 Tutorial dobara dekho</button>
@@ -349,7 +383,6 @@
       </div>
       <p class="switchnote">🧪 Testing switch: in the real version, a girl profile will only see girls hostels and a boy profile will only see boys hostels. This switch is only for testing.</p>
       <p class="hint" id="listHint"></p>
-      <div class="searchbox"><span>🔎</span><input type="text" id="searchBox" list="areaList" placeholder="Hostel ka naam ya ilaqa dhoondo…" oninput="setSearch(this.value)"></div>
       <datalist id="areaList">
         <option value="Satellite Town"></option><option value="Faisal Colony"></option>
         <option value="Railway Road"></option><option value="Railway Campus"></option>
@@ -393,7 +426,7 @@
 
     <!-- DETAIL -->
     <section id="scr-detail" class="screen">
-      <button class="back" onclick="go('list')">← Wapas list par</button>
+      <button class="back" id="detailBack" onclick="go('list')">← Back</button>
       <div id="detail"></div>
     </section>
 
@@ -526,11 +559,12 @@
       </div>
     </div>
   </div>
-  <nav>
+  <nav aria-label="Main">
     <button id="nav-profile" class="sel" onclick="go('profile')"><span>🏠</span>Home</button>
-    <button id="nav-list" onclick="go('list')"><span>🏢</span>Hostel</button>
-    <button id="nav-malik" onclick="go('malik')"><span>🔑</span>Malik</button>
-    <button id="nav-hifazat" onclick="go('hifazat')"><span>🛡️</span>Hifazat</button>
+    <button id="nav-list" onclick="go('list')"><span>🏢</span>Hostels</button>
+    <button id="nav-register" onclick="goRegister()"><span>✍️</span>Register</button>
+    <button id="nav-malik" onclick="go('malik')"><span>🔑</span>Owner</button>
+    <button id="nav-hifazat" onclick="go('hifazat')"><span>🛡️</span>Safety</button>
   </nav>
 </div>
 
@@ -3163,12 +3197,21 @@ var HOSTELS = [
 var FAC_LABELS = {wifi:"📶 WiFi",food:"🍛 Apna Mess",ac:"❄️ AC",transport:"🚌 Transport",ups:"🔋 Generator/UPS",laundry:"👕 Laundry",study:"📚 Study Room",bath:"🚿 Attached Bath"};
 var state = {gender:"girl", maxPrice:0, food:false, ac:false, transport:false, wifi:false, ups:false, bath:false, sec:false, query:"", view:"list"};
 
+var _loadTimer=null;
+function showLoading(){
+  var bar=document.getElementById("loadingBar"); if(!bar) return;
+  bar.classList.add("on"); clearTimeout(_loadTimer);
+  _loadTimer=setTimeout(function(){ bar.classList.remove("on"); },280);
+}
 function go(scr){
+  showLoading();
   ["profile","list","detail","malik","hifazat"].forEach(function(s){
     document.getElementById("scr-"+s).classList.toggle("active", s===scr);
     var nav = document.getElementById("nav-"+s);
-    if(nav) nav.classList.toggle("sel", s===scr);
+    if(nav) nav.classList.toggle("sel", s===scr || (scr==="detail" && s==="list"));
   });
+  var reg=document.getElementById("nav-register");
+  if(reg) reg.classList.remove("sel");
   if(scr==="list") renderList();
   window.scrollTo(0,0);
 }
@@ -3209,6 +3252,8 @@ function isRegistered(){
 }
 function goRegister(){
   go("profile");
+  ["profile","list","malik","hifazat"].forEach(function(s){ var n=document.getElementById("nav-"+s); if(n)n.classList.remove("sel"); });
+  var reg=document.getElementById("nav-register"); if(reg) reg.classList.add("sel");
   var h = document.getElementById("registerHead");
   if(h) h.scrollIntoView({behavior:"smooth", block:"start"});
   var n = document.getElementById("name");
@@ -3233,7 +3278,8 @@ function renderHomeList(){
     return '<div class="listrow homerow" onclick="showDetail('+h.id+')">' +
       '<div class="homenum">'+(i+1)+'</div>' +
       '<div class="info"><h3>'+h.name+'</h3>' +
-      '<div class="sub">📍 '+(h.address||(h.area+", Bahawalpur"))+'</div></div>' +
+      '<div class="sub">📍 '+(h.address||(h.area+", Bahawalpur"))+'</div>' +
+      '<div class="sub"><span class="ratingpill">'+ratingLine(h)+'</span></div></div>' +
       '<div class="homechev">›</div></div>';
   }).join("");
 }
@@ -3347,7 +3393,8 @@ function clearAllFilters(){
     c.classList.toggle("sel", c.getAttribute("data-price")==="0");
   });
   state.query = "";
-  document.getElementById("searchBox").value = "";
+  var gs=document.getElementById("globalSearch"); if(gs) gs.value="";
+  var sc=document.getElementById("searchClear"); if(sc) sc.style.display="none";
   renderList();
 }
 function listRowHtml(h,i){
@@ -3355,7 +3402,8 @@ function listRowHtml(h,i){
   return '<div class="listrow" onclick="showDetail('+h.id+')">' +
     '<div class="avatar" style="'+photoStyle(h)+'">'+h.name.trim().charAt(0).toUpperCase()+'</div>' +
     '<div class="info"><h3>'+h.name+'</h3>' +
-    '<div class="sub">📍 '+h.area+' · '+ratingLine(h)+'</div>' +
+    '<div class="sub">📍 '+(h.address||(h.area+", Bahawalpur"))+'</div>' +
+    '<div class="sub"><span class="ratingpill">'+ratingLine(h)+'</span></div>' +
     '<div class="sub">'+(h.rent ? 'Rs '+h.rent.toLocaleString()+' / mahina' : 'Kiraya: Malik se confirm karo') +
       (h.real ? ' · Google par mojood — tasdeeq baqi' : '')+'</div></div>' +
     (e164 ? '<a class="callbtn" href="tel:'+e164+'" onclick="return contactGate(event)">📞 Call</a>'
@@ -3872,7 +3920,25 @@ function runOwnerTest(){
 
 
 var _searchTimer=null;
-function setSearch(v){ state.query=v; clearTimeout(_searchTimer); _searchTimer=setTimeout(renderList,120); }
+function setSearch(v){ state.query=v; showLoading(); clearTimeout(_searchTimer); _searchTimer=setTimeout(renderList,120); }
+function globalSearchInput(v){
+  var sc=document.getElementById("searchClear"); if(sc) sc.style.display=v?"block":"none";
+  var onList=document.getElementById("scr-list").classList.contains("active");
+  if(!onList && v.trim()){
+    ["profile","list","detail","malik","hifazat"].forEach(function(s){
+      document.getElementById("scr-"+s).classList.toggle("active", s==="list");
+      var nav=document.getElementById("nav-"+s); if(nav) nav.classList.toggle("sel", s==="list");
+    });
+    var reg=document.getElementById("nav-register"); if(reg) reg.classList.remove("sel");
+    window.scrollTo(0,0);
+  }
+  setSearch(v);
+}
+function clearGlobalSearch(){
+  var gs=document.getElementById("globalSearch"); if(gs){ gs.value=""; gs.focus(); }
+  var sc=document.getElementById("searchClear"); if(sc) sc.style.display="none";
+  setSearch("");
+}
 function toggleTheme(){
   var dark=document.body.classList.toggle("dark");
   document.getElementById("themeBtn").textContent=dark?"☀️ Light":"🌙 Dark";
@@ -3943,8 +4009,8 @@ function applyLang(){
   document.documentElement.dir = LANG==="ur" ? "rtl" : "ltr";
   document.title = LANG==="ur" ? "HostelNest — بہاولپور میں گرلز اور بوائز اسٹوڈنٹ ہاسٹل" : "HostelNest — Girls & Boys Student Hostels in Bahawalpur";
   translateDom(document.body);
-  var navLabels = LANG==="ur" ? {profile:"ہوم",list:"ہاسٹل",malik:"مالک",hifazat:"حفاظت"}
-                              : {profile:"Home",list:"Hostels",malik:"Owner",hifazat:"Safety"};
+  var navLabels = LANG==="ur" ? {profile:"ہوم",list:"ہاسٹل",register:"رجسٹر",malik:"مالک",hifazat:"حفاظت"}
+                              : {profile:"Home",list:"Hostels",register:"Register",malik:"Owner",hifazat:"Safety"};
   for(var k in navLabels){
     var btn = document.getElementById("nav-"+k);
     if(btn && btn.childNodes.length>1) btn.childNodes[1].nodeValue = navLabels[k];
@@ -4089,6 +4155,13 @@ I18N.push.apply(I18N, [
 ["Jab hostel pakka kar lo to Register dabao — sirf naam, boy/girl aur location. Koi lamba form nahi.","When you have picked a hostel, tap Register — just name, boy/girl and location. No long form.","جب ہاسٹل پکا کر لو تو رجسٹر دباؤ — صرف نام، بوائے/گرل اور لوکیشن۔ کوئی لمبا فارم نہیں۔"],
 ["5. Malik se rabta karo","5. Contact the owner","۵۔ مالک سے رابطہ کرو"],
 ["Register ke baad Call aur WhatsApp button khul jayenge. WhatsApp par pehle se likha message jayega ke tum HostelNest app se aaye ho.","After registering, the Call and WhatsApp buttons will open. On WhatsApp a ready-made message will go saying you came from the HostelNest app.","رجسٹر کے بعد کال اور واٹس ایپ بٹن کھل جائیں گے۔ واٹس ایپ پر پہلے سے لکھا پیغام جائے گا کہ تم HostelNest ایپ سے آئے ہو۔"]
+]);
+
+I18N.push.apply(I18N, [
+["Hostel dhoondo","Find a hostel","ہاسٹل تلاش کرو"],
+["Tafseel aur rasta dekho","See details and directions","تفصیل اور راستہ دیکھو"],
+["Malik se rabta karo","Contact the owner","مالک سے رابطہ کرو"],
+["← Back","← Back","← واپس"]
 ]);
 
 // ---------- Tutorial (pehli dafa) ----------
