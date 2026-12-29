@@ -299,3 +299,31 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Rent/advance, khaali seats, photos aur baqi facilities abhi confirm nahi, is liye wo **"Malik se confirm karo"** hi rehte hain. Rating khaali hai, number screen par nazar nahi aata.
 - Detail mein Instagram ka button **nahi** hai — Ahsan ke kehne par hata diya gaya hai (30 Dec 2026). Ahsan khud pictures/videos download karke dega, phir wo app ke andar lagengi; student ko bahar Instagram par nahi bhejna.
 - QC (button hatane ke baad): asal headless Chromium, mobile 390×844, "Aresh" search karke row click par detail khola — detail mein Instagram ka na text hai na link; badge "Malik se rabta ho gaya — facilities confirm", Solar Backup / Biometric Gate Access / Female Warden chips, 2/3/4 seater kamray, rent "Confirm with owner", Call/WhatsApp button theek, number chhupa hua, rating khaali; console/page errors 0. Screenshot: `test-screenshots/59-aresh-no-instagram.png`.
+
+## Aresh gallery — tasveeron ki jagah tayyar (30 Dec 2026)
+
+- Instagram embed **nahi** lagaya gaya. User video se screenshot tasveerein (kamra, wardrobe, washroom) dega, wo gallery mein lagengi.
+- Aresh Girls Hostel ki gallery mein 3 jagah tayyar hain: **Kamra, Wardrobe, Washroom** (data mein `photoSlots`). Screenshot aane par inhi jagahon par asal tasveerein lagengi; abhi 3D namuna manzar hi dikhta hai.
+- QC: asal headless Chromium, mobile 390×844, Aresh detail khola — gallery 1/3 Kamra, buttons Kamra/Wardrobe/Washroom, Washroom par 3/3, koi iframe/embed nahi; console/page errors 0. Screenshot: `test-screenshots/60-aresh-photo-slots.png`.
+
+## Aresh Girls Hostel asal tasveerein (30 Dec 2026)
+
+- Aresh ki gallery mein 3 asal tasveerein lag gayi hain: kamra (3 bistar), wardrobe aur washroom — `photos/aresh-room.jpg`, `photos/aresh-wardrobe.jpg`, `photos/aresh-washroom.jpg`.
+- Ye tasveerein hostel ki apni video ke frames se li gayi hain (malik se rabta ho chuka hai, facilities confirm hain).
+- Gallery mein Kamra / Wardrobe / Washroom button dabane se tasveer badal jati hai. Baqi hostelon par namuna 3D manzar hi hai, asal tasveer malik dega.
+- QC: asal Chromium mobile (390x844), teeno tasveerein load huin, console errors 0. Screenshots: `test-screenshots/61-aresh-gallery-room.png`, `61-aresh-gallery-wardrobe.png`, `61-aresh-gallery-washroom.png`.
+
+## Aresh tasveerein base64 embed (30 Dec 2026)
+
+- Aresh ki 3 tasveerein (kamra, wardrobe, washroom) ab `index.html` ke andar base64 data URI ke tor par embed hain, taake GitHub text push se hi live ho jayen — alag photo files push karne ki zaroorat nahi. Asal files `photos/` mein mehfooz hain.
+- Gallery waisi hi chalti hai: Kamra / Wardrobe / Washroom button se tasveer badalti hai.
+- QC: asal headless Chromium, mobile 390×844, Aresh detail khola — tasveer load hui (natural size 336×552), gallery heading aur tasveer screenshot mein saaf nazar aayi, console/page errors 0. Screenshot: `test-screenshots/63-aresh-gallery-base64.png`.
+
+## Atharahwa batch — kul 79 asal hostel (44 girls, 35 boys) (30 Dec 2026)
+
+- Facebook ad se mile 2 naye boys hostel add hue, duplicate check pehle kiya gaya — dono naam/number pehle se app mein nahi thay.
+- **Khan Boys Hostel** (id 78, boys) — Opposite Maily Gali, Baghdad Uni Road, Bahawalpur (doosri branch Fareed Gate) — 0304 6382929.
+- **Wagi Boys Hostel** (id 79, boys) — Near One Unit Chowk, Muslim Town, Bahawalpur — 0300 7387592.
+- Usool wohi: sirf naam/area/number; rent/facilities/security/seats/menu/rules "Malik se confirm karo"; badge "Maloomat Facebook/Instagram ad se li — malik se tasdeeq baqi" (source `ad`); rating khaali ("No ratings yet"); tasveer placeholder; number screen par nazar nahi aata, sirf Call/WhatsApp button hain.
+- Gin-ti har jagah update: kul 79, girls 44, boys 35 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
+- QC: asal headless Chromium, mobile 390x844 — home par gin-ti 79 render hui, dono hostel list/detail mein mile (ad badge, confirm wali baatein, rating khaali, number screen par nahi); console/page errors 0. Screenshot: `test-screenshots/64-khan-wagi-detail.png`.
