@@ -278,6 +278,61 @@
   .quicksteps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
   .quicksteps div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 8px;text-align:center;font-size:12.5px;font-weight:800;line-height:1.45;box-shadow:var(--soft)}
   .quicksteps b{display:block;font-size:20px;margin-bottom:3px}
+
+  /* Personal gender theme: girl = soft rose + gold, boy = deep blue + teal */
+  body{--primary:#075e54;--primary2:#0b7a68;--primary-dark:#043f38;--accent:#d99a26;--accent2:#f3c969;--glow:rgba(11,122,104,.28)}
+  body.girl-theme{--bg:#fdf1f4;--surface:#fffafd;--surface2:#fbe7ee;--ink:#3d1726;--muted:#7d5566;--line:#f0ccd8;--teal:#9d2c5a;--teal2:#c44b7c;--gold:#c98a1b;--gold2:#f6cf7d;--primary:#9d2c5a;--primary2:#c44b7c;--primary-dark:#6e1d3f;--accent:#c98a1b;--accent2:#f6cf7d;--glow:rgba(196,75,124,.30);--shadow:0 14px 34px rgba(125,35,72,.18);--soft:0 6px 18px rgba(125,35,72,.11)}
+  body.boy-theme{--bg:#eaf1f8;--surface:#ffffff;--surface2:#e3edf7;--ink:#10263f;--muted:#536b83;--line:#c9d9ea;--teal:#123a6d;--teal2:#0f6f78;--gold:#d99a26;--gold2:#f3c969;--primary:#123a6d;--primary2:#0f6f78;--primary-dark:#0a274c;--accent:#d99a26;--accent2:#f3c969;--glow:rgba(15,111,120,.30);--shadow:0 14px 34px rgba(10,39,76,.18);--soft:0 6px 18px rgba(10,39,76,.11)}
+  body.dark.girl-theme{--bg:#1d0d15;--surface:#2b1420;--surface2:#381b2a;--ink:#fbeef3;--muted:#d3a9ba;--line:#5a2c42;--teal:#e58bb0;--teal2:#c44b7c;--primary:#c44b7c;--primary2:#e58bb0;--primary-dark:#6e1d3f;--shadow:0 14px 34px rgba(0,0,0,.5);--soft:0 6px 18px rgba(0,0,0,.4)}
+  body.dark.boy-theme{--bg:#071426;--surface:#0f2238;--surface2:#162e49;--ink:#eaf3fc;--muted:#a9bfd6;--line:#2b4a6b;--teal:#7fc4d6;--teal2:#0f6f78;--primary:#1d5c99;--primary2:#14919b;--primary-dark:#0a274c;--shadow:0 14px 34px rgba(0,0,0,.5);--soft:0 6px 18px rgba(0,0,0,.4)}
+  body.girl-theme,body.boy-theme{background:radial-gradient(900px 500px at 15% -5%,rgba(217,154,38,.22),transparent 60%),radial-gradient(800px 500px at 90% 0%,var(--glow),transparent 55%),var(--bg)}
+  body.girl-theme header{background:linear-gradient(145deg,#6e1d3f,#9d2c5a 58%,#c44b7c);box-shadow:0 16px 30px rgba(110,29,63,.35)}
+  body.boy-theme header{background:linear-gradient(145deg,#0a274c,#123a6d 58%,#0f6f78);box-shadow:0 16px 30px rgba(10,39,76,.35)}
+  body.girl-theme .hero{background:linear-gradient(160deg,#6e1d3f,#a83263 58%,#d99a26 150%)}
+  body.boy-theme .hero{background:linear-gradient(160deg,#0a274c,#123a6d 58%,#0f6f78 125%)}
+  body.girl-theme .roomwrap{background:linear-gradient(160deg,#6e1d3f,#a83263 65%,#d99a26 155%)}
+  body.boy-theme .roomwrap{background:linear-gradient(160deg,#0a274c,#123a6d 65%,#0f6f78 140%)}
+  body.girl-theme .bigbtn,body.girl-theme .chip.sel,body.girl-theme .viewtoggle button.sel,body.girl-theme .dirmodes button.sel,body.girl-theme .gallerythumbs button.sel,body.girl-theme .tutnext,body.girl-theme nav button.sel,body.girl-theme .genderswitch button.sel,body.girl-theme .homenum{background:linear-gradient(145deg,var(--primary2),var(--primary));border-color:var(--primary);box-shadow:0 6px 0 var(--primary-dark),0 13px 22px rgba(125,35,72,.30),inset 0 1px 0 rgba(255,255,255,.5)}
+  body.boy-theme .bigbtn,body.boy-theme .chip.sel,body.boy-theme .viewtoggle button.sel,body.boy-theme .dirmodes button.sel,body.boy-theme .gallerythumbs button.sel,body.boy-theme .tutnext,body.boy-theme nav button.sel,body.boy-theme .genderswitch button.sel,body.boy-theme .homenum{background:linear-gradient(145deg,var(--primary2),var(--primary));border-color:var(--primary);box-shadow:0 6px 0 var(--primary-dark),0 13px 22px rgba(10,39,76,.30),inset 0 1px 0 rgba(255,255,255,.5)}
+  body.girl-theme .bigbtn.ghost,body.boy-theme .bigbtn.ghost{background:var(--surface);color:var(--primary);border:2px solid var(--primary);box-shadow:0 5px 0 var(--glow),var(--soft)}
+  body.dark.girl-theme .bigbtn.ghost{color:#f0a9c3} body.dark.boy-theme .bigbtn.ghost{color:#9fd8e8}
+  body.girl-theme .choice button.sel{background:linear-gradient(145deg,#fbe7ee,#fff3d6);color:var(--primary);border-color:var(--primary)}
+  body.boy-theme .choice button.sel{background:linear-gradient(145deg,#e3edf7,#dff3f2);color:var(--primary);border-color:var(--primary)}
+  body.dark.girl-theme .choice button.sel{background:linear-gradient(145deg,#4a2134,#3a2f12);color:#ffd9e6}
+  body.dark.boy-theme .choice button.sel{background:linear-gradient(145deg,#1b3a5c,#123a3d);color:#d6f0f5}
+  body.girl-theme .stat b,body.boy-theme .stat b,body.girl-theme .price,body.boy-theme .price,body.girl-theme .back,body.boy-theme .back,body.girl-theme .linkbtn,body.boy-theme .linkbtn{color:var(--primary)}
+  body.dark.girl-theme .stat b,body.dark.girl-theme .price,body.dark.girl-theme .back,body.dark.girl-theme .linkbtn{color:#f0a9c3}
+  body.dark.boy-theme .stat b,body.dark.boy-theme .price,body.dark.boy-theme .back,body.dark.boy-theme .linkbtn{color:#9fd8e8}
+  body.girl-theme input[type=text]:focus,body.girl-theme select:focus,body.boy-theme input[type=text]:focus,body.boy-theme select:focus{border-color:var(--primary2);box-shadow:0 0 0 4px var(--glow)}
+  body.girl-theme .card,body.girl-theme .listrow,body.girl-theme .stat,body.girl-theme .quicksteps div,body.girl-theme nav,body.boy-theme .card,body.boy-theme .listrow,body.boy-theme .stat,body.boy-theme .quicksteps div,body.boy-theme nav{border-color:var(--line)}
+  body.girl-theme .listrow .avatar{background:linear-gradient(145deg,#c44b7c,#9d2c5a)!important}
+  body.boy-theme .listrow .avatar{background:linear-gradient(145deg,#0f6f78,#123a6d)!important}
+  body.girl-theme .card .photo{background:linear-gradient(135deg,#9d2c5a,#c44b7c 55%,#d99a26 145%)!important}
+  body.boy-theme .card .photo{background:linear-gradient(135deg,#123a6d,#0f6f78 70%,#d99a26 160%)!important}
+  body.girl-theme .photo .initial{color:#9d2c5a} body.boy-theme .photo .initial{color:#123a6d}
+  body.girl-theme .call,body.girl-theme .listrow .callbtn{background:linear-gradient(145deg,#c44b7c,#9d2c5a)}
+  body.boy-theme .call,body.boy-theme .listrow .callbtn{background:linear-gradient(145deg,#0f6f78,#123a6d)}
+  body.girl-theme .face.side{background:linear-gradient(180deg,#c44b7c,#9d2c5a)} body.girl-theme .face.side2{background:linear-gradient(180deg,#a83263,#6e1d3f)}
+  body.boy-theme .face.side{background:linear-gradient(180deg,#0f6f78,#123a6d)} body.boy-theme .face.side2{background:linear-gradient(180deg,#15507f,#0a274c)}
+  body.girl-theme .sign3d{background:#9d2c5a} body.boy-theme .sign3d{background:#123a6d}
+  body.girl-theme .windows{background-color:#c44b7c} body.boy-theme .windows{background-color:#0f6f78}
+  body.girl-theme .mr.left,body.girl-theme .rp.left{background:linear-gradient(180deg,#c44b7c,#9d2c5a)}
+  body.boy-theme .mr.left,body.boy-theme .rp.left{background:linear-gradient(180deg,#0f6f78,#123a6d)}
+  body.girl-theme .mr.bed:after,body.girl-theme .rp.bed:after{background:linear-gradient(135deg,#c44b7c,#9d2c5a)}
+  body.boy-theme .mr.bed:after,body.boy-theme .rp.bed:after{background:linear-gradient(135deg,#0f6f78,#123a6d)}
+  body.girl-theme .note{background:linear-gradient(145deg,#fdf0f4,#fff8e3);border-color:#f0ccd8}
+  body.boy-theme .note{background:linear-gradient(145deg,#eaf2fa,#e8f6f5);border-color:#c9d9ea}
+  body.dark.girl-theme .note{background:linear-gradient(145deg,#381b2a,#2c2510);border-color:#5a2c42}
+  body.dark.boy-theme .note{background:linear-gradient(145deg,#162e49,#102a2d);border-color:#2b4a6b}
+  body.girl-theme .badge.verified{background:#fbe7ee;color:#9d2c5a} body.boy-theme .badge.verified{background:#e3edf7;color:#123a6d}
+  body.girl-theme .photoupload,body.boy-theme .photoupload{border-color:var(--primary)}
+  .personal-greeting{display:inline-block;position:relative;z-index:2;margin:2px 0 10px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:850;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+  .personal-note{border-radius:18px;padding:13px 14px;margin:0 0 16px;font-size:13.5px;line-height:1.65;box-shadow:var(--soft);border:1px solid var(--line);background:var(--surface)}
+  body.girl-theme .personal-note{background:linear-gradient(145deg,#fdf0f4,#fff8e3)}
+  body.boy-theme .personal-note{background:linear-gradient(145deg,#eaf2fa,#e8f6f5)}
+  body.dark.girl-theme .personal-note{background:linear-gradient(145deg,#381b2a,#2c2510)}
+  body.dark.boy-theme .personal-note{background:linear-gradient(145deg,#162e49,#102a2d)}
+
 </style>
 </head>
 <body>
@@ -285,7 +340,7 @@
   <header>
     <div class="headrow"><div>
       <h1>Hostel<span class="gold">Nest</span></h1>
-      <p>Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone</p>
+      <p id="headerSub">Find Your Student Hostel — girls / boys hostels near your location in Bahawalpur, with real name, address and phone</p>
     </div><div style="display:flex;gap:8px;flex:0 0 auto;position:relative;z-index:1"><button id="langBtn" onclick="toggleLang()" aria-label="Language">اردو / English</button><button id="themeBtn" onclick="toggleTheme()" aria-label="Dark mode">🌙 Dark</button></div></div>
   </header>
   <div id="loadingBar" aria-hidden="true"></div>
@@ -298,8 +353,9 @@
     <!-- PROFILE -->
     <section id="scr-profile" class="screen active">
       <div class="hero">
-        <h2>Student ka ghar, sheher ke dil mein</h2>
-        <p>Bahawalpur ke asal girls aur boys hostel — security, rating ke usool aur seedha malik se rabta, sab ek app mein.</p>
+        <div class="personal-greeting" id="personalGreeting">Assalamualaikum 👋</div>
+        <h2 id="heroTitle">Student ka ghar, sheher ke dil mein</h2>
+        <p id="heroSub">Bahawalpur ke asal girls aur boys hostel — security, rating ke usool aur seedha malik se rabta, sab ek app mein.</p>
         <div class="herobtns"><button class="herobtn gold" onclick="quickFind()">🔎 Find a Hostel</button><button class="herobtn ghostw" onclick="go('malik')">🏢 List Your Hostel</button></div><span class="draghint">👆 3D imarat ko ungli se ghumao</span>
         <div class="scene3d" id="buildingScene" aria-label="3D hostel building">
           <div class="building" id="building3d">
@@ -313,6 +369,7 @@
       </div>
       <div class="stats"><div class="stat"><b>74</b><span>Asal hostel</span></div><div class="stat"><b>41 + 33</b><span>Girls + Boys</span></div><div class="stat"><b>Confirm</b><span>Rating usool</span></div></div>
       <div class="quicksteps"><div><b>🔎</b>Hostel dhoondo</div><div><b>🏢</b>Tafseel aur rasta dekho</div><div><b>📞</b>Malik se rabta karo</div></div>
+      <div class="personal-note" id="personalNote"></div>
       <div class="note">👀 <b>Pehle app dekho, register baad mein.</b> Neeche saare hostelon ki list hai — naam aur location ke saath. Kisi hostel par click karke us ki tafseel aur rasta dekho, baghair register kiye. Jab malik se Call/WhatsApp par rabta karna ho ya rating deni ho, tab register karo.</div>
       <button class="bigbtn" id="registerBtn" onclick="goRegister()">✍️ Register / Login Karo</button>
       <button class="bigbtn ghost" id="tutorialBtn" onclick="startTutorial(true)">🎓 Tutorial dobara dekho</button>
@@ -331,7 +388,7 @@
         <button id="btn-boy" onclick="setGender('boy')">👦 Boy</button>
       </div>
       <label for="name">Naam</label>
-      <input type="text" id="name" placeholder="Maslan: Fatima Noor">
+      <input type="text" id="name" placeholder="Maslan: Fatima Noor" oninput="onNameInput(this.value)">
       <label for="loc">Apni location chuno (jahan parhna / rehna hai)</label>
       <select id="loc">
         <option>Railway Campus Bahawalpur</option>
@@ -3426,7 +3483,8 @@ var HOSTELS = [
 ];
 
 var FAC_LABELS = {wifi:"📶 WiFi",food:"🍛 Apna Mess",ac:"❄️ AC",transport:"🚌 Transport",ups:"🔋 Generator/UPS",laundry:"👕 Laundry",study:"📚 Study Room",bath:"🚿 Attached Bath"};
-var state = {gender:"girl", maxPrice:0, food:false, ac:false, transport:false, wifi:false, ups:false, bath:false, sec:false, query:"", view:"list"};
+var _savedGender="girl"; try{ var _sg=localStorage.getItem("hostelnest-gender"); if(_sg==="girl"||_sg==="boy") _savedGender=_sg; }catch(e){}
+var state = {gender:_savedGender, maxPrice:0, food:false, ac:false, transport:false, wifi:false, ups:false, bath:false, sec:false, query:"", view:"list"};
 
 var _loadTimer=null;
 function showLoading(){
@@ -3446,8 +3504,62 @@ function go(scr){
   if(scr==="list") renderList();
   window.scrollTo(0,0);
 }
+
+function personalText(){
+  var girl = state.gender==="girl";
+  var ur = (typeof LANG!=="undefined" && LANG==="ur");
+  var nameEl=document.getElementById("name");
+  var name=nameEl ? nameEl.value.trim() : "";
+  var first=name ? name.split(/\s+/)[0] : "";
+  if(ur){
+    return {
+      greeting: first ? ("السلام علیکم، "+first+" 👋") : "السلام علیکم 👋",
+      header: girl ? "گرلز ہاسٹل تلاش کرو — بہاولپور میں محفوظ رہائش، وارڈن اور سیکیورٹی کی معلومات کے ساتھ"
+                   : "بوائز ہاسٹل تلاش کرو — بہاولپور میں اپنے کالج/یونیورسٹی کے قریب رہائش",
+      heroTitle: girl ? "آپ کے لیے محفوظ گرلز ہاسٹل" : "آپ کے لیے بہترین بوائز ہاسٹل",
+      heroSub: girl ? "بہاولپور کے اصل گرلز ہاسٹل — سیکیورٹی، وارڈن، گیٹ کے اوقات اور مالک سے سیدھا رابطہ، سب آپ کو ذہن میں رکھ کر بنایا گیا ہے۔"
+                    : "بہاولپور کے اصل بوائز ہاسٹل — کرایہ، سہولتیں، راستہ اور مالک سے سیدھا رابطہ، سب آپ کو ذہن میں رکھ کر بنایا گیا ہے۔",
+      note: girl ? "🛡️ <b>یہ ایپ آپ کے لیے بنائی گئی ہے۔</b> گرلز ہاسٹلوں میں سیکیورٹی، وارڈن اور گیٹ کے اوقات سب سے پہلے دیکھو۔ آپ کا نمبر کسی کو نظر نہیں آئے گا۔"
+                 : "🏠 <b>یہ ایپ آپ کے لیے بنائی گئی ہے۔</b> بوائز ہاسٹلوں میں کرایہ، میس، ٹرانسپورٹ اور کالج سے فاصلہ دیکھ کر آسانی سے فیصلہ کرو۔",
+      homeHead: girl ? "👧 گرلز ہاسٹل — فہرست" : "👦 بوائز ہاسٹل — فہرست"
+    };
+  }
+  return {
+    greeting: first ? ("Assalamualaikum, "+first+" 👋") : "Assalamualaikum 👋",
+    header: girl ? "Find Your Girls Hostel — safe stays in Bahawalpur, with warden and security details first"
+                 : "Find Your Boys Hostel — stays near your college/university in Bahawalpur",
+    heroTitle: girl ? "Safe Girls Hostels, made for you" : "Boys Hostels, made for you",
+    heroSub: girl ? "Real girls hostels in Bahawalpur — security, warden, gate timings and direct contact with the owner, all designed keeping you in mind."
+                  : "Real boys hostels in Bahawalpur — rent, facilities, directions and direct contact with the owner, all designed keeping you in mind.",
+    note: girl ? "🛡️ <b>This app was made for you.</b> In girls hostels, check security, the warden and gate timings first. Your number is never shown to anyone."
+               : "🏠 <b>This app was made for you.</b> Compare boys hostels by rent, mess, transport and distance from your college, and decide easily.",
+    homeHead: girl ? "👧 Girls Hostels — List" : "👦 Boys Hostels — List"
+  };
+}
+function updatePersonalText(){
+  var t=personalText();
+  var g=document.getElementById("personalGreeting"); if(g) g.textContent=t.greeting;
+  var hs=document.getElementById("headerSub"); if(hs) hs.textContent=t.header;
+  var ht=document.getElementById("heroTitle"); if(ht) ht.textContent=t.heroTitle;
+  var hb=document.getElementById("heroSub"); if(hb) hb.textContent=t.heroSub;
+  var pn=document.getElementById("personalNote"); if(pn) pn.innerHTML=t.note;
+  var hh=document.getElementById("homeListHead"); if(hh) hh.textContent=t.homeHead;
+}
+function applyGenderTheme(g){
+  document.body.classList.toggle("girl-theme", g==="girl");
+  document.body.classList.toggle("boy-theme", g==="boy");
+  try{ localStorage.setItem("hostelnest-gender", g); }catch(e){}
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute("content", g==="girl" ? "#9d2c5a" : "#123a6d");
+  updatePersonalText();
+}
+function onNameInput(v){
+  try{ localStorage.setItem("hostelnest-name", v.trim()); }catch(e){}
+  updatePersonalText();
+}
 function setGender(g){
   state.gender = g;
+  applyGenderTheme(g);
   document.getElementById("btn-girl").classList.toggle("sel", g==="girl");
   document.getElementById("btn-boy").classList.toggle("sel", g==="boy");
   // List ke upar wala Girls/Boys switch bhi profile ke saath sync rahe.
@@ -4251,6 +4363,7 @@ function toggleLang(){
   LANG = LANG==="ur" ? "en" : "ur";
   try{ localStorage.setItem("hostelnest-lang", LANG); }catch(e){}
   applyLang();
+  if(typeof updatePersonalText==="function") updatePersonalText();
 }
 var _alert = window.alert;
 window.alert = function(msg){ _alert(translateText(String(msg))); };
@@ -4438,8 +4551,10 @@ function closeTutorial(){
 }
 
 // ---------- Init: browse-first home ----------
+try{ var _sn=localStorage.getItem("hostelnest-name"); if(_sn) document.getElementById("name").value=_sn; }catch(e){}
 setGender(state.gender);
 applyLang();
+updatePersonalText();
 try{
   if(!localStorage.getItem("hostelnest-tutorial-done")){
     setTimeout(function(){ startTutorial(false); }, 600);

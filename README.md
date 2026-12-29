@@ -239,3 +239,12 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Sirf naam/ilaqa/phone dala gaya; kiraya, facilities, security "Confirm with owner / Malik se confirm karo", rating khaali, tasveer placeholder.
 - Gin-ti har jagah update: kul 74, girls 41, boys 33 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
 - QC: gin-ti 74 (41 girls, 33 boys), id 74 unique, naam data mein ek dafa, JS syntax theek; asal headless Chromium (390×844) mein page khula, "74 asal Bahawalpur hostel" aur Shaheen Girls Hostel render hue, koi JS console error nahi. Screenshot: `test-screenshots/42-batch-shaheen-home.png`.
+
+## Personal theme — Girl / Boy ke hisaab se poori app (30 Dec 2026)
+
+- **Girl select** karne par poori app ladkiyon ke liye bani lagti hai: naram gulabi/rose + sunehra theme — header, hero, buttons, cards/list, navigation, 3D imarat, sab usi rang mein. Alfaz bhi usi hisaab se: "Safe Girls Hostels, made for you", "Girls Hostels — List", aur safety/warden/gate timings wali baat sab se aage, saath ye note ke number kisi ko nazar nahi aayega.
+- **Boy select** karne par gehra neela + teal theme — header, hero, buttons, cards/list, navigation sab usi rang mein. Alfaz: "Boys Hostels, made for you", "Boys Hostels — List", kiraya/mess/transport/fasla wali baat aage.
+- Naam likha ho to salaam naam ke saath aata hai ("Assalamualaikum, Fatima 👋" / "السلام علیکم، Fatima 👋"), aur hero mein likha hai ke app usay zehen mein rakh kar banayi gayi hai.
+- Girls/Boys switch (home aur list, dono) dabane se theme foran badal jata hai. Pasand aur naam localStorage (`hostelnest-gender`, `hostelnest-name`) mein yaad rehte hain — dobara khulne/reload par wahi theme aur naam aata hai.
+- English + Urdu (RTL) dono mein personal alfaz badalte hain. Dark mode dono theme ke saath kaam karta hai (girl dark = gehra rose, boy dark = gehra neela), koi takrao nahi. Sirf CSS variables/classes badle hain, koi bhaari cheez nahi lagi, raftaar barqarar.
+- QC (asal Chromium, mobile 390×844, asal click): girl theme + 41 rows, boy switch par boy theme + 33 rows, naam ke saath salaam, reload par boy theme + naam yaad, dark boy/girl theek, Urdu RTL girl alfaz theek, console errors 0. Screenshots: `test-screenshots/43-girl-theme.png`, `44-boy-theme.png`, `45-boy-dark.png`, `46-girl-urdu.png`.
