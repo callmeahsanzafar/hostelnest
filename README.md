@@ -291,3 +291,12 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Usool wohi: sirf naam/area/number; rent/facilities/security/seats/menu/rules "Malik se confirm karo"; badge "Google par mojood — malik se tasdeeq baqi"; rating khaali ("No ratings yet") — Google rating ko app ki rating nahi banaya; tasveer placeholder; number screen par nazar nahi aata, sirf Call/WhatsApp button hain.
 - Gin-ti har jagah update: kul 77, girls 44, boys 33 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma).
 - QC: asal headless Chromium, mobile 390×844, asal search + click — dono hostel search mein mile, detail khula (naam, Google badge, confirm wali baatein, rating khaali, number screen par nahi, Call/WhatsApp href theek), gin-ti 77 (44 girls, 33 boys) render hui; console/page errors 0. Screenshot: `test-screenshots/56-noor-mehal-detail.png`.
+
+## Aresh Girls Hostel — malik se rabta, facilities confirm (30 Dec 2026)
+
+- Malik ne WhatsApp par confirm kiya, is liye Aresh Girls Hostel (id 3) ki listing update hui: **biometric gate access**, **solar backup**, **female warden 24/7 support**, aur **2, 3 aur 4 seater kamray**. Area/address: Street No 1, Girls College Road, **Faisal Colony Sharqi**, Bahawalpur.
+- Badge ab hai: **"Malik se rabta ho gaya — facilities confirm"** (data mein `ownerContacted: true`; list, card aur detail teeno par). Ye Verified badge nahi hai — jaanch wala Verified badge abhi kisi ko nahi mila.
+- Rent/advance, khaali seats, photos aur baqi facilities abhi confirm nahi, is liye wo **"Malik se confirm karo"** hi rehte hain. Rating khaali hai, number screen par nazar nahi aata.
+- Detail mein **"Hostel ki Instagram"** ka button laga hai (https://www.instagram.com/aresh_girls_hostel) taake student kamron ki videos/tasveerein wahan dekh sake. Videos copy nahi ki gayeen, sirf malik ka link diya gaya hai (data mein `instagram` field; jis hostel ka ye field hoga, usi ki detail mein button aayega).
+- Naye alfaz ke English/Urdu tarjumay I18N mein jode gaye hain.
+- QC: asal headless Chromium, mobile 390×844, HTTP par page khula, "Aresh" search karke detail khola — badge, area, Solar Backup / Biometric Gate Access / Female Warden 24/7 chips, security checklist mein biometric "Yes ✓", 2/3/4 seater kamray, rent/seats "Confirm with owner", Instagram button ka href aur target theek, number chhupa hua, rating khaali; console/page errors 0. Screenshots: `test-screenshots/57-aresh-detail.png`, `58-aresh-instagram.png`.
