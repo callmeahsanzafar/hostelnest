@@ -379,3 +379,13 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - QC: asal headless Chromium, mobile 390×844 — "Bint-e-Hawa" search par list mein mila, row click par detail khula (badge, Gali Number 2 Satellite Town, rent/facilities/security confirm wali baatein, number screen par nahi, Call/WhatsApp href theek); console/page errors 0. Screenshot: `test-screenshots/75-bint-e-hawa-detail.png`.
 - Rabta/contact naam detail se hata diya (31 Dec 2026): sirf Call/WhatsApp button hain, naam kahin nahi dikhta.
 - GitHub upload nahi kiya — push parent karega.
+
+## Owner form — Hostel / Private Apartment alag alag (31 Dec 2026)
+
+- Pehle owner type Private Apartment select karne par bhi form hostel wala hi rehta tha ("Hostel name", "Hostel photos" waghera). Ab form type ke hisaab se badal jata hai.
+- **Private Apartment select karo to:** Apartment name, **House number / Apartment number** (naya field, sirf apartment par dikhta hai), "How many rooms in the apartment?", "Who can stay? Girls / Boys", area, full address, mobile/WhatsApp number, monthly rent, Apartment photos, facilities/security tick, Google Maps apartment name/link. Misal (placeholder) bhi apartment wali: "e.g. Green View Apartment", "e.g. House 12-A / Apartment 3-B", "e.g. 2 rooms, 1 washroom, kitchen".
+- **Hostel select karo to:** Hostel name, rooms, Girls/Boys hostel, area, address, number, rent, Hostel photos, facilities/security, Google Maps hostel name/link — house/apartment number wala field chhup jata hai.
+- Apartment listing ke liye house/apartment number lazmi hai; na bharo to saaf error aata hai. Save honay par number listing ke address ke shuru mein lag jata hai (maslan "Apartment 3-B, Street 2, Satellite Town") aur `houseNumber` mein bhi save hota hai.
+- English + Urdu dono: Urdu mein "اپارٹمنٹ کا نام"، "مکان نمبر / اپارٹمنٹ نمبر"، "اپارٹمنٹ میں کمرے کتنے ہیں؟"، "اپارٹمنٹ کی تصویریں" aur type button "پرائیویٹ اپارٹمنٹ" / "ہاسٹل". Pehla sawal bhi aam kar diya: "Are you a student or an owner?" / "آپ طالب علم ہیں یا مالک؟" taake apartment owner bhi shamil ho.
+- QC: asal headless Chromium, mobile 390×844, localhost par — hostel form (unit field chhupa), apartment form (unit field + apartment labels), khaali/bina unit submit par apartment error, apartment bhar kar save (kind apartment, houseNumber + address theek), wapas hostel form aur hostel save, Urdu apartment form RTL; console/page errors 0. Screenshots: `test-screenshots/77-owner-hostel-form.png`, `78-owner-apartment-form.png`, `79-owner-apartment-urdu.png`.
+- GitHub upload nahi kiya — push parent karega.
