@@ -361,6 +361,19 @@
   @keyframes splashBar{from{width:0}to{width:100%}}
   @media (prefers-reduced-motion:reduce){#splash .slogo,#splash .sroof,#splash .sbuild,#splash .sname,#splash .stag,#splash .sbar i{animation-duration:.01s;animation-delay:0s}}
 
+
+.rolewrap{position:fixed;inset:0;z-index:80;background:rgba(4,63,56,.72);display:none;overflow:auto;padding:18px 14px 90px}
+.rolewrap.on{display:block}
+.rolecard{max-width:520px;margin:24px auto;background:var(--card,#fff);color:inherit;border-radius:22px;padding:22px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.rolecard h2{margin:4px 0 8px;font-size:26px}
+.rolechoices{display:grid;gap:12px;margin:16px 0}
+.rolechoice{font-size:19px;font-weight:800;padding:18px;border-radius:16px;border:2px solid #0b7a68;background:#e9f7f3;cursor:pointer;text-align:left}
+.rolechoice small{display:block;font-weight:500;font-size:14px;margin-top:4px}
+.roleform{display:none}.roleform.on{display:block}
+.rolecard input,.rolecard select{width:100%;box-sizing:border-box;padding:13px;border-radius:12px;border:1px solid #bbb;margin:5px 0 12px;font-size:16px}
+.rolecard label{font-weight:700}
+.rolephotos{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rolephotos img{width:82px;height:82px;object-fit:cover;border-radius:12px}
+.roleerr{color:#b00020;font-weight:700;min-height:20px}
 </style>
 </head>
 <body>
@@ -371,6 +384,60 @@
   <div class="sbar"><i></i></div>
 </div>
 <script>(function(){var sp=document.getElementById("splash");try{var g=localStorage.getItem("hostelnest-gender");var chosen=localStorage.getItem("hostelnest-gender-selected")==="1";if(chosen&&(g==="boy"||g==="girl"))sp.classList.add(g);}catch(e){}var done=false;function hide(){if(done)return;done=true;sp.classList.add("hide");setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp);},240);}sp.addEventListener("pointerdown",hide);setTimeout(hide,950);})();</script>
+
+<div class="rolewrap" id="roleWrap" role="dialog" aria-modal="true">
+ <div class="rolecard">
+  <button class="linkbtn" onclick="toggleLang();renderRoleText()">اردو / English</button>
+  <h2 id="roleTitle"></h2><p class="hint" id="roleSub"></p>
+  <div id="roleChoices" class="rolechoices">
+    <button class="rolechoice" id="roleStudentBtn" onclick="chooseRole('student')"></button>
+    <button class="rolechoice" id="roleOwnerBtn" onclick="chooseRole('owner')"></button>
+    <button class="bigbtn ghost" id="roleSkipBtn" onclick="skipRole()"></button>
+  </div>
+  <div class="roleform" id="studentForm">
+    <label id="stNameL"></label><input id="st-name">
+    <label id="stPhoneL"></label><input id="st-phone" inputmode="tel" placeholder="03XX-XXXXXXX">
+    <label id="stTypeL"></label><select id="st-type" onchange="studentTypeChange()"><option value="student"></option><option value="job"></option></select>
+    <div id="stUniWrap"><label id="stUniL"></label><input id="st-uni" placeholder="Islamia University Bahawalpur"></div>
+    <label id="stGenderL"></label><div class="choice"><button id="st-girl" onclick="setStudentGender('girl')">👧 Girls</button><button id="st-boy" onclick="setStudentGender('boy')">👦 Boys</button></div>
+    <label id="stAreaL"></label><select id="st-area"></select>
+    <div class="roleerr" id="stErr"></div>
+    <button class="bigbtn" id="stSubmit" onclick="submitStudent()"></button>
+    <button class="linkbtn" onclick="backRole()">← Back</button>
+  </div>
+  <div class="roleform" id="ownerForm">
+    <label id="owTypeL"></label><div class="choice"><button id="ow-type-hostel" class="sel" onclick="setOwnerType('hostel')">🏢 Hostel</button><button id="ow-type-apartment" onclick="setOwnerType('apartment')">🏠 Private Apartment</button></div>
+    <label id="owNameL"></label><input id="ow-name">
+    <label id="owRoomsL"></label><input id="ow-rooms" placeholder="2 kamray, 1 washroom">
+    <label id="owGenderL"></label><div class="choice"><button id="ow-girl" onclick="setRoleOwnerGender('girl')">👧 Girls</button><button id="ow-boy" onclick="setRoleOwnerGender('boy')">👦 Boys</button></div>
+    <label id="owAreaL"></label><select id="ow-area"></select>
+    <label id="owAddressL"></label><input id="ow-address">
+    <label id="owPhoneL"></label><input id="ow-phone" inputmode="tel" placeholder="03XX-XXXXXXX">
+    <label id="owRentL"></label><input id="ow-rent" inputmode="numeric">
+    <label id="owPhotosL"></label><input id="ow-photos" type="file" accept="image/*" multiple onchange="previewOwnerPhotos(this)">
+    <div class="rolephotos" id="owPreview"></div>
+    <label id="owFacL"></label><div class="filters"><div class="row" id="ow-fac">
+      <button class="chip" data-fac="ac" onclick="toggleOwnerChip(this)">❄️ AC</button>
+      <button class="chip" data-fac="food" onclick="toggleOwnerChip(this)">🍛 Mess</button>
+      <button class="chip" data-fac="transport" onclick="toggleOwnerChip(this)">🚌 Transport</button>
+      <button class="chip" data-fac="wifi" onclick="toggleOwnerChip(this)">📶 WiFi</button>
+      <button class="chip" data-fac="ups" onclick="toggleOwnerChip(this)">🔋 Generator/UPS</button>
+      <button class="chip" data-fac="bath" onclick="toggleOwnerChip(this)">🚿 Attached Bath</button>
+      <button class="chip" data-fac="study" onclick="toggleOwnerChip(this)">📚 Study Room</button>
+      <button class="chip" data-fac="laundry" onclick="toggleOwnerChip(this)">👕 Laundry</button>
+    </div></div>
+    <label id="owSecL"></label><div class="filters"><div class="row" id="ow-sec">
+      <button class="chip" data-sec="cctv" onclick="toggleOwnerChip(this)">📹 CCTV</button>
+      <button class="chip" data-sec="guard" onclick="toggleOwnerChip(this)">💂 Guard</button>
+      <button class="chip" data-sec="biometric" onclick="toggleOwnerChip(this)">👆 Biometric</button>
+    </div></div>
+    <label id="owGoogleL"></label><input id="ow-google" placeholder="Google Maps name or link">
+    <div class="roleerr" id="owErr"></div>
+    <button class="bigbtn green" id="owSubmit" onclick="submitRoleOwner()"></button>
+    <button class="linkbtn" onclick="backRole()">← Back</button>
+  </div>
+ </div>
+</div>
 <div class="phone">
   <header>
     <div class="headrow"><div>
@@ -410,6 +477,10 @@
       <button class="bigbtn ghost" id="tutorialBtn" onclick="startTutorial(true)">🎓 Tutorial dobara dekho</button>
       <h2 style="margin-top:22px" id="homeListHead">🏢 Saare Hostel — List</h2>
       <p class="hint" id="homeListHint">Number ke saath har hostel ka naam aur location. Click karo, tafseel khul jayegi.</p>
+      <div class="genderswitch" role="group" aria-label="Hostels / Private Apartments">
+        <button id="home-kind-hostel" class="sel" onclick="setKind('hostel')">🏢 Hostels</button>
+        <button id="home-kind-apartment" onclick="setKind('apartment')">🏠 Private Apartments</button>
+      </div>
       <div class="genderswitch" role="group" aria-label="Girls Hostels / Boys Hostels">
         <button id="home-switch-girl" onclick="setListGender('girl')" aria-pressed="false">👧 Girls Hostels <span class="gcount" id="home-count-girl">(34)</span></button>
         <button id="home-switch-boy" onclick="setListGender('boy')" aria-pressed="false">👦 Boys Hostels <span class="gcount" id="home-count-boy">(31)</span></button>
@@ -469,6 +540,10 @@
     <section id="scr-list" class="screen">
       <button class="back" onclick="go('profile')">← Profile badlo</button>
       <h2 id="listTitle">Qareebi Hostel</h2>
+      <div class="genderswitch" role="group" aria-label="Hostels / Private Apartments">
+        <button id="kind-hostel" class="sel" onclick="setKind('hostel')">🏢 Hostels</button>
+        <button id="kind-apartment" onclick="setKind('apartment')">🏠 Private Apartments</button>
+      </div>
       <div class="genderswitch" role="group" aria-label="Girls Hostels / Boys Hostels">
         <button id="switch-girl" onclick="setListGender('girl')" aria-pressed="false">👧 Girls Hostels <span class="gcount" id="count-girl">(34)</span></button>
         <button id="switch-boy" onclick="setListGender('boy')" aria-pressed="false">👦 Boys Hostels <span class="gcount" id="count-boy">(31)</span></button>
@@ -3649,12 +3724,180 @@ var HOSTELS = [
   "ratingSum": 0,
   "ratingCount": 0,
   "comments": []
- }
+ },
+{
+ "id": 80,
+ "kind": "apartment",
+ "gender": "boy",
+ "name": "Rooms & Apartments",
+ "area": "Civil Hospital Road",
+ "address": "Civil Hospital Road, Bahawalpur",
+ "rent": null,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "source": "ad",
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 190,
+ "rooms": "Boys ke liye — kamray malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0301 9676053",
+ "phoneE164": "+923019676053",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 81,
+ "kind": "apartment",
+ "gender": "any",
+ "name": "Private Room",
+ "area": "Rafi Qamar Road",
+ "address": "Rafi Qamar Road, Bahawalpur",
+ "rent": 15000,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "source": "ad",
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 190,
+ "rooms": "Students ke liye — kamray malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0300 7819167",
+ "phoneE164": "+923007819167",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 82,
+ "kind": "apartment",
+ "gender": "girl",
+ "name": "Upper Portion",
+ "area": "Muslim Town",
+ "address": "Muslim Town, near One Unit Chowk, Bahawalpur",
+ "rent": 16999,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "source": "ad",
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 190,
+ "rooms": "Female students / family ke liye — kamray malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0307 0802699",
+ "phoneE164": "+923070802699",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+},
+{
+ "id": 83,
+ "kind": "apartment",
+ "gender": "any",
+ "name": "Upper Portion",
+ "area": "Model Town B",
+ "address": "Model Town B, near Fateh Chowk, Bahawalpur",
+ "rent": 17000,
+ "advance": null,
+ "security": null,
+ "verified": false,
+ "real": true,
+ "source": "ad",
+ "fac": {
+  "wifi": 0,
+  "food": 0,
+  "ac": 0,
+  "ups": 0,
+  "laundry": 0,
+  "study": 0,
+  "bath": 0
+ },
+ "sec": {
+  "cctv": null,
+  "guard": null,
+  "biometric": null,
+  "warden": "Malik se confirm karo",
+  "gate": "Malik se confirm karo",
+  "visitor": "Malik se confirm karo"
+ },
+ "hue": 190,
+ "rooms": "Students / jobians ke liye — kamray malik se confirm karo",
+ "seats": "Malik se confirm karo",
+ "menu": "Malik se confirm karo",
+ "rules": "Malik se confirm karo",
+ "wardenName": "Malik se confirm karo",
+ "contact": "0300 6811510",
+ "phoneE164": "+923006811510",
+ "ratingSum": 0,
+ "ratingCount": 0,
+ "comments": []
+}
 ];
 
 var FAC_LABELS = {wifi:"📶 WiFi",food:"🍛 Apna Mess",ac:"❄️ AC",transport:"🚌 Transport",ups:"🔋 Generator/UPS",solar:"☀️ Solar Backup",laundry:"👕 Laundry",study:"📚 Study Room",bath:"🚿 Attached Bath"};
 var _savedGender=null; try{ var _sg=localStorage.getItem("hostelnest-gender"); var _chosen=localStorage.getItem("hostelnest-gender-selected")==="1"; if(_chosen&&(_sg==="girl"||_sg==="boy")) _savedGender=_sg; else { localStorage.removeItem("hostelnest-gender"); localStorage.removeItem("hostelnest-gender-selected"); } }catch(e){}
-var state = {gender:_savedGender, maxPrice:0, food:false, ac:false, transport:false, wifi:false, ups:false, bath:false, sec:false, query:"", view:"list"};
+var state = {gender:_savedGender, maxPrice:0, food:false, ac:false, transport:false, wifi:false, ups:false, bath:false, sec:false, query:"", view:"list", kind:"hostel"};
 
 var _loadTimer=null;
 function showLoading(){
@@ -3815,20 +4058,24 @@ function contactGate(ev){
   goRegister();
   return false;
 }
+function kindOf(h){return h.kind==="apartment"?"apartment":"hostel";}
+function setKind(k){state.kind=k;["kind-","home-kind-"].forEach(function(pre){["hostel","apartment"].forEach(function(x){var b=document.getElementById(pre+x);if(b)b.classList.toggle("sel",x===k);});});renderHomeList();renderList();}
+function emptyApartmentHtml(){return '<div class="empty">🏠 <b>Abhi koi Private Apartment nahi hai.</b><br><br>Pehla apartment owner add kare — owner start par "Hostel owner" chune, Private Apartment select karke naam, area, rent, kamray, number, tasveerein aur facilities daale. Koi jhooti listing nahi banayi gayi.<br><br><button class="chip" onclick="openRole();chooseRole(\'owner\');setOwnerType(\'apartment\')">🏠 Apartment add karo</button></div>';}
 function renderHomeList(){
   var box = document.getElementById("homeList");
   if(!box) return;
-  var list = HOSTELS.filter(function(h){ return !state.gender || h.gender===state.gender; })
+  var list = HOSTELS.filter(function(h){ return kindOf(h)===state.kind && (state.kind==="apartment" || !state.gender || h.gender===state.gender); })
     .slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
   var cg=document.getElementById("home-count-girl"), cb=document.getElementById("home-count-boy");
-  if(cg) cg.textContent="("+HOSTELS.filter(function(h){return h.gender==="girl";}).length+")";
-  if(cb) cb.textContent="("+HOSTELS.filter(function(h){return h.gender==="boy";}).length+")";
+  if(cg) cg.textContent="("+HOSTELS.filter(function(h){return kindOf(h)==="hostel"&&h.gender==="girl";}).length+")";
+  if(cb) cb.textContent="("+HOSTELS.filter(function(h){return kindOf(h)==="hostel"&&h.gender==="boy";}).length+")";
+  if(!list.length && state.kind==="apartment"){box.innerHTML=emptyApartmentHtml();return;}
   box.innerHTML = list.map(function(h,i){
     return '<div class="listrow homerow" onclick="showDetail('+h.id+')">' +
       '<div class="homenum">'+(i+1)+'</div>' +
       '<div class="info"><h3>'+h.name+'</h3>' +
       '<div class="sub">📍 '+(h.address||(h.area+", Bahawalpur"))+'</div>' +
-      '<div class="sub">'+(h.gender==="girl" ? "👧 Girls Hostel" : "👦 Boys Hostel")+' · <span class="ratingpill">'+ratingLine(h)+'</span></div></div>' +
+      '<div class="sub">'+(kindOf(h)==="apartment" ? "🏠 Private Apartment" : h.gender==="girl" ? "👧 Girls Hostel" : "👦 Boys Hostel")+' · <span class="ratingpill">'+ratingLine(h)+'</span></div></div>' +
       '<div class="homechev">›</div></div>';
   }).join("");
 }
@@ -3991,19 +4238,19 @@ function transportLine(h){
 function renderList(){
   // Switch par dono ki asal gin-ti (malik ki nayi listing samait).
   var cg = document.getElementById("count-girl"), cb = document.getElementById("count-boy");
-  if(cg) cg.textContent = "("+HOSTELS.filter(function(h){ return h.gender==="girl"; }).length+")";
-  if(cb) cb.textContent = "("+HOSTELS.filter(function(h){ return h.gender==="boy"; }).length+")";
+  if(cg) cg.textContent = "("+HOSTELS.filter(function(h){ return kindOf(h)==="hostel"&&h.gender==="girl"; }).length+")";
+  if(cb) cb.textContent = "("+HOSTELS.filter(function(h){ return kindOf(h)==="hostel"&&h.gender==="boy"; }).length+")";
   var loc = document.getElementById("loc").value;
   var name = document.getElementById("name").value.trim();
   document.getElementById("listTitle").textContent =
-    (state.gender==="girl" ? "👧 Qareebi Girls Hostel" : state.gender==="boy" ? "👦 Qareebi Boys Hostel" : "🏢 Qareebi Hostel — Girls aur Boys");
+    (state.kind==="apartment" ? "🏠 Private Apartments" : state.gender==="girl" ? "👧 Qareebi Girls Hostel" : state.gender==="boy" ? "👦 Qareebi Boys Hostel" : "🏢 Qareebi Hostel — Girls aur Boys");
   var q = state.query.trim();
   var qArea = queryArea(q);
   document.getElementById("listHint").textContent =
     (name ? name+" — " : "") + loc + " ke hisaab se tartib hai (usi ilaqay walay pehle). " +
     (qArea ? "Search: "+AREA_INFO[qArea].label+" aur us ke qareebi ilaqay walay hostel dikh rahe hain. " : "") +
     "Naam, pata aur phone Google/places se hain; kiraya aur facilities malik se confirm karo.";
-  var scored = HOSTELS.filter(function(h){ return !state.gender || h.gender===state.gender; })
+  var scored = HOSTELS.filter(function(h){ return kindOf(h)===state.kind && (state.kind==="apartment" || !state.gender || h.gender===state.gender); })
     .map(function(h){ return {h:h, s:searchScore(h,q,qArea), a:areaScore(h,loc)}; })
     .filter(function(x){ return x.s!==-1 && matchesFilters(x.h); })
     .sort(function(a,b){
@@ -4011,11 +4258,11 @@ function renderList(){
     });
   var list = scored.map(function(x){ return x.h; });
   document.getElementById("listCount").textContent =
-    list.length + (list.length===1 ? " hostel mila" : " hostel mile");
+    list.length + (state.kind==="apartment" ? (list.length===1 ? " apartment mila" : " apartments mile") : (list.length===1 ? " hostel mila" : " hostel mile"));
   var box = document.getElementById("cards");
   if(!list.length){
     var fl = activeFilterLabels();
-    box.innerHTML = '<div class="empty">Is search/filter par koi hostel nahi mila.' +
+    box.innerHTML = (state.kind==="apartment" && !HOSTELS.some(function(h){return kindOf(h)==='apartment';})) ? emptyApartmentHtml() : '<div class="empty">Is search/filter par koi hostel nahi mila.' +
       (fl.length ? '<br><br>Tum ne ye select kiya hai: <b>'+fl.join(" + ")+'</b>.<br>' +
         'Asal 55 hostelon ki facilities (AC, mess, transport waghera) abhi malik se tasdeeq baqi hain, ' +
         'is liye facility filter lagane par wo nazar nahi aate. Jab malik apni listing mein ye cheezein bharega, ' +
@@ -4425,6 +4672,7 @@ function saveOwnerListing(){
     HOSTELS.unshift(data);
     result.innerHTML = '<div class="note">✅ Listing lag gayi: <b>'+name+'</b> ('+(data.gender==="girl"?"Girls":"Boys")+', '+area+', Rs '+rent.toLocaleString()+'/mahina). Ye foran students ki list mein aa gayi hai. Verified badge jaanch ke baad milega.</div>';
   }
+  persistMine();
   renderMyListings();
   renderHomeList();
   renderList();
@@ -4775,6 +5023,67 @@ function closeTutorial(){
   window.scrollTo(0,0);
 }
 
+
+// ---------- Start: student ya owner ----------
+var roleStudentGender="", roleOwnerGender="", roleOwnerPhotos=[], roleOwnerType="hostel";
+function setOwnerType(t){roleOwnerType=t;document.getElementById("ow-type-hostel").classList.toggle("sel",t==="hostel");document.getElementById("ow-type-apartment").classList.toggle("sel",t==="apartment");}
+function roleT(){
+ return LANG==="ur" ? {title:"آپ طالب علم ہیں یا ہاسٹل مالک؟",sub:"اپنا انتخاب کرو، ایپ آپ کے حساب سے کھلے گی۔",student:"🎓 میں طالب علم ہوں<small>ہاسٹل تلاش کرنا ہے</small>",owner:"🏢 میں ہاسٹل مالک ہوں<small>اپنا ہاسٹل لگانا ہے</small>",skip:"👀 پہلے دیکھو — بغیر رجسٹر ہاسٹل دیکھو",name:"نام",phone:"موبائل / واٹس ایپ نمبر",type:"آپ کون ہیں؟",st:"طالب علم",job:"ملازمت کرتا ہوں، کمرہ/ہاسٹل چاہیے",uni:"یونیورسٹی / کالج کا نام",gender:"گرلز یا بوائز ہاسٹل؟",area:"علاقہ منتخب کرو",show:"ہاسٹل دکھاؤ →",hname:"ہاسٹل کا نام",address:"مکمل پتہ / لوکیشن",rent:"ماہانہ کرایہ (روپے)",photos:"ہاسٹل کی تصویریں",fac:"سہولتیں منتخب کرو",sec:"سیکیورٹی منتخب کرو",type2:"قسم منتخب کرو",rooms:"کمرے کتنے ہیں؟",google:"گوگل میپس پر ہاسٹل کا نام یا لنک (اگر ہے)",save:"لسٹنگ لگاؤ ✓",err:"نام، نمبر اور گرلز/بوائز ضرور بھرو۔",oerr:"ہاسٹل کا نام، نمبر، کرایہ اور گرلز/بوائز ضرور بھرو۔"}
+ : {title:"Are you a student or a hostel owner?",sub:"Choose one and the app will open your way.",student:"🎓 I am a student<small>I want to find a hostel</small>",owner:"🏢 I am a hostel owner<small>I want to list my hostel</small>",skip:"👀 Browse first — see hostels without registering",name:"Name",phone:"Mobile / WhatsApp number",type:"Who are you?",st:"Student",job:"I have a job, I need a room/hostel",uni:"University / college name",gender:"Girls or boys hostel?",area:"Select area",show:"Show hostels →",hname:"Hostel name",address:"Full address / location",rent:"Monthly rent (Rs)",photos:"Hostel photos",fac:"Tick the facilities",sec:"Tick the security",type2:"Choose type",rooms:"How many rooms?",google:"Google Maps hostel name or link (if it is on Google Maps)",save:"Add listing ✓",err:"Please fill name, number and Girls/Boys.",oerr:"Please fill hostel name, number, rent and Girls/Boys."};
+}
+function renderRoleText(){
+ var t=roleT(), set=function(id,v){var e=document.getElementById(id); if(e)e.innerHTML=v;};
+ set("roleTitle",t.title);set("roleSub",t.sub);set("roleStudentBtn",t.student);set("roleOwnerBtn",t.owner);set("roleSkipBtn",t.skip);
+ set("stNameL",t.name);set("stPhoneL",t.phone);set("stTypeL",t.type);set("stUniL",t.uni);set("stGenderL",t.gender);set("stAreaL",t.area);set("stSubmit",t.show);
+ var ty=document.getElementById("st-type"); if(ty){ty.options[0].text=t.st;ty.options[1].text=t.job;}
+ set("owTypeL",t.type2);set("owRoomsL",t.rooms);set("owNameL",t.hname);set("owGenderL",t.gender);set("owAreaL",t.area);set("owAddressL",t.address);set("owPhoneL",t.phone);set("owRentL",t.rent);set("owPhotosL",t.photos);set("owFacL",t.fac);set("owSecL",t.sec);set("owGoogleL",t.google);set("owSubmit",t.save);
+ ["st-area","ow-area"].forEach(function(id){var sel=document.getElementById(id); if(sel&&!sel.options.length){Object.keys(AREAS).forEach(function(a){var o=document.createElement("option");o.text=a;o.value=a;sel.add(o);});}});
+}
+function openRole(){renderRoleText();document.getElementById("roleWrap").classList.add("on");}
+function closeRole(){document.getElementById("roleWrap").classList.remove("on");}
+function chooseRole(r){
+ document.getElementById("roleChoices").style.display="none";
+ document.getElementById("studentForm").classList.toggle("on",r==="student");
+ document.getElementById("ownerForm").classList.toggle("on",r==="owner");
+ try{localStorage.setItem("hostelnest-role",r);}catch(e){}
+}
+function backRole(){document.getElementById("roleChoices").style.display="grid";document.getElementById("studentForm").classList.remove("on");document.getElementById("ownerForm").classList.remove("on");}
+function skipRole(){try{localStorage.setItem("hostelnest-role","browse");}catch(e){}closeRole();go("profile");}
+function studentTypeChange(){document.getElementById("stUniWrap").style.display=document.getElementById("st-type").value==="job"?"none":"block";}
+function setStudentGender(g){roleStudentGender=g;document.getElementById("st-girl").classList.toggle("sel",g==="girl");document.getElementById("st-boy").classList.toggle("sel",g==="boy");}
+function setRoleOwnerGender(g){roleOwnerGender=g;document.getElementById("ow-girl").classList.toggle("sel",g==="girl");document.getElementById("ow-boy").classList.toggle("sel",g==="boy");}
+function submitStudent(){
+ var name=document.getElementById("st-name").value.trim(),phone=document.getElementById("st-phone").value.trim(),area=document.getElementById("st-area").value;
+ if(!name||!phone||!roleStudentGender){document.getElementById("stErr").textContent=roleT().err;return;}
+ var prof={role:"student",name:name,phone:phone,type:document.getElementById("st-type").value,university:document.getElementById("st-uni").value.trim(),gender:roleStudentGender,area:area};
+ try{localStorage.setItem("hostelnest-profile",JSON.stringify(prof));localStorage.setItem("hostelnest-name",name);}catch(e){}
+ document.getElementById("name").value=name; document.getElementById("loc").value=area;
+ setGender(roleStudentGender); state.query=area;
+ var gs=document.getElementById("globalSearch"); if(gs)gs.value=area;
+ closeRole(); showList();
+}
+function previewOwnerPhotos(input){
+ roleOwnerPhotos=[]; var box=document.getElementById("owPreview"); box.innerHTML="";
+ Array.prototype.slice.call(input.files||[],0,6).forEach(function(f){
+  var r=new FileReader(); r.onload=function(){roleOwnerPhotos.push(r.result);var img=document.createElement("img");img.src=r.result;box.appendChild(img);}; r.readAsDataURL(f);
+ });
+}
+function persistMine(){
+ try{localStorage.setItem("hostelnest-my-listings",JSON.stringify(HOSTELS.filter(function(h){return h.mine;})));}catch(e){}
+}
+function loadMine(){
+ try{var arr=JSON.parse(localStorage.getItem("hostelnest-my-listings")||"[]");
+  arr.forEach(function(h){if(!HOSTELS.some(function(x){return x.id===h.id;}))HOSTELS.unshift(h);});
+ }catch(e){}
+}
+function submitRoleOwner(){
+ var name=document.getElementById("ow-name").value.trim(),phone=document.getElementById("ow-phone").value.trim(),rent=parseInt(document.getElementById("ow-rent").value,10),area=document.getElementById("ow-area").value;
+ if(!name||!phone||!rent||(roleOwnerType==="hostel"&&!roleOwnerGender)){document.getElementById("owErr").textContent=roleT().oerr;return;}
+ var fac=chipValues("ow-fac","data-fac"),sec=chipValues("ow-sec","data-sec");
+ var h={id:Math.max.apply(null,HOSTELS.map(function(x){return x.id;}))+1,kind:roleOwnerType,gender:roleOwnerGender||"any",name:name,area:area,xy:(AREAS[area]||[0,0]).slice(),address:document.getElementById("ow-address").value.trim()||(area+", Bahawalpur"),rent:rent,advance:rent,security:(sec.cctv+sec.guard+sec.biometric)>=2?"High":"Medium",verified:false,real:false,mine:true,fac:fac,sec:{cctv:sec.cctv||0,guard:sec.guard||0,biometric:sec.biometric||0,warden:"—",gate:"—",visitor:"—"},hue:210,rooms:document.getElementById("ow-rooms").value.trim()||"—",seats:document.getElementById("ow-rooms").value.trim()||"—",menu:"—",rules:"—",wardenName:"—",contact:phone,phoneE164:null,googleMaps:document.getElementById("ow-google").value.trim(),photos:roleOwnerPhotos.slice(),photoSlots:roleOwnerPhotos.map(function(_,i){return "Photo "+(i+1);}),ratingSum:0,ratingCount:0,comments:[]};
+ HOSTELS.unshift(h); state.kind=h.kind; setKind(h.kind); persistMine(); renderMyListings(); renderHomeList(); renderList(); closeRole(); showDetail(h.id);
+}
+
 // ---------- Init: browse-first home ----------
 try{ var _sn=localStorage.getItem("hostelnest-name"); if(_sn) document.getElementById("name").value=_sn; }catch(e){}
 if(state.gender){
@@ -4784,12 +5093,16 @@ if(state.gender){
   applyGenderTheme(null);
   syncGenderButtons(null);
 }
+loadMine();
 renderHomeList();
 renderList();
+renderMyListings();
 applyLang();
+renderRoleText();
+try{ if(!localStorage.getItem('hostelnest-role')) setTimeout(openRole,1050); }catch(e){ setTimeout(openRole,1050); }
 updatePersonalText();
 try{
-  if(!localStorage.getItem("hostelnest-tutorial-done")){
+  if(localStorage.getItem("hostelnest-role") && !localStorage.getItem("hostelnest-tutorial-done")){
     setTimeout(function(){ startTutorial(false); }, 600);
   }
 }catch(e){}

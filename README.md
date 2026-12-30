@@ -340,3 +340,10 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Scroll karte waqt neeche wali bar (Home/Hostels/Register/Owner/Safety) neeche slide hokar hide ho jati hai, scroll rukne ke ~380ms baad wapas aa jati hai. Page ke sab se upar bar hamesha dikhti hai.
 - Bar ka background sirf hostel detail page par halka transparent hai (rgba safed 0.55 + blur, dark mode mein gehra transparent) taake peeche wali cheez nazar aaye; icon aur naam waisay hi hain. Home page par bar aam (solid) rehti hai.
 - QC: asal headless Chromium, mobile 390×844, Aresh detail — scroll 700 par Washroom dabane ke baad scroll 700 hi raha, count 3/3 Washroom; scroll ke dauran bar hidden, rukne par wapas; detail par bar background rgba(255,255,255,0.55); console/page errors 0. Screenshot: `test-screenshots/66-gallery-nav-fix.png`.
+
+## Start screen, student/owner aur Private Apartments (30 Dec 2026)
+- App khulne par pehli dafa sawal: student hain ya hostel owner? "Pehle dekho" skip se bina register hostel dekh sakte hain.
+- Student form: naam, number, university ya job wala option, girls/boys, area — phir us area ke hostel. Profile is phone par save (demo).
+- Owner form: Hostel ya Private Apartment type, naam, kamray, area/address, number, rent, tasveerein upload preview, facilities/security tick, Google Maps naam/link. Listing is phone par save (demo), reload par bhi rehti hai.
+- Hostels / Private Apartments tabs home aur list dono par. Apartment khaali ho to saaf note: pehla apartment owner add kare, koi jhooti listing nahi.
+- 4 asal ad wali apartment listings: Rooms & Apartments (Civil Hospital Road, boys), Private Room (Rafi Qamar Road, students, Rs 15,000 ad mein), Upper Portion Muslim Town near One Unit Chowk (female students/family, Rs 16,999 ad mein), Upper Portion Model Town B near Fateh Chowk (students/jobians, Rs 17,000 ad mein). Badge: ad se maloomat, malik se tasdeeq baqi. Number screen par nazar nahi aata, sirf Call/WhatsApp. Tasveerein placeholder, malik apni dega.
