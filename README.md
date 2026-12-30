@@ -333,3 +333,10 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Detail page par Call/WhatsApp bar pehle sticky tha — scroll karne par tasveer ke upar chipka rehta tha. Ahsan ke kehne par sticky hata diya: ab button apni asal jagah par hi rehte hain, user scroll karke neeche aaye to hi dikhte hain, aage scroll par upar chale jate hain.
 - WhatsApp prefilled message waisa hi hai: "Assalamualaikum, main HostelNest app se aaya hoon. Mujhe aap ke hostel [naam] ke baare mein maloomat chahiyein." — taake malik ko pata chale user HostelNest app se aaya hai. Call ke saath note bhi waisa hi hai.
 - QC: asal headless Chromium, mobile 390×844, "Aresh" search karke detail khola — contact bar ki position `static`, detail ke upar (scroll 0) bar screen se neeche (top ~2597px), scroll karke bar tak aane par apni jagah dikha, aage scroll par upar nikal gaya (chipka nahi); WhatsApp href mein prefilled message hostel ke naam ke saath theek; console/page errors 0. Screenshots: `test-screenshots/65-detail-contactbar-top.png`, `65-detail-contactbar.png`.
+
+## Gallery scroll + neeche wali bar fix (30 Dec 2026)
+
+- Gallery mein Next/Previous ya Room/Wardrobe/Washroom dabane par pehle poora detail page dobara banta tha aur page start par chala jata tha. Ab sirf gallery wala hissa badalta hai, scroll position wahi rehti hai. Tasveer ki height bhi fix kar di taake load par page na hile.
+- Scroll karte waqt neeche wali bar (Home/Hostels/Register/Owner/Safety) neeche slide hokar hide ho jati hai, scroll rukne ke ~380ms baad wapas aa jati hai. Page ke sab se upar bar hamesha dikhti hai.
+- Bar ka background sirf hostel detail page par halka transparent hai (rgba safed 0.55 + blur, dark mode mein gehra transparent) taake peeche wali cheez nazar aaye; icon aur naam waisay hi hain. Home page par bar aam (solid) rehti hai.
+- QC: asal headless Chromium, mobile 390×844, Aresh detail — scroll 700 par Washroom dabane ke baad scroll 700 hi raha, count 3/3 Washroom; scroll ke dauran bar hidden, rukne par wapas; detail par bar background rgba(255,255,255,0.55); console/page errors 0. Screenshot: `test-screenshots/66-gallery-nav-fix.png`.

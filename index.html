@@ -175,12 +175,15 @@
   .rp.bed:after{content:"";position:absolute;right:0;top:0;width:68px;height:42px;border-radius:0 12px 12px 0;background:linear-gradient(135deg,#0b7a68,#075e54)}
   .rp.desk{width:64px;height:34px;right:16px;bottom:20px;background:linear-gradient(180deg,#b97d16,#7c4c15);border-radius:8px;transform:translateZ(18px) rotateX(14deg);box-shadow:0 16px 20px rgba(0,0,0,.3)}
   .rp.lamp{width:18px;height:18px;right:38px;bottom:58px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 28px 12px rgba(255,220,120,.75);transform:translateZ(22px)}
-  .galleryphoto{display:block;width:100%;max-height:520px;object-fit:cover;border-radius:18px;margin-bottom:12px}
+  .galleryphoto{display:block;width:100%;height:min(520px,135vw);object-fit:cover;border-radius:18px;margin-bottom:12px}
   .gallerymeta{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12.5px;font-weight:750;line-height:1.45}
   .gallerymeta .pill{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;white-space:nowrap}
   .contactbar{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px;box-shadow:var(--shadow)}
   .contactbar .actions{margin:0}
-  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(448px,calc(100% - 24px));display:flex;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:7px;box-shadow:0 18px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.55);z-index:50}
+  nav{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(448px,calc(100% - 24px));display:flex;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:7px;box-shadow:0 18px 38px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.55);z-index:50;transition:transform .32s ease,opacity .32s ease}
+  nav.detailnav{background:rgba(255,255,255,.55);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-color:rgba(255,255,255,.55)}
+  body.dark nav.detailnav{background:rgba(18,28,26,.55);border-color:rgba(255,255,255,.18)}
+  nav.hidebar{transform:translate(-50%,140%);opacity:0;pointer-events:none}
   nav button{flex:1;padding:11px 3px;font-size:12.5px;font-weight:850;background:transparent;border:none;border-radius:17px;cursor:pointer;color:var(--muted);transition:all .18s}
   nav button span{display:block;font-size:19px;line-height:1.1;margin-bottom:2px}
   nav button.sel{color:#fff;background:linear-gradient(145deg,var(--teal2),var(--teal));box-shadow:0 6px 0 #043f38,0 12px 20px rgba(7,94,84,.32),inset 0 1px 0 rgba(255,255,255,.5);transform:translateY(-3px)}
@@ -3668,9 +3671,19 @@ function go(scr){
   });
   var reg=document.getElementById("nav-register");
   if(reg) reg.classList.remove("sel");
+  var _nav=document.querySelector("nav"); if(_nav) _nav.classList.toggle("detailnav", scr==="detail");
   if(scr==="list") renderList();
   window.scrollTo(0,0);
 }
+// Scroll karte waqt neeche wali bar chhup jaye, rukne par wapas aaye
+var _navTimer=null;
+window.addEventListener("scroll",function(){
+  var nav=document.querySelector("nav"); if(!nav) return;
+  if(window.scrollY<40){ nav.classList.remove("hidebar"); return; }
+  nav.classList.add("hidebar");
+  clearTimeout(_navTimer);
+  _navTimer=setTimeout(function(){ nav.classList.remove("hidebar"); },380);
+},{passive:true});
 
 function personalText(){
   var girl = state.gender==="girl";
@@ -4279,7 +4292,7 @@ function galleryHtml(h){
     ? '<img class="galleryphoto" src="'+h.photos[idx]+'" alt="'+h.name+' — '+labels[idx]+'">'
     : '<div class="roomscene" id="roomScene" aria-label="3D kamra preview"><div class="room3d" id="room3d"><div class="rp rear"></div><div class="rp left"></div><div class="rp right"></div><div class="rp floor"></div><div class="rp window"></div><div class="rp poster"></div><div class="rp bed"></div><div class="rp desk"></div><div class="rp lamp"></div></div></div>';
   var meta=hasPhotos ? '📷 Asal tasveer — '+labels[idx] : '🧊 3D kamra — ungli se ghuma kar dekho<br>Ye namuna manzar hai, asal tasveer malik dega.';
-  return '<h2 class="galleryhead">📷 Tasveerein — '+h.name+'</h2>' +
+  return '<div id="galleryBox"><h2 class="galleryhead">📷 Tasveerein — '+h.name+'</h2>' +
     '<div class="roomwrap">'+main+
     '<div class="gallerymeta"><span>'+meta+'</span><span class="pill" id="galleryCount">'+(idx+1)+'/'+labels.length+' · '+labels[idx]+'</span></div></div>' +
     '<div class="gallerythumbs">' + labels.map(function(lb,i){
@@ -4288,16 +4301,26 @@ function galleryHtml(h){
     '<div class="actions"><button class="call" onclick="moveGallery('+h.id+',-1)">← Pehli</button>' +
     '<button class="wa" onclick="moveGallery('+h.id+',1)">Agli →</button></div>' +
     (hasPhotos ? '<div class="note"><b>📷 Asal tasveerein:</b> kamra, wardrobe aur washroom ki tasveerein app ke andar hi hain — student ko bahar jaane ki zaroorat nahi.</div>' : '<div class="note"><b>📷 Asal tasveerein yahin lagen gi:</b> jab malik apni listing mein kamray, washroom aur kitchen ki tasveerein dega, wo isi gallery mein app ke andar hi nazar aayengi — student ko bahar jaane ki zaroorat nahi paregi.</div>') +
-    '<p class="hint" style="margin-top:6px">Tasveerein app ke andar hi dekho, bahar jaane ki zaroorat nahi.</p>';
+    '<p class="hint" style="margin-top:6px">Tasveerein app ke andar hi dekho, bahar jaane ki zaroorat nahi.</p></div>';
+}
+function updateGallery(id){
+  var h=HOSTELS.filter(function(x){return x.id===id;})[0];
+  var box=document.getElementById("galleryBox");
+  if(!h||!box){ showDetail(id); return; }
+  var y=window.scrollY;
+  box.outerHTML=galleryHtml(h);
+  attachDrag("roomScene","room3d",-24,-13);
+  window.scrollTo(0,y);
+  requestAnimationFrame(function(){ window.scrollTo(0,y); });
 }
 function moveGallery(id,dir){
   var hh=HOSTELS.filter(function(x){return x.id===id;})[0]; var n=(hh&&hh.photoSlots)?hh.photoSlots.length:4;
   galleryIdx[id]=(((galleryIdx[id]||0)+dir)%n+n)%n;
-  showDetail(id);
+  updateGallery(id);
 }
 function setGallery(id,idx){
   galleryIdx[id]=idx;
-  showDetail(id);
+  updateGallery(id);
 }
 function verifyGmailDemo(){
   demoUser.gmailVerified=true;
