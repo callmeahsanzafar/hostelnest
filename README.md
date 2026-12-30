@@ -347,3 +347,13 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Owner form: Hostel ya Private Apartment type, naam, kamray, area/address, number, rent, tasveerein upload preview, facilities/security tick, Google Maps naam/link. Listing is phone par save (demo), reload par bhi rehti hai.
 - Hostels / Private Apartments tabs home aur list dono par. Apartment khaali ho to saaf note: pehla apartment owner add kare, koi jhooti listing nahi.
 - 4 asal ad wali apartment listings: Rooms & Apartments (Civil Hospital Road, boys), Private Room (Rafi Qamar Road, students, Rs 15,000 ad mein), Upper Portion Muslim Town near One Unit Chowk (female students/family, Rs 16,999 ad mein), Upper Portion Model Town B near Fateh Chowk (students/jobians, Rs 17,000 ad mein). Badge: ad se maloomat, malik se tasdeeq baqi. Number screen par nazar nahi aata, sirf Call/WhatsApp. Tasveerein placeholder, malik apni dega.
+
+## Unneeswa batch — kul 83 asal hostel (46 girls, 37 boys) (30 Dec 2026)
+
+- Hourly check mein 4 naye hostel add hue, duplicate check pehle kiya gaya — naam/number pehle se app mein nahi thay. Sirf wohi add hue jinka naam, ilaqa aur phone cross-check ho gaya; number na milne / band lagne walay (maslan Elite Hostel possibly closed, Munawar/Atta Elahi phone nahi mila) nahi dalay.
+- **Guardian Girls Hostel** (id 84, girls) — Baghdad Road, Yasrab Town, Bahawalpur — 0300 9687877.
+- **Working Women Hostel Bahawalpur** (id 85, girls/jobians) — Library Chowk, Near Boby Plaza, Sanatzar, Bahawalpur — 062 9250148.
+- **Ayan Boys Hostel** (id 86, boys) — Madni Town, Bahawalpur — 0304 8882050.
+- **Zahoor Palace Hostel** (id 87, boys) — Gulshan Colony, Bahawalpur — 0304 2828477. (Pehle gender wazeh na honay par roka gaya tha; ab boys-only listing se wazeh ho gaya.)
+- Usool wohi: sirf naam/area/number; rent/facilities/security/seats/menu/rules "Malik se confirm karo"; badge "Google par mojood — malik se tasdeeq baqi"; rating khaali; tasveer placeholder. Source tafseel `data/places-batch12.json` mein hai.
+- Gin-ti har jagah update: kul 83, girls 46, boys 37 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma). Private Apartments 4 hi hain.
