@@ -357,3 +357,14 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - **Zahoor Palace Hostel** (id 87, boys) — Gulshan Colony, Bahawalpur — 0304 2828477. (Pehle gender wazeh na honay par roka gaya tha; ab boys-only listing se wazeh ho gaya.)
 - Usool wohi: sirf naam/area/number; rent/facilities/security/seats/menu/rules "Malik se confirm karo"; badge "Google par mojood — malik se tasdeeq baqi"; rating khaali; tasveer placeholder. Source tafseel `data/places-batch12.json` mein hai.
 - Gin-ti har jagah update: kul 83, girls 46, boys 37 (home stats, upar wala note, meta/SEO tafseel, Urdu/English tarjuma). Private Apartments 4 hi hain.
+
+## Decent Girls Hostel — malik data update (30 Dec 2026)
+
+- Malik se rabta ho gaya, badge: "Malik se rabta ho gaya — facilities confirm" (`ownerContacted: true`). Ye Verified badge nahi hai.
+- Rent malik ne confirm kiya: **Rs 15,000 / mahina 2 time mess ke saath**, **without mess Rs 6,500 / mahina** (`rent: 15000`, `rentNote` detail aur card par dikhta hai). Advance abhi confirm nahi — "Advance: Malik se confirm karo".
+- Mess: 2 time (`menu` mein likha hai, facilities mein Apna Mess chip).
+- Facilities confirm: WiFi, Apna Mess, Laundry, Attached Bath (fac chips) + Fridge, Heater, Kitchen, Microwave Oven, Washing Machine, Iron, Iron Table (`extraFac` chips, `facHtml` mein generic support). Baqi facilities "Malik se confirm karo" hi hain.
+- 5 asal tasveerein gallery mein (Bistar, Wardrobe, Kamra, Kamra 2, Kamra 3): compress karke (640px, quality 65, kul ~170 KB) base64 data URI embed, Aresh ki tarah text push se live hongi. Asal compressed files `photos/decent-*.jpg` mein mehfooz hain.
+- Gallery note ki wording aam kar di: "hostel ki asal tasveerein app ke andar hi hain" (pehle kamra/wardrobe/washroom likha tha jo har hostel par durust nahi tha).
+- Rating khaali, number screen par nazar nahi aata, sirf Call/WhatsApp.
+- QC: asal headless Chromium, mobile 390×844, Decent detail khola — gallery 1/5 Bistar, 5 photo button, badge, Rs 15,000 + without mess Rs 6,500, saari facilities chips, mess 2 time, number chhupa; console/page errors 0. Screenshot: `test-screenshots/74-decent-detail.png`.
