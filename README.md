@@ -368,3 +368,13 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Gallery note ki wording aam kar di: "hostel ki asal tasveerein app ke andar hi hain" (pehle kamra/wardrobe/washroom likha tha jo har hostel par durust nahi tha).
 - Rating khaali, number screen par nazar nahi aata, sirf Call/WhatsApp.
 - QC: asal headless Chromium, mobile 390×844, Decent detail khola — gallery 1/5 Bistar, 5 photo button, badge, Rs 15,000 + without mess Rs 6,500, saari facilities chips, mess 2 time, number chhupa; console/page errors 0. Screenshot: `test-screenshots/74-decent-detail.png`.
+
+## Bint-e-Hawa Girls Hostel — malik se mila (31 Dec 2026)
+
+- Duplicate check pehle: naam/number pehle se app mein nahi thay (Bint ul Nisa Girls Hostel alag hai).
+- **Bint-e-Hawa Girls Hostel** (id 95, girls) — Gali Number 2, Satellite Town, Bahawalpur — rabta: Tyyba — 0300 2601195.
+- Badge: "Maloomat malik se mili — tasdeeq baqi" (source `owner`; English/Urdu tarjuma bhi jod diya). Ye Verified badge nahi hai.
+- Rent/advance, facilities, security, rooms/seats/menu/rules: "Malik se confirm karo". Rating khaali, tasveer placeholder, number screen par nazar nahi aata, sirf Call/WhatsApp.
+- Gin-ti update: kul **91 hostel (47 girls, 44 boys)**, private apartments 4 hi hain (home stats, upar wala note, meta/SEO, Urdu/English tarjuma; stats mein purana 83 bhi theek kar diya).
+- QC: asal headless Chromium, mobile 390×844 — "Bint-e-Hawa" search par list mein mila, row click par detail khula (badge, Gali Number 2 Satellite Town, rabta Tyyba, rent/facilities/security confirm wali baatein, number screen par nahi, Call/WhatsApp href theek); console/page errors 0. Screenshot: `test-screenshots/75-bint-e-hawa-detail.png`.
+- GitHub upload nahi kiya — push parent karega.
