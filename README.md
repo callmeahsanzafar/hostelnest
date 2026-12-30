@@ -389,3 +389,14 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - English + Urdu dono: Urdu mein "اپارٹمنٹ کا نام"، "مکان نمبر / اپارٹمنٹ نمبر"، "اپارٹمنٹ میں کمرے کتنے ہیں؟"، "اپارٹمنٹ کی تصویریں" aur type button "پرائیویٹ اپارٹمنٹ" / "ہاسٹل". Pehla sawal bhi aam kar diya: "Are you a student or an owner?" / "آپ طالب علم ہیں یا مالک؟" taake apartment owner bhi shamil ho.
 - QC: asal headless Chromium, mobile 390×844, localhost par — hostel form (unit field chhupa), apartment form (unit field + apartment labels), khaali/bina unit submit par apartment error, apartment bhar kar save (kind apartment, houseNumber + address theek), wapas hostel form aur hostel save, Urdu apartment form RTL; console/page errors 0. Screenshots: `test-screenshots/77-owner-hostel-form.png`, `78-owner-apartment-form.png`, `79-owner-apartment-urdu.png`.
 - GitHub upload nahi kiya — push parent karega.
+
+## New Arish Hostel — malik se mila (31 Dec 2026)
+
+- Duplicate check pehle: "New Arish Hostel" naam aur exact pin 29.401026,71.696926 pehle se app mein nahi thay. Maujooda Aresh Girls Hostel alag listing hai.
+- **New Arish Hostel** (id 96, girls) — Street 1, Faisal Colony Sharqi, Bahawalpur. Directions destination exact pin `29.401026,71.696926` hai.
+- Rabta number maujooda Aresh listing wala hi istemal kiya gaya hai; rabta/contact naam nahi likha. Number screen par nazar nahi aata, sirf Call/WhatsApp button mein hai.
+- Badge: "Maloomat malik se mili — tasdeeq baqi" (source `owner`). Ye Verified badge nahi hai.
+- Rent/advance, facilities, security, rooms/seats/menu/rules: "Malik se confirm karo". Purani Aresh facilities copy nahi ki gayin. Rating khaali, tasveer placeholder.
+- Gin-ti update: kul **92 hostel (48 girls, 44 boys)**, private apartments 4 hi hain (home stats, upar wala note, meta/SEO aur English/Urdu tarjuma).
+- QC: asal headless Chromium, mobile 390×844, localhost par — "New Arish" search par list mein mila, row click par detail khula (badge, Street 1 Faisal Colony Sharqi, rent/facilities/security confirm wali baatein, rabta naam nahi, number screen par nahi, Call/WhatsApp href theek, rating khaali); manual start "Satellite Town" se Directions iframe ka `daddr=29.401026,71.696926` confirm; console/page errors 0. Screenshot: `test-screenshots/80-new-arish-detail.png`.
+- GitHub upload nahi kiya — push parent karega.
