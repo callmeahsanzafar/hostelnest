@@ -435,3 +435,21 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - **5 hostelon par Google par tasveer nahi mili, is liye kuch nahi laga:** Bint ul Nisa Girls Hostel (id 5), Jinnah Girls Hostel (id 8), Premium Girls Hostel (id 10), Welcome Girls Hostel (id 12), Ajwa Boys Hostel (id 13). In par placeholder hi hai, ghalat/dusri tasveer nahi lagayi.
 - QC: asal headless Chromium, mobile 390×844 — saatoon hostelon ki gallery kholi, har tasveer load hui (natural size check), 2 tasveer walon par Next se dusri tasveer bhi load hui, har gallery ke neeche Google note nazar aaya, gin-ti 97 (48 girls, 49 boys) + 4 apartments confirm, console errors 0. Screenshots: `test-screenshots/82-al-ghazi-google-photo.png`, `83-ayesha-google-photo.png`, `84-gulshan-e-amna-google-photo.png`.
 - GitHub upload nahi kiya — push parent karega.
+
+## Google tasveerein — dusra batch lag gaya (1 Jan 2027)
+
+- Google Maps location ke screenshots (browser snapshots) ko tartib se match confirm karke tasveerein crop ki gayin (Maps UI, side panel, buttons aur kaale kinare kaat kar), har hostel ki zyada se zyada 2 behtareen tasveerein (front pehle, phir kamra/corridor), max width 640, quality ~65 compress karke `photos/` mein save + `index.html` mein base64 embed + `photoSource: "google"` + `photoSlots` labels. Gallery ke neeche Google note khud aata hai. App logic change nahi hui, gin-ti 97 hostel (48 girls, 49 boys) + 4 private apartments waisi hi hai.
+- **10 hostelon par kul 18 tasveerein lagin:**
+  1. Al hadi boys hostel (id 14, Gulberg Colony) — 2 (Kamra, Corridor). Files: `photos/al-hadi-kamra.jpg`, `photos/al-hadi-corridor.jpg`.
+  2. Al-Hafiz Boys Hostel (id 15, Darbar Road) — 2 (Kamra, Corridor). Files: `photos/al-hafiz-kamra.jpg`, `photos/al-hafiz-corridor.jpg`.
+  3. Arbi Boys Hostel (id 16, Bus Stand) — 1 (Kamra). File: `photos/arbi-kamra.jpg`.
+  4. Bilal Manzil Boys Hostel (id 17, Goheer Town) — 2 (Front, Corridor). Files: `photos/bilal-manzil-front.jpg`, `photos/bilal-manzil-corridor.jpg`.
+  5. Minhas plaza Boys Hostel (id 19) — 2 (Front, Corridor). Files: `photos/minhas-plaza-front.jpg`, `photos/minhas-plaza-corridor.jpg`.
+  6. Park View Boys Hostel (id 20) — 2 (Kamra, Kamra 2). Files: `photos/park-view-kamra.jpg`, `photos/park-view-kamra2.jpg`.
+  7. Hanif Boys Hostel Branch 3 (id 22) — 2 (Front, Corridor). Files: `photos/hanif-branch3-front.jpg`, `photos/hanif-branch3-corridor.jpg`.
+  8. Umar Hall (id 23, IUB) — 2 (Front, Courtyard). Files: `photos/umar-hall-front.jpg`, `photos/umar-hall-courtyard.jpg`.
+  9. Ideal Girls Hostel (id 24) — 2 (Front, Kamra). Front wali tasveer saaf ek hi safed building ki thi, is liye laga di. Files: `photos/ideal-front.jpg`, `photos/ideal-kamra.jpg`.
+  10. Zainab Hall (id 25, IUB) — 1 (Front). File: `photos/zainab-hall-front.jpg`.
+- **2 hostelon par usable Google tasveer nahi mili, kuch nahi laga:** Jameel Hostel for Boys (id 18, ek tasveer masjid/gali ki thi, shak wali) aur University Girls Hostel (id 21, University Road, poster/event wali tasveerein). Dono `~/workspace/proactivity/hostelnest-no-photo-list.md` mein jod diye gaye hain taake malikon ko WhatsApp par tasveerein mangne ka message bheja ja sake.
+- QC: asal headless Chromium, mobile 390×844 — dason hostelon ki gallery kholi, har tasveer load hui (natural size check), Next se dusri tasveer bhi load hui, har gallery ke neeche Google note nazar aaya, gin-ti 97 (48 girls, 49 boys) + 4 apartments confirm, console errors 0. Screenshots: `test-screenshots/85-bilal-manzil-google-photo.png`, `86-ideal-google-photo.png`.
+- GitHub upload nahi kiya — push parent karega.
