@@ -485,3 +485,16 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - **5 hostelon par usable Google tasveer nahi mili, kuch nahi laga:** Hamza Boys Hostel (id 42, Google par "Permanently closed" bhi likha hai — listing change nahi ki gayi, sirf note kiya gaya hai), Awan Boys Hostel (id 43), Khan Executive Boys Hostel (id 46, sirf poster), Rehmat Boys Hostel (id 47, sirf logon ki video), Amber Boys Hostel (id 49). Paanchon `~/workspace/proactivity/hostelnest-no-photo-list.md` mein jod diye gaye hain taake malikon ko WhatsApp par tasveerein mangne ka message bheja ja sake.
 - QC: asal headless Chromium, mobile 390×844 — saatoon hostelon ki gallery kholi, har tasveer load hui (natural size check), dusri tasveer bhi load hui, har gallery ke neeche Google note nazar aaya, gin-ti 97 hostel + 4 apartments confirm, console errors 0. Screenshots: `test-screenshots/89-eman-google-photo.png`, `90-divine-google-photo.png`.
 - GitHub upload nahi kiya — push parent karega.
+
+## Google tasveerein — paanchwan batch lag gaya (1 Jan 2027)
+
+- Google Maps location ke screenshots (browser snapshots) ko time order/contact sheet se match confirm karke tasveerein crop ki gayin (Maps UI, side panel, buttons aur kaale kinare kaat kar), har hostel ki zyada se zyada 2 behtareen tasveerein (front pehle, phir kamra/corridor), max 640px, quality ~65 compress karke `photos/` mein save + `index.html` mein base64 embed + `photoSource: "google"` + `photoSlots` labels. Gallery ke neeche Google note khud aata hai. App logic change nahi hui, gin-ti 97 hostel (48 girls, 49 boys) + 4 private apartments waisi hi hai.
+- **5 hostelon par kul 10 tasveerein lagin:**
+  1. Girls Hostel QAMC (id 53) — 2 (Front, Corridor). Files: `photos/qamc-front.jpg`, `photos/qamc-corridor.jpg`.
+  2. Star Boys Hostel 2 (id 54) — 2 (Kamra, Kamra 2). Files: `photos/star-boys-2-kamra.jpg`, `photos/star-boys-2-kamra2.jpg`.
+  3. City Executive Hostel (id 56) — 2 (Kamra, Kamra 2). Files: `photos/city-executive-kamra.jpg`, `photos/city-executive-kamra2.jpg`. Shakhs wali selfie tasveerein nahi lagayin.
+  4. Rashid Minhas Boys Hostel GCT BWP (id 59) — 2 (Front, Garden). Files: `photos/rashid-minhas-front.jpg`, `photos/rashid-minhas-garden.jpg`.
+  5. Hanif Boys Hostel (id 60) — 2 (Corridor, Corridor 2). Files: `photos/hanif-corridor.jpg`, `photos/hanif-corridor2.jpg`.
+- **7 hostelon par usable Google tasveer nahi mili, kuch nahi laga:** Almuhafiz Girls Hostel (id 50), Rehman Girls Hostel (id 51), Jada e Rehman Girls Hostel (id 52), Star 1 Boys Hostel (id 55), Sohail Boys Hostel (id 57), Ravish Boys Hostel (id 58, Google par ilaqa match nahi hua), Hasilpur Boys Hostel (id 61, sirf ghair mutaliqa video). Saatoon `~/workspace/proactivity/hostelnest-no-photo-list.md` mein jod diye gaye hain taake malikon ko WhatsApp par tasveerein mangne ka message bheja ja sake.
+- QC: asal headless Chromium, mobile 390×844 — paanchon hostelon ki gallery kholi, har tasveer load hui (natural size check), Next se dusri tasveer bhi load hui, har gallery ke neeche Google note nazar aaya, gin-ti 97 hostel + 4 apartments confirm, console errors 0. Screenshots: `test-screenshots/91-qamc-google-photo.png`, `92-city-executive-google-photo.png`.
+- GitHub upload nahi kiya — push parent karega.
