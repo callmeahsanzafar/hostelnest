@@ -374,6 +374,39 @@
 .rolecard label{font-weight:700}
 .rolephotos{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rolephotos img{width:82px;height:82px;object-fit:cover;border-radius:12px}
 .roleerr{color:#b00020;font-weight:700;min-height:20px}
+
+/* HostelNest competitor-inspired tools (2 Jan 2027) */
+.hn-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.hn-toolbtn{min-height:56px;border-radius:16px;border:2px solid var(--line,#d8e2dc);background:var(--card,#fff);color:inherit;font-weight:850;font-size:15px;padding:10px;cursor:pointer;text-align:start}
+.hn-toolbtn:active{transform:scale(.98)}
+.hn-card{border:1px solid var(--line,#d8e2dc);background:var(--card,#fff);border-radius:18px;padding:16px;margin:14px 0;box-shadow:var(--soft,0 4px 18px rgba(0,0,0,.06))}
+.hn-card h3{margin:0 0 8px;font-size:19px}
+.hn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.hn-btn{min-height:48px;border-radius:13px;border:2px solid var(--primary,#075e54);background:var(--primary,#075e54);color:#fff;font-weight:850;padding:9px 14px;cursor:pointer;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.hn-btn.ghost{background:transparent;color:var(--primary,#075e54)}
+.hn-btn.small{min-height:44px;padding:7px 11px;font-size:14px}
+.hn-btn.sel{background:#f2c14e;border-color:#d99a26;color:#17352f}
+.hn-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px;width:100%}
+.hn-actions .hn-btn{flex:1}
+.hn-chip{min-height:44px;border-radius:999px;border:1.5px solid var(--line,#cfdcd4);background:var(--card,#fff);color:inherit;font-weight:750;padding:8px 12px;cursor:pointer}
+.hn-chip.sel{background:var(--primary,#075e54);color:#fff;border-color:var(--primary,#075e54)}
+.hn-input,.hn-select{width:100%;box-sizing:border-box;min-height:50px;border-radius:12px;border:1.5px solid var(--line,#bbb);padding:11px;font-size:16px;background:var(--card,#fff);color:inherit;margin:5px 0 11px}
+.hn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hn-check{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line,#e3eae5);font-size:15.5px;line-height:1.45}
+.hn-check input{width:24px;height:24px;flex:0 0 auto}
+.hn-tablewrap{overflow-x:auto}
+.hn-table{border-collapse:collapse;min-width:560px;width:100%;font-size:14.5px}
+.hn-table th,.hn-table td{border:1px solid var(--line,#d8e2dc);padding:10px;text-align:start;vertical-align:top}
+.hn-table th{background:rgba(7,94,84,.08)}
+.hn-mini{font-size:13.5px;opacity:.82;line-height:1.55}
+.hn-total{font-size:24px;font-weight:950;margin:8px 0}
+.hn-toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:999;background:#17352f;color:#fff;padding:12px 16px;border-radius:999px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.3);display:none;max-width:92vw;text-align:center}
+.hn-recent{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px}
+.hn-recent .hn-chip{white-space:nowrap}
+.hn-emergency{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.hn-emergency a{min-height:54px;border-radius:14px;background:#b42318;color:#fff;text-decoration:none;font-weight:900;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+@media(max-width:430px){.hn-grid{grid-template-columns:1fr}.hn-tools{grid-template-columns:1fr 1fr}}
+
 </style>
 </head>
 <body>
@@ -476,6 +509,7 @@
       <div class="note">👀 <b>Pehle app dekho, register baad mein.</b> Neeche saare hostelon ki list hai — naam aur location ke saath. Kisi hostel par click karke us ki tafseel aur rasta dekho, baghair register kiye. Jab malik se Call/WhatsApp par rabta karna ho ya rating deni ho, tab register karo.</div>
       <button class="bigbtn" id="registerBtn" onclick="goRegister()">✍️ Register / Login Karo</button>
       <button class="bigbtn ghost" id="tutorialBtn" onclick="startTutorial(true)">🎓 Tutorial dobara dekho</button>
+      <div id="hnHomeTools"></div>
       <h2 style="margin-top:22px" id="homeListHead">🏢 Saare Hostel — List</h2>
       <p class="hint" id="homeListHint">Number ke saath har hostel ka naam aur location. Click karo, tafseel khul jayegi.</p>
       <div class="genderswitch" role="group" aria-label="Hostels / Private Apartments">
@@ -589,7 +623,30 @@
           <button id="view-list" class="sel" onclick="setView('list')">☰ List</button>
         </div>
       </div>
+      <div class="hn-card" style="margin:10px 0">
+        <label id="hnSortLabel" for="hnSort">Sort:</label>
+        <select class="hn-select" id="hnSort" onchange="hnSetSort(this.value)">
+          <option value="recommended">Recommended</option><option value="name">Name A–Z</option>
+          <option value="area">Area</option><option value="photo">Photos first</option>
+          <option value="rent">Rent low first (known)</option><option value="fav">Favourites first</option>
+        </select>
+        <div class="hn-row">
+          <button type="button" class="hn-chip" id="hnPhotoBtn" onclick="hnTogglePhotoOnly(this)">📷 With photos</button>
+          <button type="button" class="hn-chip" id="hnFavBtn" onclick="hnToggleFavOnly(this)">❤️ Favourites</button>
+          <button type="button" class="hn-chip" id="hnSaveSearchBtn" onclick="hnSaveSearch()">💾 Save this search</button>
+          <button type="button" class="hn-chip" id="hnToolsBtn" onclick="hnOpenTools()">🧰 My tools</button>
+        </div>
+        <div id="hnSavedBar"></div><div id="hnAreas"></div><div id="hnCompareBar"></div>
+      </div>
       <div id="cards"></div>
+    </section>
+
+    <!-- TOOLS -->
+    <section id="scr-tools" class="screen">
+      <button class="back" onclick="go('profile')">← Home</button>
+      <h2 id="hnToolsTitle">🧰 My HostelNest tools</h2>
+      <p class="hint">Favourites, compare, saved searches, budget, checklist — sab is phone par save hota hai, offline bhi chalta hai.</p>
+      <div id="hnToolsBody"></div>
     </section>
 
     <!-- DETAIL -->
@@ -5896,6 +5953,387 @@ function runTest(){
   document.getElementById("loc").value = "Railway Campus Bahawalpur";
   showList();
 }
+
+/* ===== HostelNest naye features: competitor-inspired + apne ideas (2 Jan 2027) =====
+   Sab phone par localStorage mein save hota hai, offline chalta hai, number screen par nahi aata. */
+(function(){
+function T(en,ur){ return (typeof LANG!=="undefined"&&LANG==="ur")?ur:en; }
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function byId(id){return HOSTELS.filter(function(h){return h.id===id;})[0];}
+function hasPhoto(h){return !!(h.photos&&h.photos.length);}
+function appLink(){return location.protocol.indexOf("http")===0?location.href.split("#")[0]:"https://callmeahsanzafar.github.io/hostelnest/";}
+function toast(msg){var t=document.getElementById("hnToast");if(!t){t=document.createElement("div");t.id="hnToast";t.className="hn-toast";document.body.appendChild(t);}t.textContent=msg;t.style.display="block";clearTimeout(t._tm);t._tm=setTimeout(function(){t.style.display="none";},2600);}
+window.hnToast=toast;
+
+var favs=load("hn-favs",[]), compare=load("hn-compare",[]), recent=load("hn-recent",[]);
+state.sort=state.sort||"recommended"; state.photoOnly=false; state.favOnly=false;
+
+function rentText(h){return h.rent?("Rs "+h.rent.toLocaleString()+T(" / month"," / ماہ")+(h.rentNote?" ("+h.rentNote+")":"")):T("Confirm with owner","مالک سے کنفرم کرو");}
+function facText(h){
+  if(h.real&&!h.ownerContacted) return T("Confirm with owner","مالک سے کنفرم کرو");
+  var out=[]; for(var k in FAC_LABELS){if(h.fac&&h.fac[k])out.push(FAC_LABELS[k]);}
+  if(h.extraFac)out=out.concat(h.extraFac);
+  return out.length?out.join(", "):T("Confirm with owner","مالک سے کنفرم کرو");
+}
+function kindText(h){return kindOf(h)==="apartment"?T("Private Apartment","پرائیویٹ اپارٹمنٹ"):(h.gender==="girl"?T("Girls Hostel","گرلز ہاسٹل"):h.gender==="boy"?T("Boys Hostel","بوائز ہاسٹل"):T("Hostel","ہاسٹل"));}
+
+/* ---------- Favorites / Compare / Share buttons ---------- */
+window.hnToggleFav=function(id,ev){if(ev){ev.stopPropagation();ev.preventDefault();}
+  var i=favs.indexOf(id); if(i>=0)favs.splice(i,1);else favs.push(id); save("hn-favs",favs);
+  toast(i>=0?T("Removed from favourites","پسندیدہ سے ہٹا دیا"):T("Saved in favourites ❤️","پسندیدہ میں محفوظ ❤️"));
+  renderList(); renderHomeList(); hnRenderTools();};
+window.hnToggleCompare=function(id,ev){if(ev){ev.stopPropagation();ev.preventDefault();}
+  var i=compare.indexOf(id);
+  if(i>=0)compare.splice(i,1);
+  else{ if(compare.length>=3){toast(T("Compare holds 3 hostels. Remove one first.","موازنہ میں 3 ہاسٹل آتے ہیں۔ پہلے ایک ہٹاؤ۔"));return;} compare.push(id); }
+  save("hn-compare",compare); renderList(); renderHomeList(); hnRenderTools();};
+window.hnShare=function(id,ev){if(ev){ev.stopPropagation();ev.preventDefault();}
+  var h=byId(id); if(!h)return;
+  var text=h.name+" — "+(h.address||h.area+", Bahawalpur")+"\n"+T("See it on HostelNest: ","HostelNest پر دیکھو: ")+appLink();
+  if(navigator.share){navigator.share({title:h.name,text:text,url:appLink()}).catch(function(){});}
+  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(T("Link copied — paste it anywhere","لنک کاپی ہو گیا — کہیں بھی بھیجو"));});}
+  else{prompt(T("Copy this:","یہ کاپی کرو:"),text);}};
+function actionBar(h){
+  var fav=favs.indexOf(h.id)>=0, cmp=compare.indexOf(h.id)>=0;
+  return '<div class="hn-actions">'+
+   '<button type="button" class="hn-btn small '+(fav?'sel':'ghost')+'" data-hn="fav" onclick="hnToggleFav('+h.id+',event)">'+(fav?'❤️':'🤍')+' '+T("Favourite","پسندیدہ")+'</button>'+
+   '<button type="button" class="hn-btn small '+(cmp?'sel':'ghost')+'" data-hn="cmp" onclick="hnToggleCompare('+h.id+',event)">⚖️ '+T("Compare","موازنہ")+(cmp?' ✓':'')+'</button>'+
+   '<button type="button" class="hn-btn small ghost" data-hn="share" onclick="hnShare('+h.id+',event)">↗️ '+T("Share","شیئر")+'</button></div>';
+}
+function decorate(container){
+  if(!container)return;
+  container.querySelectorAll(".listrow,.card").forEach(function(el){
+    if(el.querySelector(".hn-actions"))return;
+    var oc=el.getAttribute("onclick")||""; var m=oc.match(/showDetail\((\d+)\)/); if(!m)return;
+    var h=byId(parseInt(m[1],10)); if(!h)return;
+    var d=document.createElement("div"); d.innerHTML=actionBar(h);
+    (el.querySelector(".info")||el.querySelector(".cardbody")||el).appendChild(d.firstChild);
+  });
+}
+
+/* ---------- Sort + photo/favourite filters ---------- */
+var _matches=matchesFilters;
+matchesFilters=function(h){
+  if(state.photoOnly&&!hasPhoto(h))return false;
+  if(state.favOnly&&favs.indexOf(h.id)<0)return false;
+  return _matches(h);
+};
+function sortRows(box){
+  if(state.sort==="recommended")return;
+  var rows=Array.prototype.slice.call(box.children);
+  function hid(el){var m=(el.getAttribute("onclick")||"").match(/showDetail\((\d+)\)/);return m?parseInt(m[1],10):0;}
+  rows.sort(function(a,b){var x=byId(hid(a)),y=byId(hid(b)); if(!x||!y)return 0;
+    if(state.sort==="name")return x.name.localeCompare(y.name);
+    if(state.sort==="area")return (x.area||"").localeCompare(y.area||"")||x.name.localeCompare(y.name);
+    if(state.sort==="photo")return (hasPhoto(y)?1:0)-(hasPhoto(x)?1:0)||x.name.localeCompare(y.name);
+    if(state.sort==="rent")return (x.rent||999999)-(y.rent||999999)||x.name.localeCompare(y.name);
+    if(state.sort==="fav")return (favs.indexOf(y.id)>=0?1:0)-(favs.indexOf(x.id)>=0?1:0)||x.name.localeCompare(y.name);
+    return 0;});
+  rows.forEach(function(r){box.appendChild(r);});
+}
+window.hnSetSort=function(v){state.sort=v;renderList();};
+window.hnTogglePhotoOnly=function(btn){state.photoOnly=!state.photoOnly;btn.classList.toggle("sel",state.photoOnly);renderList();};
+window.hnToggleFavOnly=function(btn){state.favOnly=!state.favOnly;btn.classList.toggle("sel",state.favOnly);renderList();};
+
+/* ---------- Saved searches ---------- */
+window.hnSaveSearch=function(){
+  var saved=load("hn-saved",[]);
+  var label=(state.query||T("All","سب"))+" · "+(state.kind==="apartment"?T("Apartments","اپارٹمنٹ"):state.gender==="girl"?T("Girls","گرلز"):state.gender==="boy"?T("Boys","بوائز"):T("All hostels","سارے ہاسٹل"));
+  saved.unshift({label:label,query:state.query,kind:state.kind,gender:state.gender,maxPrice:state.maxPrice,
+    ac:state.ac,food:state.food,transport:state.transport,wifi:state.wifi,ups:state.ups,bath:state.bath,sec:state.sec,
+    photoOnly:state.photoOnly,sort:state.sort});
+  save("hn-saved",saved.slice(0,12)); toast(T("Search saved on this phone","تلاش اس فون پر محفوظ ہو گئی")); hnRenderTools(); hnRenderSavedBar();};
+window.hnApplySaved=function(i){
+  var s=load("hn-saved",[])[i]; if(!s)return;
+  state.query=s.query||""; state.maxPrice=s.maxPrice||0; state.photoOnly=!!s.photoOnly; state.sort=s.sort||"recommended";
+  ["ac","food","transport","wifi","ups","bath","sec"].forEach(function(k){state[k]=!!s[k];
+    var b=document.getElementById("f-"+k); if(b)b.classList.toggle("sel",state[k]);});
+  var gs=document.getElementById("globalSearch"); if(gs)gs.value=state.query;
+  var sel=document.getElementById("hnSort"); if(sel)sel.value=state.sort;
+  var pb=document.getElementById("hnPhotoBtn"); if(pb)pb.classList.toggle("sel",state.photoOnly);
+  if(s.gender)setGender(s.gender); setKind(s.kind||"hostel"); go("list"); renderList();};
+window.hnDeleteSaved=function(i){var s=load("hn-saved",[]);s.splice(i,1);save("hn-saved",s);hnRenderTools();hnRenderSavedBar();};
+function hnRenderSavedBar(){
+  var box=document.getElementById("hnSavedBar"); if(!box)return;
+  var saved=load("hn-saved",[]);
+  box.innerHTML=saved.length?('<div class="hn-mini" style="margin-top:8px">💾 '+T("Saved searches:","محفوظ تلاشیں:")+'</div><div class="hn-row">'+
+    saved.map(function(s,i){return '<button type="button" class="hn-chip" onclick="hnApplySaved('+i+')">'+esc(s.label)+'</button>';}).join("")+'</div>'):"";
+}
+window.hnRenderSavedBar=hnRenderSavedBar;
+
+/* ---------- Area counts ---------- */
+function hnRenderAreas(){
+  var box=document.getElementById("hnAreas"); if(!box)return;
+  var counts={};
+  HOSTELS.filter(function(h){return kindOf(h)==="hostel";}).forEach(function(h){var a=(h.area||"Bahawalpur").trim();counts[a]=(counts[a]||0)+1;});
+  var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];}).slice(0,10);
+  box.innerHTML='<div class="hn-mini">📍 '+T("Hostels by area — tap an area:","علاقے کے حساب سے ہاسٹل — علاقہ دباؤ:")+'</div><div class="hn-row">'+
+    top.map(function(a){return '<button type="button" class="hn-chip" onclick="hnAreaSearch(\''+esc(a).replace(/'/g,"\\'")+'\')">'+esc(a)+' ('+counts[a]+')</button>';}).join("")+'</div>';
+}
+window.hnAreaSearch=function(a){state.query=a;var gs=document.getElementById("globalSearch");if(gs)gs.value=a;go("list");renderList();};
+
+/* ---------- Compare bar ---------- */
+function hnRenderCompareBar(){
+  var box=document.getElementById("hnCompareBar"); if(!box)return;
+  box.innerHTML=compare.length?('<div class="hn-card" style="margin:10px 0"><b>⚖️ '+T("Compare","موازنہ")+' ('+compare.length+'/3):</b> '+
+    compare.map(function(id){var h=byId(id);return h?esc(h.name):"";}).join(" · ")+
+    '<div class="hn-row"><button type="button" class="hn-btn small" onclick="hnOpenTools(\'hnCompareCard\')">'+T("See comparison","موازنہ دیکھو")+'</button>'+
+    '<button type="button" class="hn-btn small ghost" onclick="hnClearCompare()">'+T("Clear","صاف کرو")+'</button></div></div>'):"";
+}
+window.hnClearCompare=function(){compare=[];save("hn-compare",compare);renderList();renderHomeList();hnRenderTools();};
+
+/* ---------- Tools screen ---------- */
+window.hnOpenTools=function(anchor){go("tools");hnRenderTools();
+  if(anchor)setTimeout(function(){var e=document.getElementById(anchor);if(e)e.scrollIntoView({behavior:"smooth",block:"start"});},80);};
+var _go=go;
+go=function(scr){_go(scr);var t=document.getElementById("scr-tools");if(t)t.classList.toggle("active",scr==="tools");};
+
+function listHtml(ids,emptyMsg){
+  var hs=ids.map(byId).filter(Boolean);
+  if(!hs.length)return '<p class="hn-mini">'+emptyMsg+'</p>';
+  return hs.map(function(h){
+    return '<div class="listrow" onclick="showDetail('+h.id+')"><div class="avatar" style="'+photoStyle(h)+'">'+esc(h.name.trim().charAt(0).toUpperCase())+'</div>'+
+     '<div class="info"><h3>'+esc(h.name)+'</h3><div class="sub">📍 '+esc(h.address||h.area+", Bahawalpur")+'</div>'+
+     '<div class="sub">'+kindText(h)+' · '+(hasPhoto(h)?'📷 '+h.photos.length+' '+T("photos","تصویریں"):T("No photo yet","ابھی تصویر نہیں"))+' · '+esc(rentText(h))+'</div></div><div class="homechev">›</div></div>';
+  }).join("");
+}
+function compareHtml(){
+  var hs=compare.map(byId).filter(Boolean);
+  if(hs.length<2)return '<p class="hn-mini">'+T("Tap ⚖️ Compare on 2–3 hostels and they will appear side by side here. Unknown rent/facilities stay “confirm with owner” — nothing is guessed.","2–3 ہاسٹلوں پر ⚖️ موازنہ دباؤ، وہ یہاں ساتھ ساتھ آ جائیں گے۔ نامعلوم کرایہ/سہولتیں ”مالک سے کنفرم کرو“ ہی رہیں گی — اندازہ نہیں لگایا جاتا۔")+'</p>';
+  function row(label,fn){return '<tr><th>'+label+'</th>'+hs.map(function(h){return '<td>'+fn(h)+'</td>';}).join("")+'</tr>';}
+  return '<div class="hn-tablewrap"><table class="hn-table"><tr><th></th>'+hs.map(function(h){return '<th>'+esc(h.name)+'</th>';}).join("")+'</tr>'+
+   row(T("Type","قسم"),function(h){return kindText(h);})+
+   row(T("Area","علاقہ"),function(h){return esc(h.address||h.area+", Bahawalpur");})+
+   row(T("Photos","تصویریں"),function(h){return hasPhoto(h)?('📷 '+h.photos.length):T("No photo yet","ابھی تصویر نہیں");})+
+   row(T("Rent","کرایہ"),function(h){return esc(rentText(h));})+
+   row(T("Facilities","سہولتیں"),function(h){return esc(facText(h));})+
+   row(T("Security","سیکیورٹی"),function(h){return esc(h.sec&&h.sec.warden&&h.sec.warden!=="Malik se confirm karo"?h.sec.warden:T("Confirm with owner","مالک سے کنفرم کرو"));})+
+   row(T("Rating","ریٹنگ"),function(h){return esc(ratingLine(h));})+
+   row(T("Open","کھولو"),function(h){return '<button type="button" class="hn-btn small" onclick="showDetail('+h.id+')">'+T("Details","تفصیل")+'</button> <button type="button" class="hn-btn small ghost" onclick="hnToggleCompare('+h.id+',event)">✕</button>';})+
+   '</table></div><div class="hn-row"><button type="button" class="hn-btn ghost" onclick="hnParentSummary()">👨‍👩‍👧 '+T("Summary for parents (WhatsApp)","والدین کے لیے خلاصہ (WhatsApp)")+'</button></div>';
+}
+/* Apna idea: walidain ko shortlist ka saaf khulasa WhatsApp par */
+window.hnParentSummary=function(){
+  var ids=compare.length?compare:favs;
+  var hs=ids.map(byId).filter(Boolean);
+  if(!hs.length){toast(T("First save or compare a hostel","پہلے کوئی ہاسٹل محفوظ یا موازنہ میں ڈالو"));return;}
+  var text=T("Assalamualaikum, I found these hostels on HostelNest (Bahawalpur):","السلام علیکم، میں نے HostelNest (بہاولپور) پر یہ ہاسٹل دیکھے ہیں:")+"\n\n"+
+    hs.map(function(h,i){return (i+1)+". "+h.name+" — "+(h.address||h.area)+"\n   "+T("Rent: ","کرایہ: ")+rentText(h)+" · "+(hasPhoto(h)?T("photos in app","ایپ میں تصویریں ہیں"):T("no photo yet","ابھی تصویر نہیں"));}).join("\n")+
+    "\n\n"+T("App link: ","ایپ لنک: ")+appLink();
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+};
+
+/* ---------- Budget calculator ---------- */
+function budgetVal(id){var e=document.getElementById(id);return e?Math.max(0,parseInt(e.value,10)||0):0;}
+window.hnBudgetCalc=function(){
+  var rent=budgetVal("hnB-rent"),food=budgetVal("hnB-food"),trans=budgetVal("hnB-trans"),other=budgetVal("hnB-other");
+  save("hn-budget",{rent:rent,food:food,trans:trans,other:other});
+  var total=rent+food+trans+other;
+  var out=document.getElementById("hnB-total");
+  if(out)out.innerHTML=T("Estimated monthly total: ","ماہانہ اندازاً کل: ")+"Rs "+total.toLocaleString()+
+    '<div class="hn-mini">'+T("This is only your estimate. Confirm rent, mess and transport charges with the owner before paying anything.","یہ صرف آپ کا اندازہ ہے۔ کچھ دینے سے پہلے کرایہ، میس اور ٹرانسپورٹ کے پیسے مالک سے کنفرم کرو۔")+'</div>';
+};
+window.hnBudgetFor=function(id,ev){if(ev)ev.stopPropagation();var h=byId(id);
+  hnOpenTools("hnBudgetCard");
+  setTimeout(function(){var r=document.getElementById("hnB-rent");if(r&&h&&h.rent)r.value=h.rent;hnBudgetCalc();
+    if(h&&!h.rent)toast(T("Rent not confirmed — write the rent the owner tells you","کرایہ کنفرم نہیں — مالک جو بتائے وہ لکھو"));},120);};
+
+/* ---------- Move-in checklist ---------- */
+var CHECK_ITEMS=[
+ ["Visit the hostel yourself in daylight; see the room, washroom and kitchen.","دن کی روشنی میں خود ہاسٹل جا کر کمرہ، واش روم اور کچن دیکھو۔"],
+ ["Confirm rent, advance, mess and transport charges in writing (WhatsApp message).","کرایہ، ایڈوانس، میس اور ٹرانسپورٹ کے پیسے لکھ کر کنفرم کرو (WhatsApp پیغام)۔"],
+ ["Ask gate closing time, visitor rules and warden/guard details.","گیٹ بند ہونے کا وقت، مہمان کے اصول اور وارڈن/گارڈ کی تفصیل پوچھو۔"],
+ ["Check water, electricity backup (UPS/generator/solar) and WiFi yourself.","پانی، بجلی کا بیک اپ (UPS/جنریٹر/سولر) اور WiFi خود چیک کرو۔"],
+ ["Keep CNIC copy, admission slip and photos ready if the owner asks.","شناختی کارڈ کی کاپی، داخلہ سلپ اور تصویریں تیار رکھو اگر مالک مانگے۔"],
+ ["Save emergency numbers: Rescue 1122, Police 15, Edhi 115.","ایمرجنسی نمبر محفوظ کرو: ریسکیو 1122، پولیس 15، ایدھی 115۔"],
+ ["Tell family the hostel name, area and warden number.","گھر والوں کو ہاسٹل کا نام، علاقہ اور وارڈن کا نمبر بتا دو۔"],
+ ["Pay advance only after visiting; take a receipt.","ایڈوانس صرف دیکھنے کے بعد دو؛ رسید ضرور لو۔"],
+ ["Pack bedding, lock, charger, medicines and daily essentials.","بستر، تالا، چارجر، دوائیاں اور روزمرہ کی چیزیں رکھ لو۔"],
+ ["After moving in, rate the hostel honestly in the app.","رہنے کے بعد ایپ میں ایمانداری سے ریٹنگ دو۔"]];
+window.hnCheckToggle=function(i,box){var c=load("hn-check",{});c[i]=box.checked;save("hn-check",c);};
+
+/* ---------- Visit scorecard (apna idea) ---------- */
+var SCORE_ITEMS=[["Room cleanliness","کمرے کی صفائی"],["Washroom","واش روم"],["Security / gate","سیکیورٹی / گیٹ"],["Food / mess","کھانا / میس"],["Study environment","پڑھائی کا ماحول"],["Owner/warden behaviour","مالک/وارڈن کا رویہ"]];
+window.hnScoreSave=function(){
+  var sel=document.getElementById("hnScoreHostel"); if(!sel||!sel.value){toast(T("Choose a hostel first","پہلے ہاسٹل چنو"));return;}
+  var scores=load("hn-scores",{}); var arr=[];
+  SCORE_ITEMS.forEach(function(_,i){var e=document.getElementById("hnScore-"+i);arr.push(e?parseInt(e.value,10)||0:0);});
+  scores[sel.value]=arr; save("hn-scores",scores);
+  var filled=arr.filter(function(x){return x>0;});
+  var avg=filled.length?(filled.reduce(function(a,b){return a+b;},0)/filled.length).toFixed(1):"—";
+  var out=document.getElementById("hnScoreOut");
+  if(out)out.innerHTML="✅ "+T("Visit score saved on this phone: ","وزٹ اسکور اس فون پر محفوظ: ")+"<b>"+avg+" / 5</b>"+
+   '<div class="hn-mini">'+T("This is your own visit note, not the app rating. App rating opens only after you take the hostel and the owner/warden confirms.","یہ آپ کا اپنا وزٹ نوٹ ہے، ایپ ریٹنگ نہیں۔ ایپ ریٹنگ تب کھلتی ہے جب ہاسٹل لے لو اور مالک/وارڈن تصدیق کرے۔")+'</div>';
+};
+
+/* ---------- Priority matcher (apna idea) ---------- */
+window.hnMatch=function(){
+  var wantPhoto=document.getElementById("hnM-photo").checked;
+  var budget=budgetVal("hnM-budget");
+  var area=(document.getElementById("hnM-area").value||"").trim();
+  var pool=HOSTELS.filter(function(h){return kindOf(h)==="hostel"&&(!state.gender||h.gender===state.gender);});
+  var scored=pool.map(function(h){var s=0,why=[];
+    if(hasPhoto(h)){s+=wantPhoto?3:1;why.push(T("photos in app","ایپ میں تصویریں"));}
+    if(h.ownerContacted){s+=2;why.push(T("owner contacted, facilities confirmed","مالک سے رابطہ، سہولتیں کنفرم"));}
+    if(budget&&h.rent&&h.rent<=budget){s+=3;why.push(T("rent within your budget","کرایہ آپ کے بجٹ میں"));}
+    if(area&&searchScore(h,area,queryArea(area))>=0&&searchScore(h,area,queryArea(area))<=1){s+=3;why.push(T("in/near your area","آپ کے علاقے میں/قریب"));}
+    return {h:h,s:s,why:why};}).sort(function(a,b){return b.s-a.s||a.h.name.localeCompare(b.h.name);}).slice(0,5);
+  var out=document.getElementById("hnMatchOut");
+  out.innerHTML='<p class="hn-mini">'+T("Suggestions use only known facts (photos, owner contact, known rent, area). Unknown rent/facilities are never guessed — confirm with the owner.","تجاویز صرف معلوم باتوں پر ہیں (تصویریں، مالک سے رابطہ، معلوم کرایہ، علاقہ)۔ نامعلوم کرایہ/سہولتیں کبھی اندازے سے نہیں — مالک سے کنفرم کرو۔")+'</p>'+
+   scored.map(function(x,i){return '<div class="listrow" onclick="showDetail('+x.h.id+')"><div class="homenum">'+(i+1)+'</div><div class="info"><h3>'+esc(x.h.name)+'</h3><div class="sub">📍 '+esc(x.h.address||x.h.area)+'</div><div class="sub">✅ '+esc(x.why.join(" · ")||T("general match","عمومی میل"))+'</div></div><div class="homechev">›</div></div>';}).join("");
+};
+
+/* ---------- Roommate preference (apna idea, phone-only) ---------- */
+window.hnRoommateShare=function(){
+  var area=document.getElementById("hnR-area").value.trim();
+  var budget=document.getElementById("hnR-budget").value.trim();
+  var style=document.getElementById("hnR-style").value;
+  var mess=document.getElementById("hnR-mess").value;
+  save("hn-roommate",{area:area,budget:budget,style:style,mess:mess});
+  var text=T("Assalamualaikum, I am looking for a roommate in Bahawalpur (via HostelNest).","السلام علیکم، میں بہاولپور میں روم میٹ تلاش کر رہا/رہی ہوں (HostelNest کے ذریعے)۔")+
+   (area?"\n"+T("Area: ","علاقہ: ")+area:"")+(budget?"\n"+T("Budget: Rs ","بجٹ: روپے ")+budget+T(" / month"," / ماہ"):"")+
+   "\n"+T("Routine: ","معمول: ")+style+"\n"+T("Food: ","کھانا: ")+mess+"\n"+appLink();
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+};
+
+function hnRenderTools(){
+  var box=document.getElementById("hnToolsBody"); if(!box)return;
+  var budget=load("hn-budget",{rent:"",food:"",trans:"",other:""});
+  var checks=load("hn-check",{});
+  var room=load("hn-roommate",{area:"",budget:"",style:"",mess:""});
+  var saved=load("hn-saved",[]);
+  var scoreOptions=(favs.concat(compare,recent)).filter(function(v,i,a){return a.indexOf(v)===i;}).map(byId).filter(Boolean);
+  if(!scoreOptions.length)scoreOptions=HOSTELS.filter(function(h){return kindOf(h)==="hostel";}).slice(0,20);
+  box.innerHTML=
+  '<div class="hn-card"><h3>❤️ '+T("My favourites","میرے پسندیدہ")+' ('+favs.length+')</h3>'+listHtml(favs,T("Tap 🤍 Favourite on any hostel and it will stay here on this phone.","کسی ہاسٹل پر 🤍 پسندیدہ دباؤ، وہ اس فون پر یہاں رہے گا۔"))+'</div>'+
+  '<div class="hn-card" id="hnCompareCard"><h3>⚖️ '+T("Compare hostels","ہاسٹلوں کا موازنہ")+'</h3>'+compareHtml()+'</div>'+
+  '<div class="hn-card"><h3>🕘 '+T("Recently viewed","حال ہی میں دیکھے")+'</h3>'+listHtml(recent,T("Hostels you open will appear here.","جو ہاسٹل کھولو گے وہ یہاں آئیں گے۔"))+'</div>'+
+  '<div class="hn-card"><h3>💾 '+T("Saved searches","محفوظ تلاشیں")+'</h3>'+
+    (saved.length?saved.map(function(s,i){return '<div class="hn-row"><button type="button" class="hn-chip" onclick="hnApplySaved('+i+')">'+esc(s.label)+'</button><button type="button" class="hn-btn small ghost" onclick="hnDeleteSaved('+i+')">✕</button></div>';}).join("")
+      :'<p class="hn-mini">'+T("On the Hostels screen, set search/filters and tap “Save this search”.","ہاسٹل اسکرین پر تلاش/فلٹر لگا کر ”یہ تلاش محفوظ کرو“ دباؤ۔")+'</p>')+'</div>'+
+  '<div class="hn-card"><h3>🎯 '+T("Find by my priorities","میری پسند کے حساب سے تلاش")+'</h3>'+
+    '<label>'+T("Your area (optional)","آپ کا علاقہ (اختیاری)")+'</label><input class="hn-input" id="hnM-area" placeholder="Satellite Town / Faisal Colony">'+
+    '<label>'+T("Monthly budget Rs (optional)","ماہانہ بجٹ روپے (اختیاری)")+'</label><input class="hn-input" id="hnM-budget" inputmode="numeric" placeholder="12000">'+
+    '<label class="hn-check"><input type="checkbox" id="hnM-photo" checked> '+T("Photos in the app matter most","ایپ میں تصویریں سب سے اہم ہیں")+'</label>'+
+    '<button type="button" class="hn-btn" onclick="hnMatch()">🎯 '+T("Show suggestions","تجاویز دکھاؤ")+'</button><div id="hnMatchOut"></div></div>'+
+  '<div class="hn-card" id="hnBudgetCard"><h3>🧮 '+T("Monthly budget calculator","ماہانہ بجٹ کیلکولیٹر")+'</h3>'+
+    '<div class="hn-grid"><div><label>'+T("Hostel rent Rs","ہاسٹل کرایہ روپے")+'</label><input class="hn-input" id="hnB-rent" inputmode="numeric" value="'+esc(budget.rent||"")+'"></div>'+
+    '<div><label>'+T("Food / mess Rs","کھانا / میس روپے")+'</label><input class="hn-input" id="hnB-food" inputmode="numeric" value="'+esc(budget.food||"")+'"></div>'+
+    '<div><label>'+T("Transport Rs","ٹرانسپورٹ روپے")+'</label><input class="hn-input" id="hnB-trans" inputmode="numeric" value="'+esc(budget.trans||"")+'"></div>'+
+    '<div><label>'+T("Other Rs","دیگر روپے")+'</label><input class="hn-input" id="hnB-other" inputmode="numeric" value="'+esc(budget.other||"")+'"></div></div>'+
+    '<button type="button" class="hn-btn" onclick="hnBudgetCalc()">🧮 '+T("Calculate","حساب کرو")+'</button><div class="hn-total" id="hnB-total"></div></div>'+
+  '<div class="hn-card"><h3>📝 '+T("Visit scorecard","وزٹ اسکور کارڈ")+'</h3><p class="hn-mini">'+T("After visiting a hostel, score what you saw. Saved only on this phone.","ہاسٹل دیکھنے کے بعد جو دیکھا اس کا اسکور دو۔ صرف اس فون پر محفوظ۔")+'</p>'+
+    '<label>'+T("Hostel","ہاسٹل")+'</label><select class="hn-select" id="hnScoreHostel">'+scoreOptions.map(function(h){return '<option value="'+h.id+'">'+esc(h.name)+'</option>';}).join("")+'</select>'+
+    SCORE_ITEMS.map(function(it,i){return '<label>'+(T(it[0],it[1]))+' (1–5)</label><select class="hn-select" id="hnScore-'+i+'"><option value="0">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>';}).join("")+
+    '<button type="button" class="hn-btn" onclick="hnScoreSave()">📝 '+T("Save visit score","وزٹ اسکور محفوظ کرو")+'</button><div id="hnScoreOut"></div></div>'+
+  '<div class="hn-card"><h3>🎒 '+T("Move-in checklist","رہنے سے پہلے کی فہرست")+'</h3>'+
+    CHECK_ITEMS.map(function(it,i){return '<label class="hn-check"><input type="checkbox" '+(checks[i]?'checked':'')+' onchange="hnCheckToggle('+i+',this)"><span>'+T(it[0],it[1])+'</span></label>';}).join("")+'</div>'+
+  '<div class="hn-card"><h3>👥 '+T("Roommate preference","روم میٹ کی پسند")+'</h3><p class="hn-mini">'+T("Saved only on this phone. Nothing is published — you share it yourself on WhatsApp if you want.","صرف اس فون پر محفوظ۔ کچھ شائع نہیں ہوتا — چاہو تو خود WhatsApp پر شیئر کرو۔")+'</p>'+
+    '<label>'+T("Area","علاقہ")+'</label><input class="hn-input" id="hnR-area" value="'+esc(room.area||"")+'" placeholder="Satellite Town">'+
+    '<label>'+T("Budget Rs / month","بجٹ روپے / ماہ")+'</label><input class="hn-input" id="hnR-budget" inputmode="numeric" value="'+esc(room.budget||"")+'">'+
+    '<label>'+T("Routine","معمول")+'</label><select class="hn-select" id="hnR-style"><option>'+T("Quiet, study-focused","خاموش، پڑھائی والا")+'</option><option>'+T("Early riser","جلدی اٹھنے والا")+'</option><option>'+T("Night owl","رات کو جاگنے والا")+'</option><option>'+T("Flexible","لچکدار")+'</option></select>'+
+    '<label>'+T("Food","کھانا")+'</label><select class="hn-select" id="hnR-mess"><option>'+T("Hostel mess","ہاسٹل میس")+'</option><option>'+T("Self cooking","خود کھانا بنانا")+'</option><option>'+T("Outside / hotel","باہر / ہوٹل")+'</option></select>'+
+    '<button type="button" class="hn-btn" onclick="hnRoommateShare()">💬 '+T("Share on WhatsApp","WhatsApp پر شیئر کرو")+'</button></div>'+
+  '<div class="hn-card"><h3>🚨 '+T("Emergency numbers","ایمرجنسی نمبر")+'</h3><div class="hn-emergency">'+
+    '<a href="tel:1122">🚑 Rescue 1122</a><a href="tel:15">👮 Police 15</a><a href="tel:115">🚑 Edhi 115</a><a href="tel:16">🔥 Fire 16</a></div>'+
+    '<p class="hn-mini">'+T("Save your warden and a family member too. In danger, call first, message later.","وارڈن اور گھر کے کسی فرد کا نمبر بھی محفوظ رکھو۔ خطرے میں پہلے کال کرو، پیغام بعد میں۔")+'</p></div>';
+  if(budget.rent||budget.food||budget.trans||budget.other)hnBudgetCalc();
+}
+window.hnRenderTools=hnRenderTools;
+
+/* ---------- Home tools + recent ---------- */
+function hnRenderHomeTools(){
+  var box=document.getElementById("hnHomeTools"); if(!box)return;
+  box.innerHTML='<div class="hn-tools">'+
+   '<button type="button" class="hn-toolbtn" onclick="hnOpenTools()">❤️ '+T("Favourites","پسندیدہ")+' ('+favs.length+')</button>'+
+   '<button type="button" class="hn-toolbtn" onclick="hnOpenTools(\'hnCompareCard\')">⚖️ '+T("Compare","موازنہ")+' ('+compare.length+'/3)</button>'+
+   '<button type="button" class="hn-toolbtn" onclick="hnOpenTools(\'hnBudgetCard\')">🧮 '+T("Budget calculator","بجٹ کیلکولیٹر")+'</button>'+
+   '<button type="button" class="hn-toolbtn" onclick="hnOpenTools()">🎒 '+T("Move-in checklist","رہنے کی فہرست")+'</button></div>'+
+   (recent.length?('<div class="hn-mini">🕘 '+T("Recently viewed:","حال ہی میں دیکھے:")+'</div><div class="hn-recent">'+
+     recent.map(byId).filter(Boolean).map(function(h){return '<button type="button" class="hn-chip" onclick="showDetail('+h.id+')">'+esc(h.name)+'</button>';}).join("")+'</div>'):"");
+}
+
+/* ---------- Enquiry builder in detail ---------- */
+function enquiryHtml(h){
+  var e164=phoneE164(h);
+  return '<div class="hn-card" id="hnEnquiry"><h3>✉️ '+T("Ready enquiry for the owner","مالک کے لیے تیار پیغام")+'</h3>'+
+   '<p class="hn-mini">'+T("Fill this and WhatsApp opens with a complete message. It clearly says you came from HostelNest. The number stays hidden here.","یہ بھرو، WhatsApp مکمل پیغام کے ساتھ کھلے گا۔ اس میں صاف لکھا ہوگا کہ تم HostelNest سے آئے ہو۔ نمبر یہاں چھپا رہے گا۔")+'</p>'+
+   '<label>'+T("Your name","آپ کا نام")+'</label><input class="hn-input" id="hnE-name" value="'+esc((document.getElementById("name")||{}).value||"")+'">'+
+   '<label>'+T("University / college / job","یونیورسٹی / کالج / نوکری")+'</label><input class="hn-input" id="hnE-uni" placeholder="Islamia University Bahawalpur">'+
+   '<div class="hn-grid"><div><label>'+T("Move-in date","رہنے کی تاریخ")+'</label><input class="hn-input" id="hnE-date" type="date"></div>'+
+   '<div><label>'+T("Room type","کمرے کی قسم")+'</label><select class="hn-select" id="hnE-room"><option>'+T("Shared room","مشترکہ کمرہ")+'</option><option>2 '+T("seater","سیٹر")+'</option><option>3 '+T("seater","سیٹر")+'</option><option>4 '+T("seater","سیٹر")+'</option><option>'+T("Single / private","اکیلا / پرائیویٹ")+'</option></select></div></div>'+
+   '<label class="hn-check"><input type="checkbox" id="hnE-q1" checked><span>'+T("Ask rent + advance","کرایہ + ایڈوانس پوچھو")+'</span></label>'+
+   '<label class="hn-check"><input type="checkbox" id="hnE-q2" checked><span>'+T("Ask vacant seats","خالی سیٹیں پوچھو")+'</span></label>'+
+   '<label class="hn-check"><input type="checkbox" id="hnE-q3" checked><span>'+T("Ask facilities (mess, WiFi, transport)","سہولتیں پوچھو (میس، WiFi، ٹرانسپورٹ)")+'</span></label>'+
+   '<label class="hn-check"><input type="checkbox" id="hnE-q4"><span>'+T("Ask visit time","دیکھنے کا وقت پوچھو")+'</span></label>'+
+   (e164?'<button type="button" class="hn-btn" id="hnEnquiryBtn" onclick="hnSendEnquiry('+h.id+',event)">💬 '+T("Send enquiry on WhatsApp","WhatsApp پر پیغام بھیجو")+'</button>'
+        :'<p class="hn-mini">'+T("This hostel has no number in the app yet.","اس ہاسٹل کا نمبر ابھی ایپ میں نہیں ہے۔")+'</p>')+'</div>';
+}
+window.hnSendEnquiry=function(id,ev){
+  if(!contactGate(ev))return;
+  var h=byId(id),e164=phoneE164(h); if(!h||!e164)return;
+  var name=document.getElementById("hnE-name").value.trim();
+  var uni=document.getElementById("hnE-uni").value.trim();
+  var date=document.getElementById("hnE-date").value;
+  var room=document.getElementById("hnE-room").value;
+  var qs=[];
+  if(document.getElementById("hnE-q1").checked)qs.push(T("monthly rent and advance","ماہانہ کرایہ اور ایڈوانس"));
+  if(document.getElementById("hnE-q2").checked)qs.push(T("vacant seats","خالی سیٹیں"));
+  if(document.getElementById("hnE-q3").checked)qs.push(T("facilities (mess, WiFi, transport, security)","سہولتیں (میس، WiFi، ٹرانسپورٹ، سیکیورٹی)"));
+  if(document.getElementById("hnE-q4").checked)qs.push(T("a suitable visit time","دیکھنے کا مناسب وقت"));
+  var msg=T("Assalamualaikum, I came from the HostelNest app. I am interested in your hostel ","السلام علیکم، میں HostelNest ایپ سے آیا/آئی ہوں۔ مجھے آپ کے ہاسٹل ")+h.name+T(" ("," (")+(h.area||"Bahawalpur")+")."+
+   (name?"\n"+T("My name: ","میرا نام: ")+name:"")+(uni?"\n"+T("University/college/job: ","یونیورسٹی/کالج/نوکری: ")+uni:"")+
+   (date?"\n"+T("Move-in date: ","رہنے کی تاریخ: ")+date:"")+"\n"+T("Room type: ","کمرے کی قسم: ")+room+
+   (qs.length?"\n"+T("Please tell me: ","براہ کرم بتائیں: ")+qs.join(", ")+".":"")+
+   "\n"+T("Thank you.","شکریہ۔");
+  window.open("https://wa.me/"+e164.replace("+","")+"?text="+encodeURIComponent(msg),"_blank");
+};
+
+/* ---------- Wrap existing renders ---------- */
+var _renderList=renderList;
+renderList=function(){_renderList();var box=document.getElementById("cards");sortRows(box);decorate(box);hnRenderCompareBar();hnRenderAreas();hnRenderSavedBar();
+  var sc=document.getElementById("hnSort");if(sc&&sc.value!==state.sort)sc.value=state.sort;};
+var _renderHome=renderHomeList;
+renderHomeList=function(){_renderHome();decorate(document.getElementById("homeList"));hnRenderHomeTools();};
+var _showDetail=showDetail;
+showDetail=function(id){_showDetail(id);
+  recent=[id].concat(recent.filter(function(x){return x!==id;})).slice(0,8);save("hn-recent",recent);
+  var h=byId(id),box=document.getElementById("detail");if(!h||!box)return;
+  var bar=document.createElement("div");bar.innerHTML=actionBar(h)+
+   '<div class="hn-actions"><button type="button" class="hn-btn small ghost" onclick="hnBudgetFor('+h.id+',event)">🧮 '+T("Monthly budget","ماہانہ بجٹ")+'</button>'+
+   '<button type="button" class="hn-btn small ghost" onclick="hnOpenTools()">📝 '+T("Visit scorecard","وزٹ اسکور")+'</button></div>';
+  box.insertBefore(bar,box.firstChild);
+  var enq=document.createElement("div");enq.innerHTML=enquiryHtml(h);
+  var contact=box.querySelector(".contactbar");
+  if(contact&&contact.nextSibling)box.insertBefore(enq.firstChild,contact.nextSibling);else box.appendChild(enq.firstChild);
+  hnRenderHomeTools();};
+var _clear=clearAllFilters;
+clearAllFilters=function(){state.photoOnly=false;state.favOnly=false;state.sort="recommended";
+  var p=document.getElementById("hnPhotoBtn"),f=document.getElementById("hnFavBtn"),s=document.getElementById("hnSort");
+  if(p)p.classList.remove("sel");if(f)f.classList.remove("sel");if(s)s.value="recommended";_clear();};
+var _toggleLang=toggleLang;
+toggleLang=function(){_toggleLang();renderHomeList();renderList();hnRenderTools();
+  var d=document.getElementById("scr-detail");if(d&&d.classList.contains("active")&&recent.length)showDetail(recent[0]);};
+
+/* List controls labels (bilingual, set on init + language change via rerender) */
+function hnLabelControls(){
+  var map={hnSortLabel:[T("Sort:","ترتیب:"),"hnSortLabel"],hnPhotoBtn:[T("📷 With photos","📷 تصویروں والے"),"hnPhotoBtn"],
+    hnFavBtn:[T("❤️ Favourites","❤️ پسندیدہ"),"hnFavBtn"],hnSaveSearchBtn:[T("💾 Save this search","💾 یہ تلاش محفوظ کرو"),"hnSaveSearchBtn"],
+    hnToolsBtn:[T("🧰 My tools","🧰 میرے ٹولز"),"hnToolsBtn"],hnToolsTitle:[T("🧰 My HostelNest tools","🧰 میرے HostelNest ٹولز"),"hnToolsTitle"]};
+  for(var k in map){var e=document.getElementById(map[k][1]);if(e)e.textContent=map[k][0];}
+  var sel=document.getElementById("hnSort");
+  if(sel){var labels={recommended:T("Recommended","تجویز کردہ"),name:T("Name A–Z","نام A–Z"),area:T("Area","علاقہ"),
+    photo:T("Photos first","تصویریں پہلے"),rent:T("Rent low first (known)","کرایہ کم پہلے (معلوم)"),fav:T("Favourites first","پسندیدہ پہلے")};
+    Array.prototype.forEach.call(sel.options,function(o){o.textContent=labels[o.value]||o.textContent;});}
+}
+var _tl2=toggleLang;
+toggleLang=function(){_tl2();hnLabelControls();};
+
+hnLabelControls(); renderHomeList(); renderList(); hnRenderTools();
+})();
+
 </script>
 </body>
 </html>

@@ -525,3 +525,44 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - **5 hostelon par usable Google tasveer nahi mili / shak wali thi, kuch nahi laga:** Ammarah Girls Hostel (id 75, Google par tasveer nahi), Khan Boys Hostel (id 78, do listings ka shak), Guardian Girls Hostel (id 84, listing nahi mili), Working Women Hostel Bahawalpur (id 85), Malik Boys Hostel (id 88, sirf log/poster/khana). Paanchon `~/workspace/proactivity/hostelnest-no-photo-list.md` mein jod diye gaye hain taake malikon ko WhatsApp par tasveerein mangne ka message bheja ja sake.
 - QC: asal headless Chromium, mobile 390×844 — saatoon hostelon ki gallery kholi, har tasveer load hui (natural size check), gallery ke neeche Google note nazar aaya, gin-ti 97 hostel + 4 apartments confirm, console errors 0. Screenshots: `test-screenshots/95-noor-mehal-google-photo.png`, `96-alizai-google-photo.png`.
 - GitHub upload nahi kiya — push parent karega.
+
+## Competitor analysis aur naye features (2 Jan 2027)
+
+Ahsan ki hidayat par Play Store / web ki hostel aur property apps dekhi gayin. Kisi ka design, naam, rang ya content copy nahi kiya — sirf feature ke khayal liye aur HostelNest ke hisaab se behtar karke lagaye.
+
+### Competitor mein kya dekha
+- **Hostelworld:** wish lists (pasandeeda save karke baad mein muqabla), filters (price, facilities, rating, room type), verified reviews, offline bookings, traveller chats/linkups.
+- **Staezy.pk (Pakistan):** verified listings ka daawa, university/budget/facilities/location filters, save favorites, malik se seedha rabta, compare photos/prices/facilities/distance, AI search (English/Roman Urdu), booking aur local payments (JazzCash/Easypaisa).
+- **hostelcloud.app (Bahawalpur):** 75+ listings ka daawa, quick comparison table, verified/real photos/direct contact/no brokerage ke daaway, browse by city/university/type, owner dashboard.
+- **Booking.com:** saved lists (heart), saved searches, price alerts, recently viewed, map view, category reviews.
+- **OYO:** one-tap filters, saved preferences/previous searches, price breakdown, deals/loyalty, pay at hotel.
+- **Zameen:** save favourite listings/searches, previously viewed + search history, share on WhatsApp/social, home loan calculator, price index, smart filters.
+- **OLX Pakistan:** favourites, saved searches with alerts, in-app chat (number chhupa kar), verified seller badges, personalized recommendations.
+
+### Jo lagaya aur un se behtar kya hai
+- **Pasandeeda (favourites):** har list/card/detail par ❤️ ek tap; Favourites filter; home aur tools mein gin-ti. Behtar: baghair account/login ke phone par save, Urdu+English.
+- **Muqabla (compare) 2–3 hostel:** table mein type, ilaqa, tasveerein, kiraya, facilities, security, rating. Behtar: jo maloomat confirm nahi wo "malik se confirm karo" rehti hai, andaza nahi lagaya jata.
+- **Sort:** recommended, naam, ilaqa, tasveerein pehle, kiraya kam pehle (sirf maloom kiraya), pasandeeda pehle.
+- **Tasveerein walay filter + pasandeeda filter:** ek tap chips.
+- **Haal hi mein dekhe gaye:** home par chips aur tools mein list.
+- **Listing share:** phone ka share menu ya link copy; number share nahi hota.
+- **Saved search:** search + filters + girls/boys + sort phone par save, ek tap par wapas. (Alert nahi bhejte — server nahi hai, jhoota waada nahi.)
+- **Ilaqa-wise gin-ti:** top 10 ilaqay gin-ti ke saath, tap karne par wohi search.
+- **Budget calculator:** kiraya + khana + transport + deegar = maahana andaza, saaf label ke andaza hai, malik se confirm karo. Detail se kiraya seedha calculator mein.
+- **Tayyar enquiry message:** naam, university/job, tareekh, room type aur sawal select karke WhatsApp par mukammal message; pehli line mein HostelNest ka naam; number screen par chhupa rehta hai.
+- **Emergency card:** Rescue 1122, Police 15, Edhi 115, Fire 16 — ek tap call.
+
+### Hamare apne naye ideas (competitor mein nahi)
+- **Walidain ke liye khulasa:** shortlist/compare ka saaf WhatsApp khulasa ghar walon ko — Bahawalpur ke student ke liye faisla aksar ghar walon ke saath hota hai.
+- **Visit scorecard:** hostel dekhne ke baad safai, washroom, security, khana, parhai ka mahaul, rawaiya — 1–5 score sirf apne phone par; ye app rating nahi hai, rating usool waisa hi hai.
+- **Pasand ke hisaab se tajweez (priority matcher):** ilaqa, budget aur tasveerein ki ahmiyat par top 5 tajweez, wajah ke saath; sirf maloom baaton par, naamaloum kiraya/facilities ka andaza kabhi nahi.
+- **Move-in checklist:** dekhne, confirm karne, advance, receipt, emergency number, packing — tick phone par save.
+- **Roommate pasand:** ilaqa, budget, routine, khana — sirf phone par save, kuch publish nahi hota; chaaho to khud WhatsApp par share karo.
+
+### Jo nahi lagaya aur kyun
+- **Online booking / payment / price alert / in-app chat / AI search:** asal server, malik ki tasdeeq aur payment system chahiye; baghair is ke ye jhoota lagega. Real version mein aayega.
+- **Live availability / asal distance / verified badge:** data confirm nahi hai; maujooda usool ke mutabiq "malik se tasdeeq baqi" hi rehta hai.
+- **Traveller social chats/linkups:** student hostel ke liye munasib nahi, khaas taur par girls ki hifazat ke hisaab se.
+
+### QC (2 Jan 2027)
+Headless Chromium mobile 390×844, console/page errors 0. Asal click test: favourite save, compare 2 hostel + table, sort tasveerein pehle, photo filter (girls mein 30 rows), saved search save/apply, ilaqa chips 10, budget Rs 19,000 hisaab, checklist save, matcher 5 tajweez, visit score 4.5/5, detail action bar + enquiry WhatsApp link (HostelNest naam ke saath), recently viewed, share link copy, favourites filter 1 row, card view 48 cards par action bar, Urdu toggle RTL + tools Urdu. Gin-ti waisi hi: 97 hostel (48 girls, 49 boys) + 4 apartments, 51 par tasveerein, Google note detail mein maujood. Screenshots: test-screenshots/97-list-tools.png se 101-tools-urdu.png.
