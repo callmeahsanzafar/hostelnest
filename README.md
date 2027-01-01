@@ -400,3 +400,38 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - Gin-ti update: kul **92 hostel (48 girls, 44 boys)**, private apartments 4 hi hain (home stats, upar wala note, meta/SEO aur English/Urdu tarjuma).
 - QC: asal headless Chromium, mobile 390×844, localhost par — "New Arish" search par list mein mila, row click par detail khula (badge, Street 1 Faisal Colony Sharqi, rent/facilities/security confirm wali baatein, rabta naam nahi, number screen par nahi, Call/WhatsApp href theek, rating khaali); manual start "Satellite Town" se Directions iframe ka `daddr=29.401026,71.696926` confirm; console/page errors 0. Screenshot: `test-screenshots/80-new-arish-detail.png`.
 - GitHub upload nahi kiya — push parent karega.
+
+## Google tasveerein — pehla batch check (1 Jan 2027)
+
+- Ahsan ki hidayat: jin malikon ne call par kaha ke Google location par lagi tasveerein utha kar laga lo, un ki tasveerein gallery mein lagani hain, har gallery ke neeche chhota note dono zabanon mein: "یہ تصویریں اس ہاسٹل کی Google لوکیشن سے لی گئی ہیں / These photos were taken from this hostel's Google location".
+- Note ka system gallery mein lag gaya hai: jis hostel ke data mein `photoSource: "google"` hoga aur `photos` mein tasveerein hongi, us ki gallery ke neeche ye note khud aa jayega. Aresh/Decent (malik ki di hui tasveerein) par ye note nahi aata.
+- Pehle 12 hostel jin ke paas asal tasveer nahi thi (list order, Aresh/Decent chhod kar) naam/ilaqa/phone se Google place se match confirm kiye gaye, lekin places gallery mein in 12 ki koi tasveer nahi mili (gallery khaali, hero/thumbnail bhi nahi), is liye is batch mein koi tasveer nahi lagi — ghalat ya dusri site ki tasveer nahi lagayi gayi:
+  1. Al Ghazi Girls Hostel (id 1, Railway Road) — place_id 1137196181373416
+  2. Al Hijab Girls Hostel (id 2, Street No 2 near Wapda Ground) — place_id 1024678779444923
+  3. Ayesha Women Hostel (id 4, Street No 1 Riaz Colony) — place_id 578811985034664
+  4. Bint ul Nisa Girls Hostel (id 5, Satellite Town) — place_id 1046180440856589
+  5. Bwp Girls Hostel (id 6, Muhammadia Colony) — place_id 1358196479448923
+  6. Gulshan-e-Amna Girls Hostel (id 7, Noor Ul Haq Colony) — place_id 1641080506526111
+  7. Jinnah Girls Hostel (id 8, Cantt) — place_id 2098446737273904
+  8. Maryum Girls Hostel (id 9, East Street No 1 Faisal Colony) — place_id 3641642629413602
+  9. Premium Girls Hostel (id 10, near One Unit Chowk Shadab Colony) — place_id 2309836306067023
+  10. Ume Muhammadia Girls Hostel (id 11, Street No 1 Riaz Colony) — place_id 1336099370728257
+  11. Welcome Girls Hostel (id 12, 25-A Railway Road) — place_id 2388060528198894
+  12. Ajwa Boys Hostel (id 13, Plot 284 C Satellite Town) — place_id 1318948075898278
+- Agla qadam: in 12 ki Google Maps location khol kar wahan ki tasveerein screenshot karke lagana (front/building pehle, phir kamra, 1-3 har hostel), compress 640px quality ~65, `photos/` mein save + base64 embed + `photoSource: "google"` + `photoSlots` labels. Gin-ti 97 hostel (48 girls, 49 boys) + 4 private apartments waisi hi hai, app ki logic change nahi hui.
+- GitHub upload nahi kiya — push parent karega.
+
+## Google tasveerein — pehla batch lag gaya (1 Jan 2027)
+
+- Google Maps location ke screenshots se tasveerein crop karke (Maps UI/kaale kinare kaat kar), max width 640, quality ~65 compress karke `photos/` mein save + `index.html` mein base64 embed + `photoSource: "google"` + `photoSlots` labels. Gallery ke neeche Google note khud aata hai. App logic change nahi hui, gin-ti 97 hostel (48 girls, 49 boys) + 4 private apartments waisi hi hai.
+- **7 hostelon par kul 10 tasveerein lagin:**
+  1. Al Ghazi Girls Hostel (id 1) — 1 tasveer (Front). Neeche Faraz Motors showroom tha, sirf upar wala hostel hissa crop kiya, showroom saaf kat gaya. File: `photos/al-ghazi-front.jpg`.
+  2. Al Hijab Girls Hostel (id 2) — 1 tasveer (Kamra). File: `photos/al-hijab-kamra.jpg`.
+  3. Ayesha Women Hostel (id 4) — 2 tasveerein (Front, Kamra). Files: `photos/ayesha-front.jpg`, `photos/ayesha-kamra.jpg`.
+  4. Bwp Girls Hostel (id 6) — 2 tasveerein (Kamra, Kamra 2). Files: `photos/bwp-kamra.jpg`, `photos/bwp-kamra2.jpg`.
+  5. Gulshan-e-Amna Girls Hostel (id 7) — 2 tasveerein (Front, Kamra). Files: `photos/gulshan-e-amna-front.jpg`, `photos/gulshan-e-amna-kamra.jpg`.
+  6. Maryum Girls Hostel (id 9) — 1 tasveer (Front). File: `photos/maryum-front.jpg`.
+  7. Ume Muhammadia Girls Hostel (id 11) — 1 tasveer (Front). File: `photos/ume-muhammadia-front.jpg`.
+- **5 hostelon par Google par tasveer nahi mili, is liye kuch nahi laga:** Bint ul Nisa Girls Hostel (id 5), Jinnah Girls Hostel (id 8), Premium Girls Hostel (id 10), Welcome Girls Hostel (id 12), Ajwa Boys Hostel (id 13). In par placeholder hi hai, ghalat/dusri tasveer nahi lagayi.
+- QC: asal headless Chromium, mobile 390×844 — saatoon hostelon ki gallery kholi, har tasveer load hui (natural size check), 2 tasveer walon par Next se dusri tasveer bhi load hui, har gallery ke neeche Google note nazar aaya, gin-ti 97 (48 girls, 49 boys) + 4 apartments confirm, console errors 0. Screenshots: `test-screenshots/82-al-ghazi-google-photo.png`, `83-ayesha-google-photo.png`, `84-gulshan-e-amna-google-photo.png`.
+- GitHub upload nahi kiya — push parent karega.
