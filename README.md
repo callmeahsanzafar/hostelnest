@@ -453,3 +453,20 @@ Market research (hostelcloud.app aur staezy.pk ke Bahawalpur pages dekhe): bare 
 - **2 hostelon par usable Google tasveer nahi mili, kuch nahi laga:** Jameel Hostel for Boys (id 18, ek tasveer masjid/gali ki thi, shak wali) aur University Girls Hostel (id 21, University Road, poster/event wali tasveerein). Dono `~/workspace/proactivity/hostelnest-no-photo-list.md` mein jod diye gaye hain taake malikon ko WhatsApp par tasveerein mangne ka message bheja ja sake.
 - QC: asal headless Chromium, mobile 390×844 — dason hostelon ki gallery kholi, har tasveer load hui (natural size check), Next se dusri tasveer bhi load hui, har gallery ke neeche Google note nazar aaya, gin-ti 97 (48 girls, 49 boys) + 4 apartments confirm, console errors 0. Screenshots: `test-screenshots/85-bilal-manzil-google-photo.png`, `86-ideal-google-photo.png`.
 - GitHub upload nahi kiya — push parent karega.
+
+## Google tasveerein — teesra batch lag gaya (1 Jan 2027)
+
+- Google Maps location ke screenshots (browser snapshots) ko time order/contact sheet se match confirm karke tasveerein crop ki gayin (Maps UI, side panel, buttons aur kaale kinare kaat kar), har hostel ki zyada se zyada 2 behtareen tasveerein (front pehle, phir kamra/corridor), max 640px, quality ~65 compress karke `photos/` mein save + `index.html` mein base64 embed + `photoSource: "google"` + `photoSlots` labels. Gallery ke neeche Google note khud aata hai. App logic change nahi hui, gin-ti 97 hostel (48 girls, 49 boys) + 4 private apartments waisi hi hai.
+- **9 hostelon par kul 17 tasveerein lagin:**
+  1. Rabia Hall (id 26) — 1 (Front). File: `photos/rabia-hall-front.jpg`.
+  2. City Girls hostel (id 27) — 2 (Front, Kamra). Files: `photos/city-girls-front.jpg`, `photos/city-girls-kamra.jpg`.
+  3. Luxury Girls Hostel, Rafi Qamar Road (id 29) — 2 (Front, Kamra). Files: `photos/luxury-rafi-qamar-front.jpg`, `photos/luxury-rafi-qamar-kamra.jpg`.
+  4. Iram Girls hostel (id 31) — 2 (Front, Kamra). Files: `photos/iram-front.jpg`, `photos/iram-kamra.jpg`.
+  5. Almadina Girls Hostel (id 32) — 2 (Front, Corridor). Files: `photos/almadina-front.jpg`, `photos/almadina-corridor.jpg`.
+  6. Khadija Hall (id 33) — 2 (Front, Corridor). Files: `photos/khadija-hall-front.jpg`, `photos/khadija-hall-corridor.jpg`.
+  7. Executive Girls Hostel (id 34) — 2 (Front, Kamra). Files: `photos/executive-girls-front.jpg`, `photos/executive-girls-kamra.jpg`.
+  8. Uni Hostel (id 35) — 2 (Front, Corridor). Files: `photos/uni-hostel-front.jpg`, `photos/uni-hostel-corridor.jpg`.
+  9. D. Zee Girls Hostel (id 36) — 2 (Front, Kamra). Files: `photos/d-zee-front.jpg`, `photos/d-zee-kamra.jpg`.
+- **3 hostelon par usable Google tasveer nahi mili, kuch nahi laga:** Hero Boys Hostel (id 28, Satellite Town — Google par sirf Gulberg Colony wala mila, ilaqa match nahi hua), Unique hostels for boys (id 30, sirf video stills text overlay ke saath), Luxury Girls Hostel Noor Ul Haq Colony (id 37, tasveer nahi). Teeno `~/workspace/proactivity/hostelnest-no-photo-list.md` mein jod diye gaye hain taake malikon ko WhatsApp par tasveerein mangne ka message bheja ja sake.
+- QC: asal headless Chromium, mobile 390×844 — naun hostelon ki gallery kholi, har tasveer load hui (natural size check), dusri tasveer bhi load hui, har gallery ke neeche Google note nazar aaya, gin-ti 97 hostel + 4 apartments confirm, console errors 0. Screenshots: `test-screenshots/87-iram-google-photo.png`, `88-d-zee-google-photo.png`.
+- GitHub upload nahi kiya — push parent karega.
