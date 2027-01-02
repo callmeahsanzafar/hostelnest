@@ -2,7 +2,7 @@
 
 **Live app: https://callmeahsanzafar.github.io/hostelnest/**
 
-Bahawalpur mein girls hostel ya boys hostel dhundna hai? HostelNest mein **65 student hostel** (34 girls hostel, 31 boys hostel) naam, ilaqay aur phone number ke saath hain — Islamia University Bahawalpur, Railway Campus, Satellite Town, Faisal Colony, Goheer Town, Riaz Colony, Model Town aur Cantt ke qareeb. Seedha malik se rabta karo.
+Bahawalpur mein girls hostel ya boys hostel dhundna hai? HostelNest mein **102 student hostel** (48 girls hostel, 54 boys hostel) aur **4 private apartments** naam, ilaqay aur phone number ke saath hain — Islamia University Bahawalpur, Railway Campus, Satellite Town, Faisal Colony, Goheer Town, Riaz Colony, Model Town aur Cantt ke qareeb. Seedha malik se rabta karo.
 
 Find a student hostel in Bahawalpur, Punjab, Pakistan — search by hostel name or area, filter by facilities (AC, mess, transport, WiFi), and call the owner directly.
 
@@ -566,3 +566,9 @@ Ahsan ki hidayat par Play Store / web ki hostel aur property apps dekhi gayin. K
 
 ### QC (2 Jan 2027)
 Headless Chromium mobile 390×844, console/page errors 0. Asal click test: favourite save, compare 2 hostel + table, sort tasveerein pehle, photo filter (girls mein 30 rows), saved search save/apply, ilaqa chips 10, budget Rs 19,000 hisaab, checklist save, matcher 5 tajweez, visit score 4.5/5, detail action bar + enquiry WhatsApp link (HostelNest naam ke saath), recently viewed, share link copy, favourites filter 1 row, card view 48 cards par action bar, Urdu toggle RTL + tools Urdu. Gin-ti waisi hi: 97 hostel (48 girls, 49 boys) + 4 apartments, 51 par tasveerein, Google note detail mein maujood. Screenshots: test-screenshots/97-list-tools.png se 101-tools-urdu.png.
+
+## Gin-ti theek ki gayi (2 Jan 2027)
+
+- App data dobara gina gaya: kul 106 listings — **102 hostel (48 girls, 54 boys) + 4 private apartments**. Shah G Boys Hostel (id 106, One Unit Chowk, Muslim Town) data mein mojood hai aur gin-ti mein shamil hai.
+- Page par stats mein purani gin-ti 99 aur 48 + 51 reh gayi thi, use 102 aur 48 + 54 kar diya. Meta description, Open Graph, JSON-LD, upar wala banner (English/Urdu translation samait) aur SEO hissa pehle hi 102 (48 girls, 54 boys) par thay, dobara mila kar confirm kiye. README ke upar wali intro gin-ti bhi 102 hostel + 4 apartments kar di; neeche purane tareekhi record waisay hi hain.
+- GitHub upload nahi kiya — push parent karega.
